@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AlignLeft, Check, Code2, Link2, Pin } from "lucide-react";
+import { Check, Pin } from "lucide-react";
+import { CategoryGlassBadge } from "./CategoryIcons";
 import { highlightSpring, popSpring } from "../lib/springs";
 import { formatRelativeTime } from "../lib/tauri";
 import type { ClipItem } from "../types";
@@ -138,25 +139,5 @@ function renderLeadingBadge(item: ClipItem) {
     );
   }
 
-  if (item.kind === "code") {
-    return (
-      <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-violet-500/15 border border-violet-400/25 text-violet-300">
-        <Code2 className="w-4 h-4" />
-      </div>
-    );
-  }
-
-  if (item.kind === "link") {
-    return (
-      <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-sky-500/15 border border-sky-400/25 text-sky-300">
-        <Link2 className="w-4 h-4" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-white/[0.07] border border-white/[0.1] text-white/65">
-      <AlignLeft className="w-4 h-4" />
-    </div>
-  );
+  return <CategoryGlassBadge kind={item.kind} />;
 }
