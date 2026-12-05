@@ -64,7 +64,7 @@ cd src-tauri && cargo test
 
 ## Design System & Assets
 
-All visual assets live in [`design.figcraft`](./design.figcraft) (5 artboards: Menu Bar Icons, Empty State Illustrations, Category Badges, Themes/Settings/Onboarding, and Packaging/Showcase) alongside rendered packaging assets:
+All visual assets live in [`design.figcraft`](./design.figcraft) (**7 artboards**: Full Product Landing Page, Full App UI Screens in macOS Desktop Context, Menu Bar Icons, Empty State Illustrations, Category Badges, Themes/Settings/Onboarding, and Packaging/Showcase) alongside rendered packaging assets:
 
 - [`design/dmg-background.png`](./design/dmg-background.png) (`660×400`) & [`design/dmg-background@2x.png`](./design/dmg-background@2x.png) (`1320×800`) — wired into `bundle.macOS.dmg` in [`src-tauri/tauri.conf.json`](./src-tauri/tauri.conf.json).
 - [`design/github-banner.png`](./design/github-banner.png) (`1280×640`) — repository showcase banner.

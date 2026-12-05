@@ -500,6 +500,508 @@ def draw_clipboard_glyph(
         )
 
 
+def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: str, tok_muted: str) -> int:
+    """Build Artboard 00 — Clippy Product Landing Page (1440 x 4040 at x=0, y=0)."""
+    ab0 = b.frame(
+        1,
+        "00 — Clippy Product Landing Page",
+        0,
+        0,
+        1440,
+        4040,
+        fills=[solid_fill("#08090E")],
+        strokes=[solid_fill("#FFFFFF", 0.08)],
+        radius=24,
+        bound_fill=tok_obsidian,
+    )
+
+    # Ambient background orbs & subtle grid
+    b.ellipse(ab0, "Hero Glow Indigo", 260, -120, 920, 620, fills=[solid_fill("#6366F1", 0.14)])
+    b.ellipse(ab0, "Hero Glow Sky", 780, 140, 520, 460, fills=[solid_fill("#38BDF8", 0.09)])
+    b.ellipse(ab0, "Hero Glow Emerald", 120, 320, 460, 420, fills=[solid_fill("#10B981", 0.07)])
+    for gx in range(120, 1340, 120):
+        b.rect(ab0, f"Grid V {gx}", gx, 0, 1, 980, fills=[solid_fill("#FFFFFF", 0.025)])
+    for gy in range(120, 960, 120):
+        b.rect(ab0, f"Grid H {gy}", 0, gy, 1440, 1, fills=[solid_fill("#FFFFFF", 0.025)])
+
+    # 1. Floating Glass Navbar (y=24..88)
+    nav = b.frame(
+        ab0,
+        "Navbar — Floating Glass",
+        120,
+        24,
+        1200,
+        64,
+        fills=[solid_fill("#12131C", 0.86)],
+        strokes=[solid_fill("#FFFFFF", 0.12)],
+        radius=999,
+        effects=[drop_shadow("#000000", 0.35, (0, 12), 28)],
+    )
+    b.rect(nav, "Logo Emblem", 16, 14, 36, 36, fills=[linear_gradient([(0.0, "#6366F1", 1.0), (1.0, "#8B5CF6", 1.0)])], strokes=[solid_fill("#FFFFFF", 0.25)], radius=10)
+    draw_clipboard_glyph(b, nav, 22, 20, 0.75, "#FFFFFF", "captured")
+    b.text(nav, "Wordmark", 64, 21, 110, 22, "Clippy", 17, "Bold", "#FFFFFF")
+
+    for i, item_lbl in enumerate(["Features", "Motion", "Privacy", "Themes", "Shortcuts"]):
+        b.text(nav, f"Nav — {item_lbl}", 340 + i * 96, 23, 84, 18, item_lbl, 13, "Medium", "#9CA3AF", align_h="center")
+
+    b.text(nav, "Nav — GitHub", 928, 23, 72, 18, "GitHub", 13, "Medium", "#E5E7EB", align_h="center")
+    b.rect(nav, "Nav CTA", 1018, 12, 166, 40, fills=[linear_gradient([(0.0, "#6366F1", 1.0), (1.0, "#4F46E5", 1.0)])], strokes=[solid_fill("#A5B4FC", 0.4)], radius=999)
+    b.text(nav, "Nav CTA Label", 1018, 22, 166, 20, "Download .dmg", 13, "SemiBold", "#FFFFFF", align_h="center")
+
+    # 2. Hero Section (y=110..950)
+    b.rect(ab0, "Hero Pill", 570, 124, 300, 30, fills=[solid_fill("#6366F1", 0.14)], strokes=[solid_fill("#818CF8", 0.35)], radius=999)
+    b.text(ab0, "Hero Pill Text", 570, 131, 300, 16, "Rust + Tauri v2  ·  Native macOS", 11.5, "SemiBold", "#A5B4FC", align_h="center")
+
+    b.text(ab0, "Hero Headline", 220, 174, 1000, 118, "Clipboard history\nthat feels alive.", 56, "Bold", "#FFFFFF", align_h="center", bound_fill=tok_ink)
+    b.text(
+        ab0,
+        "Hero Subtitle",
+        350,
+        304,
+        740,
+        46,
+        "A tactile macOS command palette powered by Rust, local SQLite, native glass vibrancy, and 120fps spring physics.",
+        17,
+        "Regular",
+        "#9CA3AF",
+        align_h="center",
+        bound_fill=tok_muted,
+    )
+
+    # Hero CTAs
+    b.rect(ab0, "Hero CTA Primary", 502, 366, 228, 44, fills=[linear_gradient([(0.0, "#6366F1", 1.0), (1.0, "#4F46E5", 1.0)])], strokes=[solid_fill("#A5B4FC", 0.45)], radius=12)
+    b.text(ab0, "Hero CTA Primary Txt", 502, 378, 228, 20, "Download for macOS (.dmg)", 13.5, "SemiBold", "#FFFFFF", align_h="center")
+    b.rect(ab0, "Hero CTA Secondary", 746, 366, 192, 44, fills=[solid_fill("#FFFFFF", 0.05)], strokes=[solid_fill("#FFFFFF", 0.14)], radius=12)
+    b.text(ab0, "Hero CTA Secondary Txt", 746, 378, 192, 20, "View on GitHub", 13.5, "Medium", "#E5E7EB", align_h="center")
+    b.text(ab0, "Hero Meta", 420, 420, 600, 18, "Apple Silicon & Intel  ·  Local SQLite  ·  Offline-first", 11.5, "Regular", "#6B7280", align_h="center")
+
+    # Hero Product Stage (820 x 470 at x=310, y=454)
+    stage = b.frame(
+        ab0,
+        "Hero Product Stage — Clippy Window",
+        310,
+        454,
+        820,
+        470,
+        fills=[solid_fill("#0E0F16", 0.94)],
+        strokes=[solid_fill("#FFFFFF", 0.16)],
+        radius=18,
+        effects=[drop_shadow("#000000", 0.65, (0, 26), 58)],
+    )
+    # Search header
+    b.rect(stage, "Header Divider", 0, 52, 820, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.rect(stage, "Search Badge", 18, 13, 26, 26, fills=[solid_fill("#6366F1", 0.2)], strokes=[solid_fill("#818CF8", 0.35)], radius=8)
+    b.ellipse(stage, "Live Watcher Dot", 38, 11, 8, 8, fills=[solid_fill("#34D399")])
+    b.text(stage, "Search Input", 56, 17, 420, 20, "Search clipboard history, #hex, links, snippets...", 13.5, "Regular", "#6B7280")
+    b.rect(stage, "Pin Window Pill", 632, 13, 66, 26, fills=[solid_fill("#F59E0B", 0.18)], strokes=[solid_fill("#F59E0B", 0.4)], radius=8)
+    b.text(stage, "Pin Txt", 632, 18, 66, 16, "Pinned", 11, "SemiBold", "#FCD34D", align_h="center")
+    b.rect(stage, "Gear Pill", 706, 13, 28, 26, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.rect(stage, "Shortcut Badge", 742, 13, 60, 26, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.text(stage, "Shortcut Txt", 742, 18, 60, 16, "⇧⌘V", 11, "SemiBold", "#9CA3AF", align_h="center")
+
+    # Filter Tabs Row
+    b.rect(stage, "Tabs Divider", 0, 96, 820, 1, fills=[solid_fill("#FFFFFF", 0.07)])
+    for t_i, (t_lbl, t_cnt, t_acc) in enumerate([
+        ("All", "12", "#818CF8"),
+        ("Pinned", "2", "#FBBF24"),
+        ("Text", "3", "#CBD5E1"),
+        ("Code", "2", "#C084FC"),
+        ("Link", "2", "#38BDF8"),
+        ("Color", "2", "#FB7185"),
+        ("Image", "1", "#34D399"),
+    ]):
+        tx = 16 + t_i * 94
+        act = t_i == 0
+        b.rect(stage, f"Tab — {t_lbl}", tx, 61, 86, 26, fills=[solid_fill("#FFFFFF", 0.12 if act else 0.02)], strokes=[solid_fill("#FFFFFF", 0.16 if act else 0.04)], radius=8)
+        b.ellipse(stage, "Tab Dot", tx + 10, 69, 10, 10, fills=[solid_fill(t_acc, 0.95 if act else 0.5)])
+        b.text(stage, "Tab Text", tx + 24, 66, 42, 16, t_lbl, 11, "SemiBold" if act else "Regular", "#FFFFFF" if act else "#9CA3AF")
+        b.text(stage, "Tab Count", tx + 62, 67, 18, 14, t_cnt, 9.5, "Medium", "#CBD5E1" if act else "#6B7280", align_h="center")
+
+    # Split Pane Divider
+    b.rect(stage, "Split Divider", 332, 97, 1, 332, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.rect(stage, "Footer Divider", 0, 429, 820, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+
+    # Left Clip List (5 detailed items)
+    hero_clips = [
+        ("#6366F1", "Color  •  Just now", "#6366F1", True, True),
+        ("https://v2.tauri.app/start/", "Link  •  2m ago", "#38BDF8", False, False),
+        ("fn spring_pop(scale: f32) -> f32", "Code  •  8m ago", "#A855F7", False, False),
+        ("PNG Screenshot (1280×720)", "Image  •  14m ago", "#10B981", False, False),
+        ("Welcome to Clippy! Press ⇧⌘V anytime", "Text  •  Pinned", "#94A3B8", False, True),
+    ]
+    for r_i, (r_title, r_meta, r_col, is_sel, is_pin) in enumerate(hero_clips):
+        ry = 108 + r_i * 60
+        if is_sel:
+            b.rect(stage, "Selected Row Highlight", 12, ry, 308, 52, fills=[solid_fill("#FFFFFF", 0.11)], strokes=[solid_fill("#FFFFFF", 0.16)], radius=12)
+        b.rect(stage, f"Row Badge {r_i}", 22, ry + 10, 32, 32, fills=[solid_fill(r_col, 1.0 if r_i == 0 else 0.2)], strokes=[solid_fill(r_col, 0.45)], radius=9)
+        b.text(stage, f"Row Title {r_i}", 64, ry + 10, 212, 16, r_title, 12.5, "SemiBold" if is_sel else "Medium", "#FFFFFF" if is_sel else "#D1D5DB")
+        b.text(stage, f"Row Meta {r_i}", 64, ry + 28, 180, 14, r_meta, 10.5, "Regular", "#6B7280")
+        if is_pin:
+            b.rect(stage, f"Pin Tag {r_i}", 278, ry + 16, 18, 18, fills=[solid_fill("#F59E0B", 0.18)], radius=5)
+        if is_sel:
+            b.rect(stage, "Enter Hint", 298, ry + 16, 16, 18, fills=[solid_fill("#FFFFFF", 0.1)], radius=5)
+            b.text(stage, "Enter Gly", 298, ry + 17, 16, 16, "↵", 10, "Bold", "#D1D5DB", align_h="center")
+
+    # Right Color Preview Pane
+    b.rect(stage, "Color Canvas", 354, 114, 444, 166, fills=[solid_fill("#6366F1")], strokes=[solid_fill("#FFFFFF", 0.2)], radius=16)
+    b.rect(stage, "Color Canvas Chip", 370, 232, 96, 32, fills=[solid_fill("#000000", 0.45)], strokes=[solid_fill("#FFFFFF", 0.18)], radius=10)
+    b.text(stage, "Color Canvas Hex", 370, 240, 96, 16, "#6366F1", 12.5, "Bold", "#FFFFFF", align_h="center")
+
+    b.rect(stage, "HEX Card", 354, 294, 216, 56, fills=[solid_fill("#FFFFFF", 0.05)], strokes=[solid_fill("#FFFFFF", 0.09)], radius=12)
+    b.text(stage, "HEX Lbl", 368, 304, 80, 14, "HEX", 10, "SemiBold", "#6B7280")
+    b.text(stage, "HEX Val", 368, 320, 140, 18, "#6366F1", 13, "SemiBold", "#F5F5F7")
+
+    b.rect(stage, "RGB Card", 582, 294, 216, 56, fills=[solid_fill("#FFFFFF", 0.05)], strokes=[solid_fill("#FFFFFF", 0.09)], radius=12)
+    b.text(stage, "RGB Lbl", 596, 304, 80, 14, "RGB", 10, "SemiBold", "#6B7280")
+    b.text(stage, "RGB Val", 596, 320, 170, 18, "rgb(99, 102, 241)", 12.5, "SemiBold", "#F5F5F7")
+
+    # Preview Action Bar & Floating Toast
+    b.text(stage, "Preview Meta", 354, 392, 210, 16, "Color  •  Just now  •  7 chars", 11, "Regular", "#6B7280")
+    b.rect(stage, "Btn Pin", 602, 384, 62, 30, fills=[solid_fill("#F59E0B", 0.2)], strokes=[solid_fill("#F59E0B", 0.35)], radius=8)
+    b.text(stage, "Btn Pin Txt", 602, 391, 62, 16, "Unpin", 11.5, "Medium", "#FCD34D", align_h="center")
+    b.rect(stage, "Btn Del", 672, 384, 32, 30, fills=[solid_fill("#FFFFFF", 0.05)], strokes=[solid_fill("#FFFFFF", 0.09)], radius=8)
+    b.rect(stage, "Btn Copy", 712, 384, 86, 30, fills=[solid_fill("#6366F1")], strokes=[solid_fill("#818CF8", 0.45)], radius=8)
+    b.text(stage, "Btn Copy Txt", 712, 391, 86, 16, "Copy ↵", 11.5, "SemiBold", "#FFFFFF", align_h="center")
+
+    b.rect(stage, "Copied Toast", 648, 344, 152, 30, fills=[solid_fill("#10B981", 0.92)], radius=999)
+    b.text(stage, "Copied Toast Txt", 648, 351, 152, 16, "✓ Copied to clipboard", 11, "Bold", "#052E16", align_h="center")
+
+    b.text(stage, "Stage Footer", 18, 442, 620, 16, "↑↓ Navigate   •   ↵ Copy   •   Tab Filter   •   ⌘P Pin   •   ⌘, Settings   •   Esc Hide", 11, "Regular", "#6B7280")
+    b.text(stage, "Stage Count", 726, 442, 76, 16, "12 items", 11, "Medium", "#6B7280", align_h="right")
+
+    # 3. Bento Feature Grid (y=1000..1760)
+    b.text(ab0, "Bento H2", 120, 1004, 1200, 42, "Crafted for speed and tactile feel.", 34, "Bold", "#FFFFFF", align_h="center")
+    b.text(ab0, "Bento Sub", 320, 1052, 800, 24, "Every interaction pairs native Rust performance with fluid Motion physics.", 15, "Regular", "#9CA3AF", align_h="center")
+
+    # Bento Card 1: Tactile Spring Physics (720 x 296 at x=120, y=1108)
+    b1 = b.frame(ab0, "Bento 1 — Tactile Spring Physics", 120, 1108, 720, 296, fills=[solid_fill("#11121B", 0.96)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=22)
+    b.ellipse(b1, "B1 Glow", 420, -40, 280, 280, fills=[solid_fill("#6366F1", 0.16)])
+    b.text(b1, "B1 Eyebrow", 32, 28, 220, 16, "MOTION PHYSICS", 11, "Bold", "#818CF8")
+    b.text(b1, "B1 Title", 32, 50, 400, 30, "Tactile Spring Animations", 22, "Bold", "#FFFFFF")
+    b.text(b1, "B1 Desc", 32, 86, 380, 44, "Sliding layoutId selection highlights, bouncy window entrance, and responsive press physics at 60–120fps.", 13.5, "Regular", "#9CA3AF")
+    for p_i, (p_lbl, p_col) in enumerate([("stiffness: 460", "#818CF8"), ("damping: 34", "#34D399"), ("layoutId glide", "#38BDF8")]):
+        b.rect(b1, f"Spring Pill {p_i}", 32 + p_i * 124, 152, 114, 28, fills=[solid_fill(p_col, 0.14)], strokes=[solid_fill(p_col, 0.35)], radius=8)
+        b.text(b1, f"Spring Txt {p_i}", 32 + p_i * 124, 158, 114, 16, p_lbl, 11, "SemiBold", p_col, align_h="center")
+    # Mini sliding highlight visual on right
+    b.rect(b1, "Slide Box", 442, 42, 246, 212, fills=[solid_fill("#0A0B10")], strokes=[solid_fill("#FFFFFF", 0.1)], radius=14)
+    b.rect(b1, "Slide Row 1", 458, 62, 214, 46, fills=[solid_fill("#FFFFFF", 0.04)], radius=10)
+    b.rect(b1, "Slide Row 2 Active", 458, 120, 214, 52, fills=[solid_fill("#6366F1", 0.24)], strokes=[solid_fill("#818CF8", 0.55)], radius=10)
+    b.rect(b1, "Slide Row 3", 458, 184, 214, 46, fills=[solid_fill("#FFFFFF", 0.04)], radius=10)
+
+    # Bento Card 2: Smart Auto-Detection (456 x 296 at x=864, y=1108)
+    b2 = b.frame(ab0, "Bento 2 — Smart Auto-Detection", 864, 1108, 456, 296, fills=[solid_fill("#11121B", 0.96)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=22)
+    b.text(b2, "B2 Eyebrow", 28, 28, 220, 16, "CLASSIFIER", 11, "Bold", "#38BDF8")
+    b.text(b2, "B2 Title", 28, 50, 360, 30, "Smart Auto-Detection", 22, "Bold", "#FFFFFF")
+    b.text(b2, "B2 Desc", 28, 86, 390, 40, "Automatically classifies colors, code, links, images & plain text.", 13, "Regular", "#9CA3AF")
+    for c_i, (c_lbl, c_col) in enumerate([("Color", "#FB7185"), ("Code", "#C084FC"), ("Link", "#38BDF8"), ("Image", "#34D399"), ("Text", "#CBD5E1")]):
+        bx0 = 28 + (c_i % 3) * 134
+        by0 = 152 + (c_i // 3) * 56
+        b.rect(b2, f"Cat Chip {c_lbl}", bx0, by0, 122, 42, fills=[solid_fill(c_col, 0.14)], strokes=[solid_fill(c_col, 0.32)], radius=11)
+        b.ellipse(b2, f"Cat Dot {c_lbl}", bx0 + 12, by0 + 14, 14, 14, fills=[solid_fill(c_col)])
+        b.text(b2, f"Cat Txt {c_lbl}", bx0 + 34, by0 + 13, 76, 16, c_lbl, 12, "SemiBold", "#F5F5F7")
+
+    # Bento Card 3: Privacy Guard Built-In (456 x 296 at x=120, y=1428)
+    b3 = b.frame(ab0, "Bento 3 — Privacy Guard", 120, 1428, 456, 296, fills=[solid_fill("#11121B", 0.96)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=22)
+    b.text(b3, "B3 Eyebrow", 28, 28, 220, 16, "SECURITY FIRST", 11, "Bold", "#34D399")
+    b.text(b3, "B3 Title", 28, 50, 360, 30, "Privacy Guard Built-In", 22, "Bold", "#FFFFFF")
+    b.text(b3, "B3 Desc", 28, 86, 390, 40, "Sensitive tokens & keys are automatically skipped before touching SQLite.", 13, "Regular", "#9CA3AF")
+    for s_i, sec_lbl in enumerate(["ghp_••••••••••••  (GitHub Token)", "sk_live_••••••••  (API Key)", "eyJ••••••••.••••  (JWT Bearer)"]):
+        sy = 146 + s_i * 42
+        b.rect(b3, f"Sec Row {s_i}", 28, sy, 400, 34, fills=[solid_fill("#0A0B10")], strokes=[solid_fill("#10B981", 0.25)], radius=9)
+        b.text(b3, f"Sec Txt {s_i}", 42, sy + 9, 270, 16, sec_lbl, 11.5, "Medium", "#D1D5DB")
+        b.rect(b3, f"Sec Badge {s_i}", 342, sy + 6, 74, 22, fills=[solid_fill("#10B981", 0.18)], radius=999)
+        b.text(b3, f"Sec Skip {s_i}", 342, sy + 9, 74, 16, "Skipped", 10, "Bold", "#34D399", align_h="center")
+
+    # Bento Card 4: Rust + SQLite Core (720 x 296 at x=600, y=1428)
+    b4 = b.frame(ab0, "Bento 4 — Rust + SQLite Core", 600, 1428, 720, 296, fills=[solid_fill("#11121B", 0.96)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=22)
+    b.text(b4, "B4 Eyebrow", 32, 28, 220, 16, "ARCHITECTURE", 11, "Bold", "#F59E0B")
+    b.text(b4, "B4 Title", 32, 50, 480, 30, "Rust + SQLite Local Engine", 22, "Bold", "#FFFFFF")
+    b.text(b4, "B4 Desc", 32, 86, 620, 24, "Zero Electron bloat. Sub-millisecond SQLite search, SHA-256 deduplication & native macOS tray.", 13.5, "Regular", "#9CA3AF")
+    for m_i, (m_val, m_lbl, m_col) in enumerate([
+        ("400 ms", "Background Clipboard Watcher", "#6366F1"),
+        ("SHA-256", "Deduplication + Pin Protection", "#38BDF8"),
+        ("32×32 @2x", "macOS Template Menu Bar Tray", "#10B981"),
+    ]):
+        mx = 32 + m_i * 224
+        b.rect(b4, f"Arch Card {m_i}", mx, 142, 208, 122, fills=[solid_fill("#0A0B10")], strokes=[solid_fill(m_col, 0.25)], radius=14)
+        b.text(b4, f"Arch Val {m_i}", mx + 18, 166, 172, 28, m_val, 22, "Bold", m_col)
+        b.text(b4, f"Arch Lbl {m_i}", mx + 18, 204, 172, 36, m_lbl, 12, "Regular", "#9CA3AF")
+
+    # 4. Three Live Themes Showcase (y=1810..2470)
+    b.text(ab0, "Themes H2", 120, 1814, 1200, 42, "Three crafted surfaces.", 34, "Bold", "#FFFFFF", align_h="center")
+    b.text(ab0, "Themes Sub", 320, 1862, 800, 24, "Switch live anytime via ⌘, — persisted locally in settings.json.", 15, "Regular", "#9CA3AF", align_h="center")
+
+    lp_themes = [
+        ("Obsidian Glass", "Dark translucent blur", "#101016", "#FFFFFF", "#F5F5F7", "#9CA3AF", "#6366F1"),
+        ("Frost Light", "Luminous frosted glass", "#F4F7FB", "#0F172A", "#0F172A", "#64748B", "#4F46E5"),
+        ("Midnight OLED", "Deep pure black contrast", "#030306", "#FFFFFF", "#FAFAFA", "#71717A", "#818CF8"),
+    ]
+    for idx, (t_name, t_desc, bg_hex, fg_hex, ink_hex, muted_hex, acc_hex) in enumerate(lp_themes):
+        tx = 120 + idx * 408
+        tcard = b.frame(
+            ab0,
+            f"Landing Theme — {t_name}",
+            tx,
+            1920,
+            384,
+            490,
+            fills=[solid_fill(bg_hex, 0.97)],
+            strokes=[solid_fill(fg_hex, 0.14)],
+            radius=22,
+            effects=[drop_shadow("#000000", 0.45, (0, 18), 36)],
+        )
+        b.text(tcard, "Theme Title", 24, 24, 240, 24, t_name, 17, "Bold", ink_hex)
+        b.text(tcard, "Theme Desc", 24, 48, 260, 18, t_desc, 12, "Regular", muted_hex)
+        b.rect(tcard, "Divider 1", 0, 82, 384, 1, fills=[solid_fill(fg_hex, 0.08)])
+        # Mini search + tabs inside card
+        b.rect(tcard, "Mini Search", 20, 100, 344, 40, fills=[solid_fill(fg_hex, 0.05)], strokes=[solid_fill(fg_hex, 0.1)], radius=10)
+        b.text(tcard, "Mini Search Txt", 36, 112, 220, 16, "Search clipboard history…", 11.5, "Regular", muted_hex)
+        for p_i, p_lbl in enumerate(["All", "Pinned", "Code", "Color"]):
+            b.rect(tcard, f"T Pill {p_i}", 20 + p_i * 88, 154, 80, 26, fills=[solid_fill(fg_hex, 0.12 if p_i == 0 else 0.04)], radius=8)
+            b.text(tcard, f"T Pill Txt {p_i}", 20 + p_i * 88, 159, 80, 16, p_lbl, 10.5, "SemiBold" if p_i == 0 else "Regular", ink_hex if p_i == 0 else muted_hex, align_h="center")
+        # Rows
+        b.rect(tcard, "T Row 1", 20, 198, 344, 58, fills=[solid_fill(fg_hex, 0.1)], strokes=[solid_fill(fg_hex, 0.16)], radius=12)
+        b.rect(tcard, "T Swatch", 32, 211, 32, 32, fills=[solid_fill(acc_hex)], radius=9)
+        b.text(tcard, "T Row 1 Txt", 76, 210, 240, 16, "#6366F1 — Accent Indigo", 12, "SemiBold", ink_hex)
+        b.text(tcard, "T Row 1 Sub", 76, 229, 200, 14, "Color  •  Just now", 10.5, "Regular", muted_hex)
+
+        b.rect(tcard, "T Row 2", 20, 268, 344, 54, fills=[solid_fill(fg_hex, 0.03)], radius=12)
+        b.rect(tcard, "T Badge 2", 32, 279, 32, 32, fills=[solid_fill("#10B981", 0.2)], radius=9)
+        b.text(tcard, "T Row 2 Txt", 76, 279, 240, 16, "https://v2.tauri.app", 12, "Medium", ink_hex)
+        b.text(tcard, "T Row 2 Sub", 76, 297, 200, 14, "Link  •  4m ago", 10.5, "Regular", muted_hex)
+
+        b.rect(tcard, "T Preview", 20, 340, 344, 122, fills=[solid_fill(acc_hex, 0.14)], strokes=[solid_fill(acc_hex, 0.35)], radius=14)
+        b.text(tcard, "T Preview H", 38, 362, 240, 18, "Live Preview Card", 13, "SemiBold", ink_hex)
+        b.text(tcard, "T Preview Sub", 38, 386, 300, 40, "Semantic CSS variables adapt surfaces, hairlines, code blocks & checkerboards cleanly.", 11.5, "Regular", muted_hex)
+
+    # 5. Keyboard-First Workflow & Shortcut Matrix (y=2520..3210)
+    b.text(ab0, "KB Eyebrow", 120, 2530, 260, 18, "KEYBOARD WORKFLOW", 11.5, "Bold", "#818CF8")
+    b.text(ab0, "KB H2", 120, 2556, 480, 96, "Never leave\nyour keyboard.", 40, "Bold", "#FFFFFF")
+    b.text(ab0, "KB Sub", 120, 2658, 460, 48, "Summon, filter, preview, pin, and paste in under a second without touching the mouse.", 14.5, "Regular", "#9CA3AF")
+
+    for w_i, (w_num, w_title, w_desc, w_col) in enumerate([
+        ("01", "Copy anything anywhere", "Text, code, links, colors, or PNG screenshots.", "#6366F1"),
+        ("02", "Summon with ⇧⌘V", "Pops open with spring physics & instant search focus.", "#38BDF8"),
+        ("03", "Press ↵ to paste & hide", "Copies to clipboard and dismisses automatically.", "#10B981"),
+    ]):
+        wy = 2734 + w_i * 124
+        wcard = b.frame(ab0, f"Workflow Step {w_num}", 120, wy, 480, 104, fills=[solid_fill("#11121B", 0.95)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=16)
+        b.rect(wcard, "Num Pill", 20, 26, 44, 44, fills=[solid_fill(w_col, 0.18)], strokes=[solid_fill(w_col, 0.4)], radius=12)
+        b.text(wcard, "Num Txt", 20, 38, 44, 20, w_num, 14, "Bold", w_col, align_h="center")
+        b.text(wcard, "Step Title", 80, 28, 360, 20, w_title, 15, "SemiBold", "#FFFFFF")
+        b.text(wcard, "Step Desc", 80, 52, 370, 32, w_desc, 12.5, "Regular", "#9CA3AF")
+
+    # Right Shortcut Matrix Card (660 x 560 at x=660, y=2530)
+    kb_card = b.frame(ab0, "Shortcut Matrix Card", 660, 2530, 660, 556, fills=[solid_fill("#11121B", 0.96)], strokes=[solid_fill("#FFFFFF", 0.12)], radius=22)
+    b.text(kb_card, "KB Matrix Title", 32, 28, 320, 24, "Complete Keyboard Map", 17, "Bold", "#FFFFFF")
+    b.text(kb_card, "KB Matrix Sub", 32, 54, 380, 18, "Every command reachable from the home row", 12, "Regular", "#9CA3AF")
+
+    shortcuts = [
+        ("⇧⌘V", "Global toggle (open / hide anywhere)"),
+        ("↑ / ↓", "Glide selection through history list"),
+        ("↵", "Copy selected clip & auto-hide"),
+        ("Tab", "Cycle category tabs with sliding pill"),
+        ("⌘P", "Pin or unpin selected clip"),
+        ("⌘⌫", "Delete selected clip"),
+        ("⌘K", "Focus & select search input"),
+        ("⌘,", "Open Preferences & Theme Switcher"),
+        ("Esc", "Close modal / clear query / hide window"),
+    ]
+    for k_i, (k_key, k_desc) in enumerate(shortcuts):
+        ky = 92 + k_i * 49
+        b.rect(kb_card, f"Key Row {k_i}", 28, ky, 604, 40, fills=[solid_fill("#FFFFFF", 0.035)], strokes=[solid_fill("#FFFFFF", 0.07)], radius=10)
+        b.rect(kb_card, f"Keycap {k_i}", 40, ky + 7, 74, 26, fills=[solid_fill("#FFFFFF", 0.09)], strokes=[solid_fill("#FFFFFF", 0.16)], radius=7)
+        b.text(kb_card, f"Key Txt {k_i}", 40, ky + 12, 74, 16, k_key, 11.5, "Bold", "#F5F5F7", align_h="center")
+        b.text(kb_card, f"Key Desc {k_i}", 132, ky + 11, 470, 18, k_desc, 13, "Regular", "#D1D5DB")
+
+    # 6. Final Download CTA + Footer (y=3260..4040)
+    cta = b.frame(ab0, "Final CTA Banner", 120, 3240, 1200, 350, fills=[linear_gradient([(0.0, "#121322", 1.0), (1.0, "#0D0E17", 1.0)])], strokes=[solid_fill("#818CF8", 0.3)], radius=26)
+    b.ellipse(cta, "CTA Glow", 40, -60, 420, 420, fills=[solid_fill("#6366F1", 0.22)])
+    b.text(cta, "CTA Eyebrow", 56, 56, 220, 18, "READY FOR MACOS", 11.5, "Bold", "#A5B4FC")
+    b.text(cta, "CTA H2", 56, 84, 560, 88, "Upgrade your\nclipboard today.", 38, "Bold", "#FFFFFF")
+    b.text(cta, "CTA Copy", 56, 184, 520, 44, "Lightweight, local-first, and designed to feel great every time you press ⇧⌘V.", 14.5, "Regular", "#9CA3AF")
+    b.rect(cta, "CTA Btn 1", 56, 248, 210, 44, fills=[solid_fill("#6366F1")], strokes=[solid_fill("#A5B4FC", 0.45)], radius=12)
+    b.text(cta, "CTA Btn 1 Txt", 56, 260, 210, 20, "Download Clippy.dmg", 13.5, "SemiBold", "#FFFFFF", align_h="center")
+    b.rect(cta, "CTA Btn 2", 282, 248, 184, 44, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.14)], radius=12)
+    b.text(cta, "CTA Btn 2 Txt", 282, 260, 184, 20, "View on GitHub", 13.5, "Medium", "#E5E7EB", align_h="center")
+
+    # Mini DMG drag preview inside CTA right side
+    dmg_mini = b.frame(cta, "CTA Mini DMG", 680, 56, 464, 238, fills=[solid_fill("#090A10", 0.94)], strokes=[solid_fill("#FFFFFF", 0.12)], radius=18)
+    b.text(dmg_mini, "DMG H", 0, 22, 464, 20, "Install Clippy", 14, "Bold", "#F5F5F7", align_h="center")
+    b.rect(dmg_mini, "Drop App", 74, 72, 102, 102, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#818CF8", 0.45)], radius=22)
+    b.rect(dmg_mini, "Drop Apps", 288, 72, 102, 102, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#34D399", 0.4)], radius=22)
+    b.vector(dmg_mini, "DMG Arrow", 204, 114, 56, 18, [(0, 9), (48, 9), (38, 0), (48, 9), (38, 18)], strokes=[solid_fill("#A5B4FC")], stroke_w=2.6)
+    b.text(dmg_mini, "Lbl App", 74, 186, 102, 16, "Clippy.app", 11, "SemiBold", "#E5E7EB", align_h="center")
+    b.text(dmg_mini, "Lbl Apps", 288, 186, 102, 16, "Applications", 11, "SemiBold", "#E5E7EB", align_h="center")
+
+    # Footer (y=3660..3980)
+    b.rect(ab0, "Footer Rule", 120, 3668, 1200, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.rect(ab0, "Footer Logo", 120, 3720, 34, 34, fills=[solid_fill("#6366F1")], radius=9)
+    b.text(ab0, "Footer Brand", 166, 3726, 120, 22, "Clippy", 17, "Bold", "#FFFFFF")
+    b.text(ab0, "Footer Tagline", 120, 3768, 320, 42, "Tactile macOS clipboard manager.\nLocal SQLite · Native Glass · Zero Telemetry.", 12.5, "Regular", "#6B7280")
+
+    for col_i, (col_head, col_links) in enumerate([
+        ("Features", ["Spring Physics", "Smart Classifier", "Privacy Guard", "3 Live Themes"]),
+        ("Design Assets", ["Menu Bar Tray", "Empty States", "Category Badges", "DMG & Banner"]),
+        ("Built With", ["Rust + Tauri v2", "React + TypeScript", "Tailwind CSS v4", "Motion + SQLite"]),
+    ]):
+        fx = 600 + col_i * 250
+        b.text(ab0, f"F Col {col_i}", fx, 3724, 180, 18, col_head, 12.5, "SemiBold", "#FFFFFF")
+        for l_i, link_txt in enumerate(col_links):
+            b.text(ab0, f"F Link {col_i}-{l_i}", fx, 3758 + l_i * 28, 180, 18, link_txt, 12.5, "Regular", "#9CA3AF")
+
+    b.text(ab0, "Footer Copy", 120, 3944, 480, 18, "© 2026 Clippy — github.com/fyou00/clippy", 12, "Regular", "#4B5563")
+    return ab0
+
+
+def add_app_screens_artboard(b: FigcraftBuilder, tok_obsidian: str) -> int:
+    """Build Artboard 00B — Clippy Full App UI Screens in macOS Desktop Context (1440 x 940 at x=0, y=4120)."""
+    ab0b = b.frame(
+        1,
+        "00B — Clippy Full App UI Screens (macOS Desktop)",
+        0,
+        4120,
+        1440,
+        940,
+        fills=[solid_fill("#090A10")],
+        strokes=[solid_fill("#FFFFFF", 0.1)],
+        radius=24,
+        bound_fill=tok_obsidian,
+    )
+
+    # Ambient desktop wallpaper glows
+    b.ellipse(ab0b, "Desktop Glow 1", 120, 100, 620, 620, fills=[solid_fill("#6366F1", 0.16)])
+    b.ellipse(ab0b, "Desktop Glow 2", 760, 160, 560, 560, fills=[solid_fill("#38BDF8", 0.11)])
+
+    # Simulated macOS Top Menu Bar (y=0..34)
+    mbar = b.frame(ab0b, "macOS Menu Bar", 0, 0, 1440, 34, fills=[solid_fill("#12131B", 0.88)], strokes=[solid_fill("#FFFFFF", 0.08)])
+    b.text(mbar, "Apple", 20, 8, 20, 18, "", 14, "Bold", "#FFFFFF")
+    for i, menu_lbl in enumerate(["Clippy", "File", "Edit", "View", "Window", "Help"]):
+        b.text(mbar, f"Menu {menu_lbl}", 52 + i * 58, 9, 54, 16, menu_lbl, 12, "Bold" if i == 0 else "Medium", "#FFFFFF" if i == 0 else "#D1D5DB")
+    # Highlighted Clippy tray icon in menu bar
+    b.rect(mbar, "Tray Highlight", 1270, 4, 28, 26, fills=[solid_fill("#6366F1", 0.28)], strokes=[solid_fill("#818CF8", 0.45)], radius=6)
+    draw_clipboard_glyph(b, mbar, 1275, 8, 0.56, "#FFFFFF", "captured")
+    b.text(mbar, "Menu Clock", 1312, 9, 110, 16, "Sat 00:23", 12, "SemiBold", "#FFFFFF", align_h="right")
+
+    b.text(ab0b, "Desktop Title", 46, 56, 700, 28, "00B — Full App UI Screens (macOS Desktop Context)", 20, "Bold", "#F5F5F7")
+    b.text(ab0b, "Desktop Sub", 46, 86, 820, 20, "Full-scale production screens: Code Snippet Inspector (left) & Preferences Modal ⌘, (right)", 12.5, "Regular", "#9CA3AF")
+
+    # Left Screen: Code Snippet Preview State (660 x 480 at x=46, y=132)
+    win_l = b.frame(
+        ab0b,
+        "App Screen — Code Snippet Inspector",
+        46,
+        132,
+        660,
+        480,
+        fills=[solid_fill("#0D0E14", 0.94)],
+        strokes=[solid_fill("#FFFFFF", 0.15)],
+        radius=16,
+        effects=[drop_shadow("#000000", 0.6, (0, 22), 48)],
+    )
+    b.rect(win_l, "L Header Div", 0, 50, 660, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.rect(win_l, "L Tabs Div", 0, 92, 660, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.rect(win_l, "L Split Div", 272, 93, 1, 350, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.rect(win_l, "L Footer Div", 0, 443, 660, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+
+    b.text(win_l, "L Search", 48, 16, 360, 18, "spring_pop", 13, "Regular", "#F5F5F7")
+    b.rect(win_l, "L Shortcut", 596, 13, 48, 24, fills=[solid_fill("#FFFFFF", 0.06)], radius=7)
+    b.text(win_l, "L Shortcut Txt", 596, 17, 48, 16, "⇧⌘V", 10.5, "SemiBold", "#9CA3AF", align_h="center")
+
+    for t_i, t_lbl in enumerate(["All", "Pinned", "Text", "Code", "Link", "Color"]):
+        act = t_lbl == "Code"
+        b.rect(win_l, f"L Tab {t_lbl}", 14 + t_i * 80, 58, 72, 24, fills=[solid_fill("#FFFFFF", 0.12 if act else 0.03)], radius=7)
+        b.text(win_l, f"L Tab Txt {t_lbl}", 14 + t_i * 80, 62, 72, 16, t_lbl, 10.5, "SemiBold" if act else "Regular", "#FFFFFF" if act else "#9CA3AF", align_h="center")
+
+    # Left list highlighting Code item
+    b.rect(win_l, "L Sel Row", 10, 104, 252, 52, fills=[solid_fill("#FFFFFF", 0.11)], strokes=[solid_fill("#FFFFFF", 0.16)], radius=11)
+    b.rect(win_l, "L Code Icon", 20, 114, 32, 32, fills=[solid_fill("#A855F7", 0.25)], strokes=[solid_fill("#A855F7", 0.45)], radius=9)
+    b.text(win_l, "L Item 1", 62, 113, 186, 16, "fn spring_pop(scale: f32)", 11.5, "SemiBold", "#FFFFFF")
+    b.text(win_l, "L Meta 1", 62, 131, 160, 14, "Code  •  Just now", 10, "Regular", "#9CA3AF")
+
+    b.rect(win_l, "L Code Icon 2", 20, 172, 32, 32, fills=[solid_fill("#A855F7", 0.16)], radius=9)
+    b.text(win_l, "L Item 2", 62, 171, 186, 16, "const highlightSpring = {…}", 11.5, "Medium", "#D1D5DB")
+    b.text(win_l, "L Meta 2", 62, 189, 160, 14, "Code  •  12m ago", 10, "Regular", "#6B7280")
+
+    # Right Code Preview Card
+    code_box = b.frame(win_l, "Code Snippet Card", 290, 110, 352, 246, fills=[solid_fill("#06070B")], strokes=[solid_fill("#FFFFFF", 0.1)], radius=14)
+    b.rect(code_box, "Code Head Div", 0, 34, 352, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.text(code_box, "Code Label", 16, 9, 100, 16, "snippet", 11, "Medium", "#9CA3AF")
+    b.text(code_box, "Code Lines", 268, 9, 68, 16, "4 lines", 11, "Regular", "#6B7280", align_h="right")
+    for l_i, code_line in enumerate([
+        "1   fn spring_pop(scale: f32) -> f32 {",
+        "2       let stiffness = 460.0;",
+        "3       scale * stiffness.sqrt()",
+        "4   }",
+    ]):
+        b.text(code_box, f"Line {l_i}", 16, 48 + l_i * 24, 320, 18, code_line, 11.5, "Regular", "#E0E7FF")
+
+    b.rect(win_l, "L Copy Btn", 554, 396, 88, 32, fills=[solid_fill("#6366F1")], radius=9)
+    b.text(win_l, "L Copy Txt", 554, 404, 88, 16, "Copy ↵", 11.5, "SemiBold", "#FFFFFF", align_h="center")
+    b.text(win_l, "L Footer", 16, 455, 420, 16, "↑↓ Navigate   •   ↵ Copy   •   ⌘P Pin   •   ⌘, Settings", 10.5, "Regular", "#6B7280")
+
+    # Right Screen: Preferences Modal Open (660 x 480 at x=734, y=132)
+    win_r = b.frame(
+        ab0b,
+        "App Screen — Preferences Modal Open",
+        734,
+        132,
+        660,
+        480,
+        fills=[solid_fill("#0D0E14", 0.94)],
+        strokes=[solid_fill("#FFFFFF", 0.15)],
+        radius=16,
+        effects=[drop_shadow("#000000", 0.6, (0, 22), 48)],
+    )
+    b.rect(win_r, "Backdrop Scrim", 0, 0, 660, 480, fills=[solid_fill("#000000", 0.45)])
+    modal = b.frame(win_r, "Modal Panel", 80, 44, 500, 392, fills=[solid_fill("#141520", 0.98)], strokes=[solid_fill("#FFFFFF", 0.16)], radius=18, effects=[drop_shadow("#000000", 0.55, (0, 18), 38)])
+    b.text(modal, "M Title", 24, 20, 220, 22, "Clippy Preferences", 15.5, "Bold", "#F5F5F7")
+    b.text(modal, "M Sub", 24, 42, 320, 16, "Theme appearance, history limits & privacy guard", 11, "Regular", "#9CA3AF")
+    b.rect(modal, "M Head Div", 0, 72, 500, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+
+    for t_i, (t_lbl, sw_bg, sw_acc) in enumerate([("Obsidian", "#11121A", "#6366F1"), ("Frost", "#F1F5F9", "#4F46E5"), ("Midnight", "#030306", "#818CF8")]):
+        mx = 24 + t_i * 154
+        act = t_i == 0
+        b.rect(modal, f"M Theme {t_lbl}", mx, 96, 144, 62, fills=[solid_fill(sw_bg)], strokes=[solid_fill(sw_acc if act else "#FFFFFF", 0.9 if act else 0.12)], stroke_w=2.0 if act else 1.0, radius=12)
+        b.ellipse(modal, f"M Dot {t_lbl}", mx + 12, 112, 12, 12, fills=[solid_fill(sw_acc)])
+        b.text(modal, f"M Lbl {t_lbl}", mx + 32, 110, 100, 16, t_lbl, 11.5, "SemiBold", "#0F172A" if t_lbl == "Frost" else "#F5F5F7")
+
+    for c_i, cap in enumerate(["50 items", "100 items", "200 items", "500 items"]):
+        act = cap == "200 items"
+        b.rect(modal, f"M Cap {cap}", 24 + c_i * 115, 178, 106, 30, fills=[solid_fill("#6366F1" if act else "#FFFFFF", 0.24 if act else 0.05)], strokes=[solid_fill("#818CF8" if act else "#FFFFFF", 0.45 if act else 0.1)], radius=9)
+        b.text(modal, f"M Cap Txt {cap}", 24 + c_i * 115, 184, 106, 16, cap, 11, "SemiBold" if act else "Regular", "#FFFFFF" if act else "#9CA3AF", align_h="center")
+
+    b.rect(modal, "M Guard Row", 24, 228, 452, 50, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(modal, "M Guard T", 40, 237, 240, 16, "Privacy Guard", 12, "SemiBold", "#F5F5F7")
+    b.text(modal, "M Guard D", 40, 255, 320, 14, "Skip API keys, JWTs & PEM private keys", 10, "Regular", "#9CA3AF")
+    b.rect(modal, "M Switch 1", 422, 242, 40, 22, fills=[solid_fill("#10B981")], radius=999)
+    b.ellipse(modal, "M Knob 1", 442, 245, 16, 16, fills=[solid_fill("#FFFFFF")])
+
+    b.rect(modal, "M Pin Row", 24, 290, 452, 50, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(modal, "M Pin T", 40, 299, 240, 16, "Keep Window Open", 12, "SemiBold", "#F5F5F7")
+    b.text(modal, "M Pin D", 40, 317, 320, 14, "Stay visible when clicking outside Clippy", 10, "Regular", "#9CA3AF")
+    b.rect(modal, "M Switch 2", 422, 304, 40, 22, fills=[solid_fill("#FFFFFF", 0.14)], radius=999)
+    b.ellipse(modal, "M Knob 2", 425, 307, 16, 16, fills=[solid_fill("#FFFFFF")])
+
+    b.rect(modal, "M Replay Btn", 24, 352, 160, 28, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.text(modal, "M Replay Txt", 24, 358, 160, 16, "Replay Welcome Tour", 11, "Medium", "#E5E7EB", align_h="center")
+
+    # Caption cards below both desktop screens
+    for c_i, (c_title, c_desc, c_acc) in enumerate([
+        ("State 01 — Split Command Palette & Code Inspector", "Live search + sliding category tabs + numbered monospace code viewer + instant copy feedback.", "#A855F7"),
+        ("State 02 — Preferences & Theme Switcher Modal (⌘,)", "Switch between Obsidian Glass, Frost Light, and Midnight OLED, configure history cap & Privacy Guard.", "#6366F1"),
+    ]):
+        cx = 46 + c_i * 688
+        cap_card = b.frame(ab0b, f"Screen Caption {c_i}", cx, 650, 660, 160, fills=[solid_fill("#12131C", 0.94)], strokes=[solid_fill(c_acc, 0.25)], radius=18)
+        b.ellipse(cap_card, "Cap Dot", 28, 32, 12, 12, fills=[solid_fill(c_acc)])
+        b.text(cap_card, "Cap Title", 52, 28, 560, 22, c_title, 15.5, "Bold", "#F5F5F7")
+        b.text(cap_card, "Cap Desc", 52, 60, 570, 52, c_desc, 13, "Regular", "#9CA3AF")
+        b.rect(cap_card, "Cap Tag", 52, 114, 140, 24, fills=[solid_fill(c_acc, 0.15)], strokes=[solid_fill(c_acc, 0.35)], radius=999)
+        b.text(cap_card, "Cap Tag Txt", 52, 118, 140, 16, "60–120fps Motion", 10.5, "SemiBold", c_acc, align_h="center")
+
+    return ab0b
+
+
 def build_clippy_figcraft() -> dict:
     b = FigcraftBuilder()
 
@@ -520,12 +1022,18 @@ def build_clippy_figcraft() -> dict:
     tok_frost_muted = b.add_color_token(15, "ink/frost-muted", "#64748B")
 
     # ------------------------------------------------------------------
-    # ARTBOARD 1: Menu Bar & System Tray Icons (1120 x 520)
+    # ARTBOARD 00 & 00B: Full Product Landing Page & Desktop App Screens
+    # ------------------------------------------------------------------
+    build_landing_page_artboard(b, tok_obsidian, tok_ink, tok_muted)
+    add_app_screens_artboard(b, tok_obsidian)
+
+    # ------------------------------------------------------------------
+    # ARTBOARD 1: Menu Bar & System Tray Icons (1120 x 520 at x=1560)
     # ------------------------------------------------------------------
     ab1 = b.frame(
         1,
         "01 — Menu Bar & System Tray Icons",
-        0,
+        1560,
         0,
         1120,
         520,
@@ -629,7 +1137,7 @@ def build_clippy_figcraft() -> dict:
     ab2 = b.frame(
         1,
         "02 — Empty State Illustrations",
-        0,
+        1560,
         580,
         1120,
         540,
@@ -831,7 +1339,7 @@ def build_clippy_figcraft() -> dict:
     ab3 = b.frame(
         1,
         "03 — Custom Category Badges & Micro-Icons",
-        0,
+        1560,
         1180,
         1120,
         500,
@@ -963,7 +1471,7 @@ def build_clippy_figcraft() -> dict:
     ab4 = b.frame(
         1,
         "04 — UI Themes, Settings & Onboarding",
-        0,
+        1560,
         1740,
         1120,
         780,
@@ -1127,7 +1635,7 @@ def build_clippy_figcraft() -> dict:
     ab5 = b.frame(
         1,
         "05 — Packaging & Showcase Assets",
-        0,
+        1560,
         2580,
         1120,
         680,
@@ -1370,21 +1878,31 @@ def render_figcraft_thumbnail() -> bytes:
                 pixels[idx + 2] = b
                 pixels[idx + 3] = 255
 
-    # 5 miniature artboard cards across thumbnail
+    # Left column: Landing Page + Full Desktop App Screens
+    fill_rect(28, 22, 310, 240, 16, 17, 26)
+    fill_rect(54, 34, 258, 12, 34, 36, 52)
+    fill_rect(108, 60, 150, 22, 235, 238, 245)
+    fill_rect(74, 98, 218, 92, 99, 102, 241)
+    fill_rect(54, 204, 124, 44, 24, 26, 38)
+    fill_rect(190, 204, 122, 44, 16, 185, 129)
+
+    fill_rect(28, 274, 310, 66, 14, 15, 24)
+    fill_rect(44, 288, 132, 42, 99, 102, 241)
+    fill_rect(190, 288, 132, 42, 56, 189, 248)
+
+    # Right column: 5 Design System & Asset Artboards
     cards = [
-        (28, 56, 108, 248, (20, 20, 29), (99, 102, 241)),
-        (147, 56, 108, 248, (20, 20, 29), (56, 189, 248)),
-        (266, 56, 108, 248, (20, 20, 29), (16, 185, 129)),
-        (385, 56, 108, 248, (20, 20, 29), (245, 158, 11)),
-        (504, 56, 108, 248, (20, 20, 29), (168, 85, 247)),
+        (360, 22, 252, 54, (20, 20, 29), (99, 102, 241)),
+        (360, 86, 252, 54, (20, 20, 29), (56, 189, 248)),
+        (360, 150, 252, 54, (20, 20, 29), (16, 185, 129)),
+        (360, 214, 252, 62, (20, 20, 29), (245, 158, 11)),
+        (360, 286, 252, 54, (20, 20, 29), (168, 85, 247)),
     ]
     for cx, cy, cw, ch, bg, acc in cards:
         fill_rect(cx, cy, cw, ch, *bg)
-        fill_rect(cx + 12, cy + 16, 68, 8, 225, 228, 236)
-        fill_rect(cx + 12, cy + 32, 84, 5, 110, 118, 134)
-        fill_rect(cx + 12, cy + 54, 84, 124, 13, 13, 20)
-        fill_rect(cx + 32, cy + 86, 44, 58, *acc)
-        fill_rect(cx + 12, cy + 196, 84, 24, 34, 36, 48)
+        fill_rect(cx + 12, cy + 12, 112, 8, 225, 228, 236)
+        fill_rect(cx + 12, cy + 28, 168, 6, 110, 118, 134)
+        fill_rect(cx + cw - 42, cy + 12, 28, 28, *acc)
 
     return encode_rgba_png(w, h, pixels)
 
