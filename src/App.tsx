@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { Check, ClipboardList } from "lucide-react";
+import { Check } from "lucide-react";
 import { ClipListItem } from "./components/ClipListItem";
+import { EmptyStateCard, type EmptyVariant } from "./components/EmptyIllustrations";
 import { FILTER_TABS, FilterTabs } from "./components/FilterTabs";
 import { FooterBar } from "./components/FooterBar";
 import { PreviewPane } from "./components/PreviewPane";
@@ -354,15 +355,12 @@ export default function App() {
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    className="h-full min-h-[260px] flex flex-col items-center justify-center text-center px-6 text-white/40"
+                    className="h-full min-h-[260px] flex items-center justify-center"
                   >
-                    <ClipboardList className="w-7 h-7 mb-2 text-white/25" />
-                    <p className="text-[12.5px] font-medium text-white/60">
-                      No matching clips
-                    </p>
-                    <p className="text-[11px] text-white/35 mt-0.5">
-                      Try another search or switch filter tabs.
-                    </p>
+                    <EmptyStateCard
+                      compact
+                      {...getEmptyMeta(query, activeTab)}
+                    />
                   </motion.div>
                 ) : (
                   visibleClips.map((item) => (
@@ -412,4 +410,36 @@ export default function App() {
       </motion.div>
     </div>
   );
+}
+
+function getEmptyMeta(
+  query: string,
+  activeTab: FilterTab,
+): { variant: EmptyVariant; title: string; subtitle: string } {
+  if (query.trim().length > 0) {
+    return {
+      variant: "search",
+      title: "No matching clips",
+      subtitle: "Try another search term or switch filter tabs.",
+    };
+  }
+  if (activeTab === "pinned") {
+    return {
+      variant: "pinned",
+      title: "No pinned clips yet",
+      subtitle: "Press ⌘P on important clips to keep them anchored here.",
+    };
+  }
+  if (activeTab === "image") {
+    return {
+      variant: "images",
+      title: "No screenshots yet",
+      subtitle: "Copy an image or take a screenshot and it will appear here.",
+    };
+  }
+  return {
+    variant: "clipboard",
+    title: "Clipboard is empty",
+    subtitle: "Copy text, links, colors, code, or images to start collecting.",
+  };
 }

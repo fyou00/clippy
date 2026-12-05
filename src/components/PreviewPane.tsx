@@ -6,9 +6,9 @@ import {
   ExternalLink,
   Pin,
   PinOff,
-  Sparkles,
   Trash2,
 } from "lucide-react";
+import { EmptyStateCard } from "./EmptyIllustrations";
 import { popSpring } from "../lib/springs";
 import {
   formatBytes,
@@ -54,17 +54,13 @@ export function PreviewPane({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16 }}
-            className="flex-1 flex flex-col items-center justify-center p-6 text-center text-white/40"
+            className="flex-1 flex flex-col items-center justify-center p-6"
           >
-            <div className="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-3">
-              <Sparkles className="w-5 h-5 text-white/40" />
-            </div>
-            <p className="text-[13px] font-medium text-white/60">
-              No clip selected
-            </p>
-            <p className="text-[11.5px] text-white/35 mt-1 max-w-[220px]">
-              Copy text, colors, links, code, or screenshots and they&apos;ll appear here automatically.
-            </p>
+            <EmptyStateCard
+              variant="clipboard"
+              title="No clip selected"
+              subtitle="Copy text, colors, links, code, or screenshots and they'll appear here automatically."
+            />
           </motion.div>
         ) : (
           <motion.div
