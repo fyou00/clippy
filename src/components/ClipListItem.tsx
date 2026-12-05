@@ -73,44 +73,51 @@ export function ClipListItem({
       </div>
 
       <div className="relative z-10 flex items-center gap-1.5 shrink-0">
-        {item.pinned && (
-          <motion.span
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={popSpring}
-            className="flex items-center justify-center w-5 h-5 rounded-md bg-amber-500/15 text-amber-400"
-            title="Starred"
-          >
-            <Star className="w-3 h-3 fill-amber-400" />
-          </motion.span>
-        )}
-
-        <AnimatePresence mode="wait">
-          {isJustCopied ? (
+        <AnimatePresence initial={false}>
+          {item.pinned && (
             <motion.span
-              key="copied"
-              initial={{ scale: 0.5, opacity: 0 }}
+              key="star"
+              initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.6, opacity: 0 }}
+              exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.12 } }}
               transition={popSpring}
-              className="flex items-center justify-center w-5 h-5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-400"
+              className="flex items-center justify-center w-5 h-5 rounded-md bg-amber-500/15 text-amber-400"
+              title="Starred"
             >
-              <Check className="w-3 h-3" />
+              <Star className="w-3 h-3 fill-amber-400" />
             </motion.span>
-          ) : (
-            isSelected && (
-              <motion.span
-                key="enter"
-                initial={{ opacity: 0, x: -3 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0 }}
-                className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--clippy-kbd-bg)] text-[var(--clippy-text-muted)] font-mono"
-              >
-                ↵
-              </motion.span>
-            )
           )}
         </AnimatePresence>
+
+        <div className="relative flex items-center justify-center w-5 h-5 shrink-0">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {isJustCopied ? (
+              <motion.span
+                key="copied"
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.1 } }}
+                transition={popSpring}
+                className="flex items-center justify-center w-5 h-5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-400"
+              >
+                <Check className="w-3 h-3" />
+              </motion.span>
+            ) : (
+              isSelected && (
+                <motion.span
+                  key="enter"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.85 }}
+                  transition={{ duration: 0.12, ease: "easeOut" }}
+                  className="flex items-center justify-center w-5 h-5 rounded bg-[var(--clippy-kbd-bg)] text-[10px] text-[var(--clippy-text-muted)] font-mono"
+                >
+                  ↵
+                </motion.span>
+              )
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </motion.button>
   );
