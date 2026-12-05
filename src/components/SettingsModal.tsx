@@ -4,7 +4,7 @@ import {
   Check,
   ChevronDown,
   History,
-  Pin,
+  Lock,
   ShieldCheck,
   Sparkles,
   Trash2,
@@ -187,10 +187,10 @@ export function SettingsModal({
                   </div>
                   <div className="min-w-0">
                     <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
-                      Max Unpinned History
+                      Max Unstarred History
                     </div>
                     <div className="text-[10.5px] text-[var(--clippy-text-muted)] truncate">
-                      Oldest unpinned clips auto-prune past limit
+                      Oldest unstarred clips auto-prune past limit
                     </div>
                   </div>
                 </div>
@@ -273,7 +273,7 @@ export function SettingsModal({
                 />
 
                 <ToggleRow
-                  icon={<Pin className="w-4 h-4 text-amber-400" />}
+                  icon={<Lock className="w-4 h-4 text-amber-400" />}
                   title="Keep Window Open"
                   description="Stay visible even when clicking outside Clippy"
                   checked={keepOpen}
@@ -302,7 +302,7 @@ export function SettingsModal({
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-[11.5px] font-medium text-rose-400 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
-                <span>Clear Unpinned</span>
+                <span>Clear Unstarred</span>
               </motion.button>
             </div>
           </motion.div>

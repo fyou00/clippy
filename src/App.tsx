@@ -109,7 +109,7 @@ export default function App() {
 
     subscribeEvent<void>("clippy://cleared", () => {
       loadAllClips();
-      flashStatus("Cleared unpinned");
+      flashStatus("Cleared unstarred");
     }).then((fn) => {
       unlistenCleared = fn;
     });
@@ -127,7 +127,7 @@ export default function App() {
   const tabCounts = useMemo<Record<FilterTab, number>>(() => {
     const counts: Record<FilterTab, number> = {
       all: allClips.length,
-      pinned: 0,
+      starred: 0,
       text: 0,
       code: 0,
       link: 0,
@@ -135,7 +135,7 @@ export default function App() {
       image: 0,
     };
     for (const item of allClips) {
-      if (item.pinned) counts.pinned += 1;
+      if (item.pinned) counts.starred += 1;
       counts[item.kind] += 1;
     }
     return counts;
@@ -144,8 +144,8 @@ export default function App() {
   const visibleClips = useMemo(() => {
     const q = query.trim().toLowerCase();
     return allClips.filter((item) => {
-      if (activeTab === "pinned" && !item.pinned) return false;
-      if (activeTab !== "all" && activeTab !== "pinned" && item.kind !== activeTab) {
+      if (activeTab === "starred" && !item.pinned) return false;
+      if (activeTab !== "all" && activeTab !== "starred" && item.kind !== activeTab) {
         return false;
       }
       if (
@@ -213,9 +213,9 @@ export default function App() {
                 Number(b.pinned) - Number(a.pinned) || b.updated_at - a.updated_at,
             ),
         );
-        flashStatus(updated.pinned ? "Pinned clip" : "Unpinned clip");
+        flashStatus(updated.pinned ? "Starred clip" : "Unstarred clip");
       } catch (err) {
-        console.error("Failed to toggle pin:", err);
+        console.error("Failed to toggle star:", err);
       }
     },
     [flashStatus],
@@ -245,10 +245,10 @@ export default function App() {
       const removed = await clearUnpinnedClips();
       await loadAllClips();
       flashStatus(
-        removed > 0 ? `Cleared ${removed} items` : "No unpinned items",
+        removed > 0 ? `Cleared ${removed} items` : "No unstarred items",
       );
     } catch (err) {
-      console.error("Failed to clear unpinned:", err);
+      console.error("Failed to clear unstarred:", err);
     }
   }, [flashStatus, loadAllClips]);
 
@@ -256,7 +256,7 @@ export default function App() {
     const next = !keepOpen;
     setKeepOpen(next);
     await setKeepOpenState(next).catch(() => {});
-    flashStatus(next ? "Window pinned open" : "Auto-hide enabled");
+    flashStatus(next ? "Window locked open" : "Auto-hide enabled");
   }, [flashStatus, keepOpen]);
 
   const handleUpdateSettings = useCallback(
@@ -353,7 +353,7 @@ export default function App() {
         return;
       }
 
-      if (isMod && e.key.toLowerCase() === "p" && selectedItem) {
+      if (isMod && e.key.toLowerCase() === "s" && selectedItem) {
         e.preventDefault();
         handleTogglePin(selectedItem);
         return;
@@ -505,11 +505,11 @@ function getEmptyMeta(
       subtitle: "Try another search term or switch filter tabs.",
     };
   }
-  if (activeTab === "pinned") {
+  if (activeTab === "starred") {
     return {
-      variant: "pinned",
-      title: "No pinned clips yet",
-      subtitle: "Press ⌘P on important clips to keep them anchored here.",
+      variant: "starred",
+      title: "No starred clips yet",
+      subtitle: "Press ⌘S on important clips to keep them anchored here.",
     };
   }
   if (activeTab === "image") {

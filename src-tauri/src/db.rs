@@ -182,7 +182,7 @@ impl ClipDb {
         let mut owned_params: Vec<String> = Vec::new();
 
         if let Some(k) = kind.map(str::trim).filter(|k| !k.is_empty() && *k != "all") {
-            if k == "pinned" {
+            if k == "pinned" || k == "starred" {
                 conditions.push("pinned = 1".to_string());
             } else {
                 owned_params.push(k.to_string());

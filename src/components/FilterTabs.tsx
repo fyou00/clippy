@@ -1,19 +1,29 @@
+import type { ComponentType } from "react";
 import { motion } from "motion/react";
+import {
+  AlignLeft,
+  Code2,
+  Image as ImageIcon,
+  Layers,
+  Link2,
+  Palette,
+  Star,
+} from "lucide-react";
 import { pillSpring } from "../lib/springs";
 import type { FilterTab } from "../types";
-import { CategoryMicroIcon } from "./CategoryIcons";
 
 export const FILTER_TABS: Array<{
   id: FilterTab;
   label: string;
+  icon: ComponentType<{ className?: string }>;
 }> = [
-  { id: "all", label: "All" },
-  { id: "pinned", label: "Pinned" },
-  { id: "text", label: "Text" },
-  { id: "code", label: "Code" },
-  { id: "link", label: "Link" },
-  { id: "color", label: "Color" },
-  { id: "image", label: "Image" },
+  { id: "all", label: "All", icon: Layers },
+  { id: "starred", label: "Starred", icon: Star },
+  { id: "text", label: "Text", icon: AlignLeft },
+  { id: "code", label: "Code", icon: Code2 },
+  { id: "link", label: "Link", icon: Link2 },
+  { id: "color", label: "Color", icon: Palette },
+  { id: "image", label: "Image", icon: ImageIcon },
 ];
 
 interface FilterTabsProps {
@@ -26,6 +36,7 @@ export function FilterTabs({ activeTab, onSelectTab, counts }: FilterTabsProps) 
   return (
     <div className="flex items-center gap-1 px-3 py-2 border-b border-[var(--clippy-border)] bg-[var(--clippy-surface)] overflow-x-auto">
       {FILTER_TABS.map((tab) => {
+        const Icon = tab.icon;
         const isActive = activeTab === tab.id;
         const count = counts[tab.id] ?? 0;
 
@@ -48,11 +59,7 @@ export function FilterTabs({ activeTab, onSelectTab, counts }: FilterTabsProps) 
                 className="absolute inset-0 rounded-lg bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
               />
             )}
-            <CategoryMicroIcon
-              kind={tab.id}
-              active={isActive}
-              className="relative z-10 w-3.5 h-3.5"
-            />
+            <Icon className="relative z-10 w-3.5 h-3.5" />
             <span className="relative z-10">{tab.label}</span>
             {count > 0 && (
               <span

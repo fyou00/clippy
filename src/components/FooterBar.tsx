@@ -19,7 +19,7 @@ export function FooterBar({
         <ShortcutHint keys="↑↓" label="Navigate" />
         <ShortcutHint keys="↵" label="Copy" />
         <ShortcutHint keys="Tab" label="Filter" />
-        <ShortcutHint keys="⌘P" label="Pin" />
+        <ShortcutHint keys="⌘S" label="Star" />
         <ShortcutHint keys="⌘," label="Settings" />
         <ShortcutHint keys="Esc" label="Hide" />
       </div>
@@ -55,7 +55,7 @@ export function FooterBar({
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.93 }}
           onClick={onClearUnpinned}
-          title="Clear all unpinned items"
+          title="Clear all unstarred items"
           className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--clippy-surface)] hover:bg-rose-500/20 border border-[var(--clippy-border)] hover:border-rose-400/35 text-[var(--clippy-text-muted)] hover:text-rose-400 transition-colors cursor-pointer"
         >
           <Trash className="w-3 h-3" />

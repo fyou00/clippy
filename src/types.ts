@@ -1,6 +1,6 @@
 export type ClipKind = "text" | "code" | "link" | "color" | "image";
 
-export type FilterTab = "all" | "pinned" | ClipKind;
+export type FilterTab = "all" | "starred" | ClipKind;
 
 export type ThemeId = "obsidian" | "frost" | "midnight";
 

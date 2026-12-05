@@ -117,7 +117,7 @@ pub fn run() {
             }
 
             let toggle_item = MenuItem::with_id(app, "toggle", "Toggle Clippy (⇧⌘V)", true, None::<&str>)?;
-            let clear_item = MenuItem::with_id(app, "clear", "Clear Unpinned", true, None::<&str>)?;
+            let clear_item = MenuItem::with_id(app, "clear", "Clear Unstarred", true, None::<&str>)?;
             let quit_item = MenuItem::with_id(app, "quit", "Quit Clippy", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&toggle_item, &clear_item, &quit_item])?;
 

@@ -98,8 +98,8 @@ export async function fetchClips(query?: string, kind?: string): Promise<ClipIte
   const q = query?.trim().toLowerCase() ?? "";
   return mockClips
     .filter((item) => {
-      if (kind === "pinned" && !item.pinned) return false;
-      if (kind && kind !== "all" && kind !== "pinned" && item.kind !== kind) return false;
+      if (kind === "starred" && !item.pinned) return false;
+      if (kind && kind !== "all" && kind !== "starred" && item.kind !== kind) return false;
       if (
         q &&
         !item.content.toLowerCase().includes(q) &&

@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Pin, Search, Settings, X } from "lucide-react";
+import { Lock, Search, Settings, Unlock, X } from "lucide-react";
 import { popSpring } from "../lib/springs";
 
 interface SearchBarProps {
@@ -82,13 +82,17 @@ export function SearchBar({
           }`}
         >
           <motion.span
-            animate={{ rotate: keepOpen ? -35 : 0 }}
+            animate={{ scale: keepOpen ? 1.05 : 1 }}
             transition={popSpring}
             className="inline-flex"
           >
-            <Pin className="w-3 h-3" />
+            {keepOpen ? (
+              <Lock className="w-3 h-3" />
+            ) : (
+              <Unlock className="w-3 h-3" />
+            )}
           </motion.span>
-          <span>{keepOpen ? "Pinned" : "Float"}</span>
+          <span>{keepOpen ? "Locked" : "Float"}</span>
         </motion.button>
 
         <motion.button

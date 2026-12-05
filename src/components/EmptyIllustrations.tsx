@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-export type EmptyVariant = "clipboard" | "search" | "pinned" | "images";
+export type EmptyVariant = "clipboard" | "search" | "starred" | "images";
 
 interface EmptyStateCardProps {
   variant: EmptyVariant;
@@ -20,7 +20,7 @@ export function EmptyStateCard({
       <div className={compact ? "w-28 h-24 mb-2" : "w-36 h-32 mb-3"}>
         {variant === "clipboard" && <EmptyClipboardArt />}
         {variant === "search" && <EmptySearchArt />}
-        {variant === "pinned" && <EmptyPinnedArt />}
+        {variant === "starred" && <EmptyStarredArt />}
         {variant === "images" && <EmptyImagesArt />}
       </div>
       <p className="text-[13px] font-medium text-[var(--clippy-text-secondary)]">{title}</p>
@@ -209,17 +209,21 @@ function EmptySearchArt() {
   );
 }
 
-function EmptyPinnedArt() {
+function EmptyStarredArt() {
   return (
     <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible">
       <defs>
-        <radialGradient id="pin-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.24" />
+        <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.26" />
           <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="star-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FDE68A" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
       </defs>
 
-      <circle cx="80" cy="70" r="56" fill="url(#pin-glow)" />
+      <circle cx="80" cy="70" r="56" fill="url(#star-glow)" />
 
       {/* Warm card base */}
       <rect
@@ -236,33 +240,28 @@ function EmptyPinnedArt() {
       {/* Synchronized shadow pill */}
       <motion.ellipse
         cx="80"
-        cy="96"
-        rx="18"
+        cy="98"
+        rx="19"
         ry="4.5"
         fill="rgba(0,0,0,0.45)"
         animate={{ scaleX: [1, 0.82, 1], opacity: [0.45, 0.28, 0.45] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-        style={{ originX: "80px", originY: "96px" }}
+        style={{ originX: "80px", originY: "98px" }}
       />
 
-      {/* Floating angled thumbtack */}
+      {/* Floating golden 5-point Star */}
       <motion.g
-        animate={{ y: [0, -5, 0] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ y: [0, -5, 0], rotate: [-4, 4, -4] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+        style={{ originX: "80px", originY: "58px" }}
       >
-        <g transform="rotate(-24 82 60)">
-          <rect x="69" y="28" width="26" height="12" rx="6" fill="#F59E0B" />
-          <rect x="64" y="40" width="36" height="10" rx="5" fill="#FCD34D" />
-          <line
-            x1="82"
-            y1="50"
-            x2="82"
-            y2="72"
-            stroke="#E5E7EB"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-        </g>
+        <path
+          d="M80 31 L87.5 46.8 L104.8 49.3 L92.4 61.4 L95.3 78.6 L80 70.5 L64.7 78.6 L67.6 61.4 L55.2 49.3 L72.5 46.8 Z"
+          fill="url(#star-fill)"
+          stroke="rgba(255,255,255,0.45)"
+          strokeWidth="1.2"
+          strokeLinejoin="round"
+        />
       </motion.g>
 
       <motion.path
@@ -271,6 +270,13 @@ function EmptyPinnedArt() {
         animate={{ scale: [0.85, 1.15, 0.85], opacity: [0.55, 1, 0.55] }}
         transition={{ duration: 2.3, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "126px", originY: "40px" }}
+      />
+      <motion.path
+        d="M32 76 L33.5 80.5 L38 82 L33.5 83.5 L32 88 L30.5 83.5 L26 82 L30.5 80.5 Z"
+        fill="#FDE68A"
+        animate={{ scale: [1.1, 0.8, 1.1], opacity: [0.45, 0.9, 0.45] }}
+        transition={{ duration: 2.7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        style={{ originX: "32px", originY: "82px" }}
       />
     </svg>
   );

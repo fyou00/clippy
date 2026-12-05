@@ -4,8 +4,8 @@ import {
   Check,
   Copy,
   ExternalLink,
-  Pin,
-  PinOff,
+  Star,
+  StarOff,
   Trash2,
 } from "lucide-react";
 import { EmptyStateCard } from "./EmptyIllustrations";
@@ -113,11 +113,11 @@ export function PreviewPane({
                   }`}
                 >
                   {item.pinned ? (
-                    <PinOff className="w-3.5 h-3.5" />
+                    <StarOff className="w-3.5 h-3.5 text-amber-400" />
                   ) : (
-                    <Pin className="w-3.5 h-3.5" />
+                    <Star className="w-3.5 h-3.5" />
                   )}
-                  <span>{item.pinned ? "Unpin" : "Pin"}</span>
+                  <span>{item.pinned ? "Unstar" : "Star"}</span>
                 </motion.button>
 
                 <motion.button

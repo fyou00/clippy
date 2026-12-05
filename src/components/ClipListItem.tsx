@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Pin } from "lucide-react";
-import { CategoryGlassBadge } from "./CategoryIcons";
+import { AlignLeft, Check, Code2, Link2, Star } from "lucide-react";
 import { highlightSpring, popSpring } from "../lib/springs";
 import { formatRelativeTime } from "../lib/tauri";
 import type { ClipItem } from "../types";
@@ -51,7 +50,7 @@ export function ClipListItem({
         />
       )}
 
-      <div className="relative z-10 shrink-0">{renderLeadingBadge(item)}</div>
+      <div className="relative z-10 shrink-0">{renderLeadingIcon(item)}</div>
 
       <div className="relative z-10 flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
@@ -80,9 +79,9 @@ export function ClipListItem({
             animate={{ scale: 1, opacity: 1 }}
             transition={popSpring}
             className="flex items-center justify-center w-5 h-5 rounded-md bg-amber-500/15 text-amber-400"
-            title="Pinned"
+            title="Starred"
           >
-            <Pin className="w-3 h-3 -rotate-45" />
+            <Star className="w-3 h-3 fill-amber-400" />
           </motion.span>
         )}
 
@@ -117,7 +116,7 @@ export function ClipListItem({
   );
 }
 
-function renderLeadingBadge(item: ClipItem) {
+function renderLeadingIcon(item: ClipItem) {
   if (item.kind === "color") {
     const color = item.color_hex ?? item.content;
     return (
@@ -141,5 +140,25 @@ function renderLeadingBadge(item: ClipItem) {
     );
   }
 
-  return <CategoryGlassBadge kind={item.kind} />;
+  if (item.kind === "code") {
+    return (
+      <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-violet-500/15 border border-violet-400/25 text-violet-400">
+        <Code2 className="w-4 h-4" />
+      </div>
+    );
+  }
+
+  if (item.kind === "link") {
+    return (
+      <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-sky-500/15 border border-sky-400/25 text-sky-400">
+        <Link2 className="w-4 h-4" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--clippy-surface)] border border-[var(--clippy-border)] text-[var(--clippy-text-secondary)]">
+      <AlignLeft className="w-4 h-4" />
+    </div>
+  );
 }
