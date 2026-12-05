@@ -4,6 +4,7 @@ import type { AppSettings, ClipItem } from "../types";
 
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: "obsidian",
+  accent: "indigo",
   max_history: 200,
   ignore_sensitive: true,
   has_seen_onboarding: false,

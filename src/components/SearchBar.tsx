@@ -21,8 +21,8 @@ export function SearchBar({
       data-tauri-drag-region
       className="flex items-center gap-3 px-4 py-3 border-b border-[var(--clippy-border)] bg-[var(--clippy-surface)]"
     >
-      <div className="relative flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-500/15 border border-indigo-400/30 shrink-0">
-        <Search className="w-3.5 h-3.5 text-indigo-400" />
+      <div className="relative flex items-center justify-center w-6 h-6 rounded-lg bg-[var(--clippy-accent-soft)] border border-[var(--clippy-accent-border)] shrink-0">
+        <Search className="w-3.5 h-3.5 text-[var(--clippy-accent-text)]" />
         <motion.span
           aria-hidden="true"
           animate={{ scale: [1, 1.35, 1], opacity: [0.85, 0.35, 0.85] }}
@@ -39,7 +39,7 @@ export function SearchBar({
         placeholder="Search clipboard history, #hex, links, snippets..."
         spellCheck={false}
         autoComplete="off"
-        className="flex-1 bg-transparent text-[14px] text-[var(--clippy-text)] placeholder:text-[var(--clippy-text-muted)] outline-none selection:bg-indigo-500/35"
+        className="flex-1 bg-transparent text-[14px] text-[var(--clippy-text)] placeholder:text-[var(--clippy-text-muted)] outline-none selection:bg-[var(--clippy-accent-selection)]"
       />
 
       <AnimatePresence>

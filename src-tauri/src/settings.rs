@@ -4,9 +4,15 @@ use std::sync::Mutex;
 
 use serde::{Deserialize, Serialize};
 
+fn default_accent() -> String {
+    "indigo".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct AppSettings {
     pub theme: String,
+    #[serde(default = "default_accent")]
+    pub accent: String,
     pub max_history: usize,
     pub ignore_sensitive: bool,
     pub has_seen_onboarding: bool,
@@ -16,6 +22,7 @@ impl Default for AppSettings {
     fn default() -> Self {
         Self {
             theme: "obsidian".to_string(),
+            accent: default_accent(),
             max_history: 200,
             ignore_sensitive: true,
             has_seen_onboarding: false,
@@ -28,6 +35,10 @@ impl AppSettings {
         match self.theme.as_str() {
             "obsidian" | "frost" | "midnight" => {}
             _ => self.theme = "obsidian".to_string(),
+        }
+        match self.accent.as_str() {
+            "indigo" | "emerald" | "rose" | "amber" | "sky" => {}
+            _ => self.accent = default_accent(),
         }
         self.max_history = self.max_history.clamp(20, 1000);
         self
@@ -124,6 +135,7 @@ mod tests {
     fn sanitizes_theme_and_clamps_history() {
         let s = AppSettings {
             theme: "unknown".into(),
+            accent: "unknown".into(),
             max_history: 9999,
             ignore_sensitive: false,
             has_seen_onboarding: true,
@@ -131,6 +143,7 @@ mod tests {
         .sanitized();
 
         assert_eq!(s.theme, "obsidian");
+        assert_eq!(s.accent, "indigo");
         assert_eq!(s.max_history, 1000);
         assert!(!s.ignore_sensitive);
         assert!(s.has_seen_onboarding);
@@ -162,17 +175,36 @@ mod tests {
         let updated = store
             .update(AppSettings {
                 theme: "frost".into(),
+                accent: "rose".into(),
                 max_history: 100,
                 ignore_sensitive: true,
                 has_seen_onboarding: true,
             })
             .unwrap();
         assert_eq!(updated.theme, "frost");
+        assert_eq!(updated.accent, "rose");
 
         let reloaded = SettingsStore::load(path.clone());
         assert_eq!(reloaded.get(), updated);
 
         let _ = fs::remove_file(&path);
+    }
+
+    #[test]
+    fn deserializes_legacy_settings_without_accent() {
+        let raw = r#"{
+            "theme": "midnight",
+            "max_history": 100,
+            "ignore_sensitive": false,
+            "has_seen_onboarding": true
+        }"#;
+        let parsed: AppSettings = serde_json::from_str(raw).unwrap();
+        let clean = parsed.sanitized();
+        assert_eq!(clean.theme, "midnight");
+        assert_eq!(clean.accent, "indigo");
+        assert_eq!(clean.max_history, 100);
+        assert!(!clean.ignore_sensitive);
+        assert!(clean.has_seen_onboarding);
     }
 
     #[test]

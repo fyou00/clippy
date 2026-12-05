@@ -36,8 +36,8 @@ function EmptyClipboardArt() {
     <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible">
       <defs>
         <radialGradient id="clip-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#6366F1" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--clippy-accent, #6366F1)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--clippy-accent, #6366F1)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -82,7 +82,7 @@ function EmptyClipboardArt() {
           width="32"
           height="11"
           rx="5.5"
-          fill="#6366F1"
+          fill="var(--clippy-accent, #6366F1)"
         />
         <rect
           x="57"
@@ -106,7 +106,8 @@ function EmptyClipboardArt() {
           width="39"
           height="6"
           rx="3"
-          fill="rgba(99,102,241,0.5)"
+          fill="var(--clippy-accent, #6366F1)"
+          fillOpacity="0.55"
         />
       </motion.g>
 
@@ -120,7 +121,7 @@ function EmptyClipboardArt() {
       />
       <motion.path
         d="M30 96 L31.8 101.2 L37 103 L31.8 104.8 L30 110 L28.2 104.8 L23 103 L28.2 101.2 Z"
-        fill="#A5B4FC"
+        fill="var(--clippy-accent-text, #A5B4FC)"
         animate={{ scale: [1.1, 0.8, 1.1], opacity: [0.5, 0.95, 0.5] }}
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
         style={{ originX: "30px", originY: "103px" }}

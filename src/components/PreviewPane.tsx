@@ -139,7 +139,7 @@ export function PreviewPane({
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-semibold border transition-colors cursor-pointer ${
                     isJustCopied
                       ? "bg-emerald-500/25 border-emerald-400/45 text-emerald-400"
-                      : "bg-indigo-500 hover:bg-indigo-400 border-indigo-400/40 text-white shadow-[0_2px_12px_rgba(99,102,241,0.35)]"
+                      : "bg-[var(--clippy-accent)] hover:bg-[var(--clippy-accent-hover)] border-[var(--clippy-accent-border)] text-white shadow-[0_2px_12px_var(--clippy-accent-glow)]"
                   }`}
                 >
                   <AnimatePresence mode="wait">

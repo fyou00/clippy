@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { pillSpring, popSpring, windowSpring } from "../lib/springs";
-import type { AppSettings, ThemeId } from "../types";
+import type { AccentId, AppSettings, ThemeId } from "../types";
 
 interface SettingsModalProps {
   open: boolean;
@@ -30,7 +30,6 @@ const THEME_OPTIONS: Array<{
   desc: string;
   swatchBg: string;
   swatchBar: string;
-  swatchAccent: string;
 }> = [
   {
     id: "obsidian",
@@ -38,7 +37,6 @@ const THEME_OPTIONS: Array<{
     desc: "Dark translucent blur",
     swatchBg: "bg-[#11121a]",
     swatchBar: "bg-white/15",
-    swatchAccent: "bg-indigo-500",
   },
   {
     id: "frost",
@@ -46,7 +44,6 @@ const THEME_OPTIONS: Array<{
     desc: "Luminous frosted glass",
     swatchBg: "bg-[#f1f5f9]",
     swatchBar: "bg-slate-900/15",
-    swatchAccent: "bg-indigo-600",
   },
   {
     id: "midnight",
@@ -54,8 +51,15 @@ const THEME_OPTIONS: Array<{
     desc: "Deep pure black contrast",
     swatchBg: "bg-[#030306]",
     swatchBar: "bg-white/12",
-    swatchAccent: "bg-indigo-400",
   },
+];
+
+const ACCENT_OPTIONS: Array<{ id: AccentId; name: string; swatch: string }> = [
+  { id: "indigo", name: "Indigo", swatch: "#6366f1" },
+  { id: "emerald", name: "Emerald", swatch: "#10b981" },
+  { id: "rose", name: "Rose", swatch: "#f43f5e" },
+  { id: "amber", name: "Amber", swatch: "#f59e0b" },
+  { id: "sky", name: "Sky", swatch: "#0ea5e9" },
 ];
 
 const HISTORY_LIMITS = [20, 50, 100, 200];
@@ -72,6 +76,8 @@ export function SettingsModal({
 }: SettingsModalProps) {
   const [limitMenuOpen, setLimitMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const activeAccent =
+    ACCENT_OPTIONS.find((opt) => opt.id === settings.accent) ?? ACCENT_OPTIONS[0];
 
   useEffect(() => {
     if (!open) {
@@ -102,7 +108,7 @@ export function SettingsModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.14 }}
           onClick={onClose}
-          className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 backdrop-blur-sm p-5"
+          className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 10 }}
@@ -112,13 +118,13 @@ export function SettingsModal({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-[500px] rounded-2xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-visible"
           >
-            <div className="flex items-center justify-between px-5 py-3.5 rounded-t-2xl border-b border-[var(--clippy-border)]">
+            <div className="flex items-center justify-between px-5 py-3 rounded-t-2xl border-b border-[var(--clippy-border)]">
               <div>
                 <h2 className="text-[14.5px] font-semibold text-[var(--clippy-text)]">
                   Clippy Preferences
                 </h2>
                 <p className="text-[11.5px] text-[var(--clippy-text-muted)]">
-                  Theme appearance, history limits & privacy guard
+                  Theme, primary color, history limits & privacy guard
                 </p>
               </div>
               <motion.button
@@ -133,9 +139,9 @@ export function SettingsModal({
               </motion.button>
             </div>
 
-            <div className="p-5 space-y-4">
+            <div className="px-5 py-3.5 space-y-3">
               <div>
-                <label className="block text-[11.5px] font-semibold text-[var(--clippy-text-secondary)] mb-2">
+                <label className="block text-[11.5px] font-semibold text-[var(--clippy-text-secondary)] mb-1.5">
                   Appearance
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -155,15 +161,13 @@ export function SettingsModal({
                           <motion.div
                             layoutId="active-theme-ring"
                             transition={pillSpring}
-                            className="absolute inset-0 rounded-xl border-2 border-indigo-400 shadow-[0_0_16px_rgba(99,102,241,0.28)] pointer-events-none"
+                            className="absolute inset-0 rounded-xl border-2 border-[var(--clippy-accent)] shadow-[0_0_16px_var(--clippy-accent-glow)] pointer-events-none"
                           />
                         )}
                         <div
-                          className={`h-9 rounded-lg ${opt.swatchBg} border border-white/15 p-1.5 flex items-center gap-1.5 mb-2`}
+                          className={`h-8 rounded-lg ${opt.swatchBg} border border-white/15 p-1.5 flex items-center gap-1.5 mb-1.5`}
                         >
-                          <span
-                            className={`w-2.5 h-2.5 rounded-full ${opt.swatchAccent}`}
-                          />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[var(--clippy-accent)]" />
                           <span
                             className={`h-1.5 flex-1 rounded-full ${opt.swatchBar}`}
                           />
@@ -180,10 +184,54 @@ export function SettingsModal({
                 </div>
               </div>
 
+              <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+                <div className="min-w-0">
+                  <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
+                    Primary Color
+                  </div>
+                  <div className="text-[10.5px] text-[var(--clippy-text-muted)]">
+                    {activeAccent.name}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {ACCENT_OPTIONS.map((opt) => {
+                    const active = settings.accent === opt.id;
+                    return (
+                      <motion.button
+                        key={opt.id}
+                        type="button"
+                        whileHover={{ scale: 1.12 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={() =>
+                          onChangeSettings({ ...settings, accent: opt.id })
+                        }
+                        aria-label={`Primary color ${opt.name}`}
+                        aria-pressed={active}
+                        title={opt.name}
+                        className="relative flex items-center justify-center w-6 h-6 rounded-full border border-white/25 shadow-sm cursor-pointer"
+                        style={{ backgroundColor: opt.swatch }}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="active-accent-ring"
+                            transition={pillSpring}
+                            className="absolute -inset-1 rounded-full border-2 border-[var(--clippy-text)] pointer-events-none"
+                          />
+                        )}
+                        {active && (
+                          <Check className="w-3 h-3 text-white stroke-[3]" />
+                        )}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-8 h-8 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
-                    <History className="w-4 h-4 text-indigo-400" />
+                    <History className="w-4 h-4 text-[var(--clippy-accent-text)]" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
@@ -241,13 +289,13 @@ export function SettingsModal({
                               }}
                               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12px] tabular-nums transition-colors cursor-pointer ${
                                 selected
-                                  ? "bg-indigo-500/20 text-[var(--clippy-text)] font-semibold"
+                                  ? "bg-[var(--clippy-accent-soft)] text-[var(--clippy-text)] font-semibold"
                                   : "text-[var(--clippy-text-secondary)] hover:bg-[var(--clippy-surface-hover)] hover:text-[var(--clippy-text)]"
                               }`}
                             >
                               <span>{limit}</span>
                               {selected && (
-                                <Check className="w-3 h-3 text-indigo-400" />
+                                <Check className="w-3 h-3 text-[var(--clippy-accent-text)]" />
                               )}
                             </button>
                           );
@@ -290,7 +338,7 @@ export function SettingsModal({
                 onClick={onReplayOnboarding}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[11.5px] font-medium text-[var(--clippy-text-secondary)] cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <Sparkles className="w-3.5 h-3.5 text-[var(--clippy-accent-text)]" />
                 <span>Replay Welcome Tour</span>
               </motion.button>
 
@@ -347,7 +395,7 @@ function ToggleRow({
         aria-checked={checked}
         onClick={onToggle}
         className={`relative w-10 h-5.5 rounded-full transition-colors cursor-pointer shrink-0 p-0.5 ${
-          checked ? "bg-emerald-500" : "bg-[var(--clippy-kbd-bg)]"
+          checked ? "bg-[var(--clippy-accent)]" : "bg-[var(--clippy-kbd-bg)]"
         }`}
       >
         <motion.span

@@ -10,7 +10,8 @@ interface OnboardingModalProps {
 const HIGHLIGHTS = [
   {
     icon: Command,
-    color: "text-indigo-400 bg-indigo-500/15 border-indigo-400/30",
+    color:
+      "text-[var(--clippy-accent-text)] bg-[var(--clippy-accent-soft)] border-[var(--clippy-accent-border)]",
     title: "⇧⌘V Instant Summon",
     desc: "Pop Clippy open anywhere with tactile spring physics & keyboard navigation.",
   },
@@ -49,7 +50,12 @@ export function OnboardingModal({ open, onComplete }: OnboardingModalProps) {
             <motion.div
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 border border-white/25 shadow-[0_12px_30px_rgba(99,102,241,0.4)] flex items-center justify-center mb-4"
+              className="mx-auto w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center mb-4"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, var(--clippy-accent), var(--clippy-accent-end))",
+                boxShadow: "0 12px 30px var(--clippy-accent-glow)",
+              }}
             >
               <Sparkles className="w-7 h-7 text-white" />
             </motion.div>
@@ -96,7 +102,12 @@ export function OnboardingModal({ open, onComplete }: OnboardingModalProps) {
               whileTap={{ scale: 0.96 }}
               transition={popSpring}
               onClick={onComplete}
-              className="mt-5 w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white text-[13px] font-semibold shadow-[0_10px_24px_rgba(99,102,241,0.38)] cursor-pointer"
+              className="mt-5 w-full py-2.5 rounded-xl hover:brightness-110 transition-[filter] text-white text-[13px] font-semibold cursor-pointer"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, var(--clippy-accent), var(--clippy-accent-end))",
+                boxShadow: "0 10px 24px var(--clippy-accent-glow)",
+              }}
             >
               Start Using Clippy
             </motion.button>

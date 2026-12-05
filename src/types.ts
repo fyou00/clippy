@@ -4,8 +4,11 @@ export type FilterTab = "all" | "starred" | ClipKind;
 
 export type ThemeId = "obsidian" | "frost" | "midnight";
 
+export type AccentId = "indigo" | "emerald" | "rose" | "amber" | "sky";
+
 export interface AppSettings {
   theme: ThemeId;
+  accent: AccentId;
   max_history: number;
   ignore_sensitive: boolean;
   has_seen_onboarding: boolean;

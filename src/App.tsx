@@ -384,6 +384,7 @@ export default function App() {
   return (
     <div
       data-theme={settings.theme}
+      data-accent={settings.accent}
       className="h-screen w-screen bg-transparent flex items-stretch justify-stretch"
     >
       <motion.div

@@ -102,6 +102,86 @@
   --clippy-scroll-hover: rgba(255, 255, 255, 0.28);
 }
 
+[data-accent="indigo"] {
+  --clippy-accent: #6366f1;
+  --clippy-accent-hover: #818cf8;
+  --clippy-accent-end: #8b5cf6;
+  --clippy-accent-text: #818cf8;
+  --clippy-accent-soft: rgba(99, 102, 241, 0.16);
+  --clippy-accent-border: rgba(129, 140, 248, 0.38);
+  --clippy-accent-glow: rgba(99, 102, 241, 0.35);
+  --clippy-accent-selection: rgba(99, 102, 241, 0.35);
+}
+
+[data-theme="frost"][data-accent="indigo"] {
+  --clippy-accent-hover: #4f46e5;
+  --clippy-accent-text: #4f46e5;
+}
+
+[data-accent="emerald"] {
+  --clippy-accent: #10b981;
+  --clippy-accent-hover: #34d399;
+  --clippy-accent-end: #14b8a6;
+  --clippy-accent-text: #34d399;
+  --clippy-accent-soft: rgba(16, 185, 129, 0.16);
+  --clippy-accent-border: rgba(52, 211, 153, 0.38);
+  --clippy-accent-glow: rgba(16, 185, 129, 0.35);
+  --clippy-accent-selection: rgba(16, 185, 129, 0.32);
+}
+
+[data-theme="frost"][data-accent="emerald"] {
+  --clippy-accent-hover: #059669;
+  --clippy-accent-text: #059669;
+}
+
+[data-accent="rose"] {
+  --clippy-accent: #f43f5e;
+  --clippy-accent-hover: #fb7185;
+  --clippy-accent-end: #ec4899;
+  --clippy-accent-text: #fb7185;
+  --clippy-accent-soft: rgba(244, 63, 94, 0.16);
+  --clippy-accent-border: rgba(251, 113, 133, 0.38);
+  --clippy-accent-glow: rgba(244, 63, 94, 0.35);
+  --clippy-accent-selection: rgba(244, 63, 94, 0.32);
+}
+
+[data-theme="frost"][data-accent="rose"] {
+  --clippy-accent-hover: #e11d48;
+  --clippy-accent-text: #e11d48;
+}
+
+[data-accent="amber"] {
+  --clippy-accent: #d97706;
+  --clippy-accent-hover: #f59e0b;
+  --clippy-accent-end: #ea580c;
+  --clippy-accent-text: #fbbf24;
+  --clippy-accent-soft: rgba(245, 158, 11, 0.16);
+  --clippy-accent-border: rgba(251, 191, 36, 0.4);
+  --clippy-accent-glow: rgba(245, 158, 11, 0.35);
+  --clippy-accent-selection: rgba(245, 158, 11, 0.32);
+}
+
+[data-theme="frost"][data-accent="amber"] {
+  --clippy-accent-hover: #b45309;
+  --clippy-accent-text: #b45309;
+}
+
+[data-accent="sky"] {
+  --clippy-accent: #0ea5e9;
+  --clippy-accent-hover: #38bdf8;
+  --clippy-accent-end: #06b6d4;
+  --clippy-accent-text: #38bdf8;
+  --clippy-accent-soft: rgba(14, 165, 233, 0.16);
+  --clippy-accent-border: rgba(56, 189, 248, 0.38);
+  --clippy-accent-glow: rgba(14, 165, 233, 0.35);
+  --clippy-accent-selection: rgba(14, 165, 233, 0.32);
+}
+
+[data-theme="frost"][data-accent="sky"] {
+  --clippy-accent-hover: #0284c7;
+  --clippy-accent-text: #0284c7;
+}
+
 .clippy-scroll::-webkit-scrollbar {
   width: 5px;
   height: 5px;
