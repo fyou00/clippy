@@ -4,7 +4,7 @@ import {
   Check,
   ChevronDown,
   History,
-  Lock,
+  Pin,
   ShieldCheck,
   Sparkles,
   Trash2,
@@ -232,7 +232,7 @@ export function SettingsModal({
                 <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-7 h-7 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
-                      <History className="w-3.5 h-3.5 text-[var(--clippy-accent-text)]" />
+                      <History className="w-3.5 h-3.5 text-[var(--clippy-text-secondary)]" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[12px] font-semibold leading-tight text-[var(--clippy-text)]">
@@ -308,7 +308,9 @@ export function SettingsModal({
                 </div>
 
                 <ToggleRow
-                  icon={<ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />}
+                  icon={
+                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--clippy-text-secondary)]" />
+                  }
                   title="Privacy Guard"
                   description="Skip API keys, JWTs, GitHub tokens & PEM private keys"
                   checked={settings.ignore_sensitive}
@@ -321,7 +323,9 @@ export function SettingsModal({
                 />
 
                 <ToggleRow
-                  icon={<Lock className="w-3.5 h-3.5 text-amber-400" />}
+                  icon={
+                    <Pin className="w-3.5 h-3.5 text-[var(--clippy-text-secondary)]" />
+                  }
                   title="Always on Top"
                   description="Keep Clippy floating above other windows"
                   checked={keepOpen}
@@ -338,7 +342,7 @@ export function SettingsModal({
                 onClick={onReplayOnboarding}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[11.5px] font-medium text-[var(--clippy-text-secondary)] cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[var(--clippy-accent-text)]" />
+                <Sparkles className="w-3.5 h-3.5 text-[var(--clippy-text-secondary)]" />
                 <span>Replay Welcome Tour</span>
               </motion.button>
 
