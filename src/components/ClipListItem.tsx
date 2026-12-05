@@ -9,6 +9,7 @@ interface ClipListItemProps {
   item: ClipItem;
   isSelected: boolean;
   isJustCopied: boolean;
+  quickIndex?: number;
   onSelect: () => void;
   onActivate: () => void;
 }
@@ -17,6 +18,7 @@ export function ClipListItem({
   item,
   isSelected,
   isJustCopied,
+  quickIndex,
   onSelect,
   onActivate,
 }: ClipListItemProps) {
@@ -89,7 +91,7 @@ export function ClipListItem({
           )}
         </AnimatePresence>
 
-        <div className="relative flex items-center justify-center w-5 h-5 shrink-0">
+        <div className="relative flex items-center justify-center w-6 h-5 shrink-0">
           <AnimatePresence mode="popLayout" initial={false}>
             {isJustCopied ? (
               <motion.span
@@ -102,17 +104,28 @@ export function ClipListItem({
               >
                 <Check className="w-3 h-3" />
               </motion.span>
+            ) : isSelected ? (
+              <motion.span
+                key="enter"
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.85 }}
+                transition={{ duration: 0.12, ease: "easeOut" }}
+                className="flex items-center justify-center w-5 h-5 rounded bg-[var(--clippy-kbd-bg)] text-[10px] text-[var(--clippy-text-muted)] font-mono"
+              >
+                ↵
+              </motion.span>
             ) : (
-              isSelected && (
+              quickIndex !== undefined && (
                 <motion.span
-                  key="enter"
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.12, ease: "easeOut" }}
-                  className="flex items-center justify-center w-5 h-5 rounded bg-[var(--clippy-kbd-bg)] text-[10px] text-[var(--clippy-text-muted)] font-mono"
+                  key={`quick-${quickIndex}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 0.6 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.1 }}
+                  className="text-[9.5px] font-mono tabular-nums text-[var(--clippy-text-muted)]"
                 >
-                  ↵
+                  ⌘{quickIndex}
                 </motion.span>
               )
             )}

@@ -4,6 +4,8 @@ use std::sync::Mutex;
 
 use serde::{Deserialize, Serialize};
 
+use crate::shortcut::{default_shortcut, parse_shortcut};
+
 fn default_accent() -> String {
     "indigo".to_string()
 }
@@ -13,6 +15,10 @@ pub struct AppSettings {
     pub theme: String,
     #[serde(default = "default_accent")]
     pub accent: String,
+    #[serde(default = "default_shortcut")]
+    pub shortcut: String,
+    #[serde(default)]
+    pub direct_paste: bool,
     pub max_history: usize,
     pub ignore_sensitive: bool,
     pub has_seen_onboarding: bool,
@@ -23,6 +29,8 @@ impl Default for AppSettings {
         Self {
             theme: "obsidian".to_string(),
             accent: default_accent(),
+            shortcut: default_shortcut(),
+            direct_paste: false,
             max_history: 200,
             ignore_sensitive: true,
             has_seen_onboarding: false,
@@ -39,6 +47,9 @@ impl AppSettings {
         match self.accent.as_str() {
             "indigo" | "emerald" | "rose" | "amber" | "sky" => {}
             _ => self.accent = default_accent(),
+        }
+        if parse_shortcut(&self.shortcut).is_err() {
+            self.shortcut = default_shortcut();
         }
         self.max_history = self.max_history.clamp(20, 1000);
         self
@@ -136,6 +147,8 @@ mod tests {
         let s = AppSettings {
             theme: "unknown".into(),
             accent: "unknown".into(),
+            shortcut: "InvalidKey".into(),
+            direct_paste: true,
             max_history: 9999,
             ignore_sensitive: false,
             has_seen_onboarding: true,
@@ -144,6 +157,8 @@ mod tests {
 
         assert_eq!(s.theme, "obsidian");
         assert_eq!(s.accent, "indigo");
+        assert_eq!(s.shortcut, default_shortcut());
+        assert!(s.direct_paste);
         assert_eq!(s.max_history, 1000);
         assert!(!s.ignore_sensitive);
         assert!(s.has_seen_onboarding);
@@ -176,6 +191,8 @@ mod tests {
             .update(AppSettings {
                 theme: "frost".into(),
                 accent: "rose".into(),
+                shortcut: "Alt+Space".into(),
+                direct_paste: true,
                 max_history: 100,
                 ignore_sensitive: true,
                 has_seen_onboarding: true,
@@ -183,6 +200,8 @@ mod tests {
             .unwrap();
         assert_eq!(updated.theme, "frost");
         assert_eq!(updated.accent, "rose");
+        assert_eq!(updated.shortcut, "Alt+Space");
+        assert!(updated.direct_paste);
 
         let reloaded = SettingsStore::load(path.clone());
         assert_eq!(reloaded.get(), updated);
@@ -202,6 +221,8 @@ mod tests {
         let clean = parsed.sanitized();
         assert_eq!(clean.theme, "midnight");
         assert_eq!(clean.accent, "indigo");
+        assert_eq!(clean.shortcut, default_shortcut());
+        assert!(!clean.direct_paste);
         assert_eq!(clean.max_history, 100);
         assert!(!clean.ignore_sensitive);
         assert!(clean.has_seen_onboarding);

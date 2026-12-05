@@ -1,8 +1,11 @@
+mod autostart;
 mod classifier;
 mod commands;
 mod db;
 mod models;
+mod paste;
 mod settings;
+mod shortcut;
 mod tray;
 mod watcher;
 
@@ -13,7 +16,7 @@ use chrono::Utc;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager, WindowEvent};
-use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
+use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 use crate::db::ClipDb;
 use crate::settings::SettingsStore;
@@ -72,6 +75,7 @@ pub fn run() {
             let last_hash = Arc::new(Mutex::new(None));
             let keep_open = Arc::new(AtomicBool::new(false));
             let last_toggle_ms = Arc::new(AtomicI64::new(Utc::now().timestamp_millis()));
+            let toggle_menu_item = Arc::new(Mutex::new(None));
 
             app.manage(AppState {
                 db: Arc::clone(&db),
@@ -79,6 +83,7 @@ pub fn run() {
                 last_hash: Arc::clone(&last_hash),
                 keep_open: Arc::clone(&keep_open),
                 last_toggle_ms: Arc::clone(&last_toggle_ms),
+                toggle_menu_item: Arc::clone(&toggle_menu_item),
             });
 
             if let Some(window) = app.get_webview_window("main") {
@@ -110,16 +115,22 @@ pub fn run() {
                 });
             }
 
-            #[cfg(target_os = "macos")]
-            let shortcut = Shortcut::new(Some(Modifiers::SUPER | Modifiers::SHIFT), Code::KeyV);
-            #[cfg(not(target_os = "macos"))]
-            let shortcut = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::KeyV);
+            let initial_shortcut_spec = settings.get().shortcut;
+            let initial_shortcut = shortcut::parse_shortcut(&initial_shortcut_spec)
+                .or_else(|_| shortcut::parse_shortcut(&shortcut::default_shortcut()));
 
-            if let Err(err) = app.global_shortcut().register(shortcut) {
-                eprintln!("clippy: failed to register global shortcut: {err}");
+            if let Ok(sc) = initial_shortcut {
+                if let Err(err) = app.global_shortcut().register(sc) {
+                    eprintln!("clippy: failed to register global shortcut: {err}");
+                }
             }
 
-            let toggle_item = MenuItem::with_id(app, "toggle", "Toggle Clippy (⇧⌘V)", true, None::<&str>)?;
+            let toggle_label = format!(
+                "Toggle Clippy ({})",
+                shortcut::format_shortcut_display(&initial_shortcut_spec)
+            );
+            let toggle_item = MenuItem::with_id(app, "toggle", toggle_label, true, None::<&str>)?;
+            *toggle_menu_item.lock().unwrap_or_else(|e| e.into_inner()) = Some(toggle_item.clone());
             let clear_item = MenuItem::with_id(app, "clear", "Clear Unstarred", true, None::<&str>)?;
             let quit_item = MenuItem::with_id(app, "quit", "Quit Clippy", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&toggle_item, &clear_item, &quit_item])?;
@@ -185,6 +196,13 @@ pub fn run() {
             commands::get_keep_open,
             commands::get_settings,
             commands::update_settings,
+            commands::set_shortcut_recording,
+            commands::update_shortcut,
+            commands::get_autostart,
+            commands::set_autostart,
+            commands::check_accessibility,
+            commands::open_accessibility_settings,
+            commands::trigger_paste,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

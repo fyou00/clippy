@@ -8,7 +8,8 @@ use base64::Engine;
 use image::codecs::png::PngEncoder;
 use image::imageops::{resize, FilterType};
 use image::{ColorType, ImageEncoder, RgbaImage};
-use tauri::{AppHandle, Emitter};
+use tauri::menu::MenuItem;
+use tauri::{AppHandle, Emitter, Wry};
 
 use crate::classifier::{classify_text, hash_bytes, make_preview};
 use crate::db::ClipDb;
@@ -21,6 +22,7 @@ pub struct AppState {
     pub last_hash: Arc<Mutex<Option<String>>>,
     pub keep_open: Arc<AtomicBool>,
     pub last_toggle_ms: Arc<AtomicI64>,
+    pub toggle_menu_item: Arc<Mutex<Option<MenuItem<Wry>>>>,
 }
 
 pub fn spawn_clipboard_watcher(

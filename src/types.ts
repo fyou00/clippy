@@ -9,6 +9,8 @@ export type AccentId = "indigo" | "emerald" | "rose" | "amber" | "sky";
 export interface AppSettings {
   theme: ThemeId;
   accent: AccentId;
+  shortcut: string;
+  direct_paste: boolean;
   max_history: number;
   ignore_sensitive: boolean;
   has_seen_onboarding: boolean;

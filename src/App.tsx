@@ -8,6 +8,7 @@ import { OnboardingModal } from "./components/OnboardingModal";
 import { PreviewPane } from "./components/PreviewPane";
 import { SearchBar } from "./components/SearchBar";
 import { SettingsModal } from "./components/SettingsModal";
+import { formatShortcutDisplay } from "./lib/shortcuts";
 import { windowSpring } from "./lib/springs";
 import {
   clearUnpinnedClips,
@@ -22,6 +23,8 @@ import {
   setKeepOpenState,
   subscribeEvent,
   togglePinById,
+  triggerDirectPaste,
+  updateGlobalShortcut,
 } from "./lib/tauri";
 import type { AppSettings, ClipItem, FilterTab } from "./types";
 
@@ -200,10 +203,32 @@ export default function App() {
             ),
         );
         setJustCopiedId(item.id);
-        flashStatus("Copied to clipboard");
         if (copyTimerRef.current !== null) {
           window.clearTimeout(copyTimerRef.current);
         }
+
+        if (settings.direct_paste && !keepOpen) {
+          try {
+            await triggerDirectPaste();
+            setJustCopiedId((curr) => (curr === item.id ? null : curr));
+            return;
+          } catch (pasteErr) {
+            const msg =
+              typeof pasteErr === "string"
+                ? pasteErr
+                : pasteErr instanceof Error
+                  ? pasteErr.message
+                  : "";
+            if (msg.includes("accessibility_required")) {
+              flashStatus("Copied — grant Accessibility for Direct Paste");
+            } else {
+              flashStatus("Copied to clipboard");
+            }
+          }
+        } else {
+          flashStatus("Copied to clipboard");
+        }
+
         copyTimerRef.current = window.setTimeout(() => {
           copyTimerRef.current = null;
           setJustCopiedId((curr) => (curr === item.id ? null : curr));
@@ -215,7 +240,7 @@ export default function App() {
         console.error("Failed to copy clip:", err);
       }
     },
-    [flashStatus, keepOpen],
+    [flashStatus, keepOpen, settings.direct_paste],
   );
 
   const handleTogglePin = useCallback(
@@ -291,6 +316,15 @@ export default function App() {
     [flashStatus, loadAllClips],
   );
 
+  const handleUpdateShortcut = useCallback(
+    async (shortcut: string) => {
+      const saved = await updateGlobalShortcut(shortcut);
+      setSettings(saved);
+      flashStatus(`Shortcut set to ${formatShortcutDisplay(saved.shortcut)}`);
+    },
+    [flashStatus],
+  );
+
   const handleCompleteOnboarding = useCallback(async () => {
     setOnboardingOpen(false);
     const next = { ...settings, has_seen_onboarding: true };
@@ -335,6 +369,25 @@ export default function App() {
         searchInputRef.current?.focus();
         searchInputRef.current?.select();
         return;
+      }
+
+      if (isMod && !e.shiftKey && !e.altKey) {
+        const digitMatch = /^Digit([1-9])$/.exec(e.code);
+        const quickKey = digitMatch
+          ? digitMatch[1]
+          : /^[1-9]$/.test(e.key)
+            ? e.key
+            : null;
+        if (quickKey) {
+          const idx = Number.parseInt(quickKey, 10) - 1;
+          const target = visibleClips[idx];
+          if (target) {
+            e.preventDefault();
+            setSelectedId(target.id);
+            handleCopy(target);
+          }
+          return;
+        }
       }
 
       if (e.key === "Tab") {
@@ -442,12 +495,13 @@ export default function App() {
                     />
                   </motion.div>
                 ) : (
-                  visibleClips.map((item) => (
+                  visibleClips.map((item, idx) => (
                     <ClipListItem
                       key={item.id}
                       item={item}
                       isSelected={item.id === selectedId}
                       isJustCopied={item.id === justCopiedId}
+                      quickIndex={idx < 9 ? idx + 1 : undefined}
                       onSelect={() => setSelectedId(item.id)}
                       onActivate={() => handleCopy(item)}
                     />
@@ -477,6 +531,7 @@ export default function App() {
           keepOpen={keepOpen}
           onClose={() => setSettingsOpen(false)}
           onChangeSettings={handleUpdateSettings}
+          onUpdateShortcut={handleUpdateShortcut}
           onToggleKeepOpen={handleToggleKeepOpen}
           onReplayOnboarding={() => {
             setSettingsOpen(false);
@@ -487,6 +542,7 @@ export default function App() {
 
         <OnboardingModal
           open={onboardingOpen}
+          shortcutLabel={formatShortcutDisplay(settings.shortcut)}
           onComplete={handleCompleteOnboarding}
         />
       </motion.div>

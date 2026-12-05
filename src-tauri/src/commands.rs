@@ -5,10 +5,14 @@ use arboard::{Clipboard, ImageData};
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
 use tauri::{AppHandle, Manager, State, Window};
+use tauri_plugin_global_shortcut::GlobalShortcutExt;
 
+use crate::autostart;
 use crate::classifier::hash_bytes;
 use crate::models::ClipItem;
+use crate::paste;
 use crate::settings::AppSettings;
+use crate::shortcut::{format_shortcut_display, parse_shortcut};
 use crate::tray::{set_tray_state, TrayVisualState};
 use crate::watcher::AppState;
 
@@ -125,4 +129,96 @@ pub fn update_settings(
     let saved = state.settings.update(settings)?;
     state.db.prune_unpinned(saved.max_history)?;
     Ok(saved)
+}
+
+#[tauri::command]
+pub fn set_shortcut_recording(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    recording: bool,
+) -> Result<(), String> {
+    let gs = app.global_shortcut();
+    if recording {
+        let _ = gs.unregister_all();
+    } else {
+        let current = state.settings.get().shortcut;
+        let _ = gs.unregister_all();
+        if let Ok(parsed) = parse_shortcut(&current) {
+            gs.register(parsed)
+                .map_err(|e| format!("restore shortcut: {e}"))?;
+        }
+    }
+    Ok(())
+}
+
+#[tauri::command]
+pub fn update_shortcut(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    shortcut: String,
+) -> Result<AppSettings, String> {
+    let parsed = parse_shortcut(&shortcut)?;
+    let prev = state.settings.get();
+    let gs = app.global_shortcut();
+
+    let _ = gs.unregister_all();
+    if let Err(err) = gs.register(parsed) {
+        if let Ok(prev_parsed) = parse_shortcut(&prev.shortcut) {
+            let _ = gs.register(prev_parsed);
+        }
+        return Err(format!("Could not register shortcut: {err}"));
+    }
+
+    let mut next = prev;
+    next.shortcut = shortcut.trim().to_string();
+    let saved = state.settings.update(next)?;
+
+    if let Some(item) = state
+        .toggle_menu_item
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .as_ref()
+    {
+        let _ = item.set_text(format!(
+            "Toggle Clippy ({})",
+            format_shortcut_display(&saved.shortcut)
+        ));
+    }
+
+    Ok(saved)
+}
+
+#[tauri::command]
+pub fn get_autostart() -> bool {
+    autostart::is_enabled()
+}
+
+#[tauri::command]
+pub fn set_autostart(enabled: bool) -> Result<bool, String> {
+    autostart::set_enabled(enabled)
+}
+
+#[tauri::command]
+pub fn check_accessibility() -> bool {
+    paste::is_accessibility_trusted()
+}
+
+#[tauri::command]
+pub fn open_accessibility_settings() -> Result<(), String> {
+    paste::open_accessibility_settings()
+}
+
+#[tauri::command]
+pub fn trigger_paste(app: AppHandle) -> Result<(), String> {
+    if !paste::is_accessibility_trusted() {
+        return Err("accessibility_required".to_string());
+    }
+    if let Some(win) = app.get_webview_window("main") {
+        let _ = win.hide();
+    }
+    std::thread::spawn(|| {
+        std::thread::sleep(std::time::Duration::from_millis(120));
+        let _ = paste::simulate_cmd_v();
+    });
+    Ok(())
 }

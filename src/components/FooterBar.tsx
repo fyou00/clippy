@@ -18,6 +18,7 @@ export function FooterBar({
       <div className="flex items-center gap-2.5 overflow-hidden">
         <ShortcutHint keys="↑↓" label="Navigate" />
         <ShortcutHint keys="↵" label="Copy" />
+        <ShortcutHint keys="⌘1-9" label="Quick" />
         <ShortcutHint keys="Tab" label="Filter" />
         <ShortcutHint keys="⌘S" label="Star" />
       </div>

@@ -1,10 +1,13 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { DEFAULT_SHORTCUT } from "./shortcuts";
 import type { AppSettings, ClipItem } from "../types";
 
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: "obsidian",
   accent: "indigo",
+  shortcut: DEFAULT_SHORTCUT,
+  direct_paste: false,
   max_history: 200,
   ignore_sensitive: true,
   has_seen_onboarding: false,
@@ -88,6 +91,7 @@ let mockClips: ClipItem[] = [
   },
 ];
 let mockKeepOpen = false;
+let mockAutostart = false;
 
 export async function fetchClips(query?: string, kind?: string): Promise<ClipItem[]> {
   if (isTauriRuntime()) {
@@ -197,6 +201,54 @@ export async function saveSettings(settings: AppSettings): Promise<AppSettings> 
     // ignore storage errors
   }
   return settings;
+}
+
+export async function setShortcutRecording(recording: boolean): Promise<void> {
+  if (isTauriRuntime()) {
+    return invoke<void>("set_shortcut_recording", { recording });
+  }
+}
+
+export async function updateGlobalShortcut(shortcut: string): Promise<AppSettings> {
+  if (isTauriRuntime()) {
+    return invoke<AppSettings>("update_shortcut", { shortcut });
+  }
+  const current = await fetchSettings();
+  return saveSettings({ ...current, shortcut });
+}
+
+export async function fetchAutostart(): Promise<boolean> {
+  if (isTauriRuntime()) {
+    return invoke<boolean>("get_autostart");
+  }
+  return mockAutostart;
+}
+
+export async function setAutostartEnabled(enabled: boolean): Promise<boolean> {
+  if (isTauriRuntime()) {
+    return invoke<boolean>("set_autostart", { enabled });
+  }
+  mockAutostart = enabled;
+  return mockAutostart;
+}
+
+export async function checkAccessibilityPermission(): Promise<boolean> {
+  if (isTauriRuntime()) {
+    return invoke<boolean>("check_accessibility");
+  }
+  return true;
+}
+
+export async function openAccessibilitySettings(): Promise<void> {
+  if (isTauriRuntime()) {
+    return invoke<void>("open_accessibility_settings");
+  }
+}
+
+export async function triggerDirectPaste(): Promise<void> {
+  if (isTauriRuntime()) {
+    return invoke<void>("trigger_paste");
+  }
 }
 
 export async function subscribeEvent<T>(

@@ -4,32 +4,36 @@ import { popSpring, windowSpring } from "../lib/springs";
 
 interface OnboardingModalProps {
   open: boolean;
+  shortcutLabel?: string;
   onComplete: () => void;
 }
 
-const HIGHLIGHTS = [
-  {
-    icon: Command,
-    color:
-      "text-[var(--clippy-accent-text)] bg-[var(--clippy-accent-soft)] border-[var(--clippy-accent-border)]",
-    title: "⇧⌘V Instant Summon",
-    desc: "Pop Clippy open anywhere with tactile spring physics & keyboard navigation.",
-  },
-  {
-    icon: Palette,
-    color: "text-sky-400 bg-sky-500/15 border-sky-400/30",
-    title: "Smart Auto-Detection",
-    desc: "Rich previews for #HEX/RGB colors, code snippets, links, and screenshots.",
-  },
-  {
-    icon: ShieldCheck,
-    color: "text-emerald-400 bg-emerald-500/15 border-emerald-400/30",
-    title: "Privacy Guard & Themes",
-    desc: "Automatically ignores API tokens & private keys. Switch themes anytime (⌘,).",
-  },
-];
-
-export function OnboardingModal({ open, onComplete }: OnboardingModalProps) {
+export function OnboardingModal({
+  open,
+  shortcutLabel = "⇧⌘V",
+  onComplete,
+}: OnboardingModalProps) {
+  const highlights = [
+    {
+      icon: Command,
+      color:
+        "text-[var(--clippy-accent-text)] bg-[var(--clippy-accent-soft)] border-[var(--clippy-accent-border)]",
+      title: `${shortcutLabel} Instant Summon`,
+      desc: "Pop Clippy open anywhere with tactile spring physics & keyboard navigation.",
+    },
+    {
+      icon: Palette,
+      color: "text-sky-400 bg-sky-500/15 border-sky-400/30",
+      title: "Smart Auto-Detection",
+      desc: "Rich previews for #HEX/RGB colors, code snippets, links, and screenshots.",
+    },
+    {
+      icon: ShieldCheck,
+      color: "text-emerald-400 bg-emerald-500/15 border-emerald-400/30",
+      title: "Privacy Guard & Themes",
+      desc: "Automatically ignores API tokens & private keys. Switch themes anytime (⌘,).",
+    },
+  ];
   return (
     <AnimatePresence>
       {open && (
@@ -68,7 +72,7 @@ export function OnboardingModal({ open, onComplete }: OnboardingModalProps) {
             </p>
 
             <div className="mt-5 space-y-2.5 text-left">
-              {HIGHLIGHTS.map((item, idx) => {
+              {highlights.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <motion.div
