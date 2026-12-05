@@ -138,6 +138,7 @@ export function PreviewPane({
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
+                        transition={{ duration: 0.06 }}
                         className="inline-flex items-center gap-1.5"
                       >
                         <Copy className="w-3.5 h-3.5" />

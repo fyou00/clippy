@@ -23,30 +23,32 @@ export function FooterBar({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <AnimatePresence mode="wait">
-          {statusMessage ? (
-            <motion.span
-              key={statusMessage}
-              initial={{ opacity: 0, y: 4, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -4, scale: 0.94 }}
-              transition={popSpring}
-              className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-400 font-medium"
-            >
-              {statusMessage}
-            </motion.span>
-          ) : (
-            <motion.span
-              key="count"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="tabular-nums text-[var(--clippy-text-muted)]"
-            >
-              {totalCount} {totalCount === 1 ? "item" : "items"}
-            </motion.span>
-          )}
-        </AnimatePresence>
+        <div className="relative flex items-center justify-end">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {statusMessage ? (
+              <motion.span
+                key={statusMessage}
+                initial={{ opacity: 0, y: 4, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.94, transition: { duration: 0.1 } }}
+                transition={popSpring}
+                className="whitespace-nowrap px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-400 font-medium"
+              >
+                {statusMessage}
+              </motion.span>
+            ) : (
+              <motion.span
+                key="count"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: { duration: 0.12 } }}
+                exit={{ opacity: 0, transition: { duration: 0.06 } }}
+                className="whitespace-nowrap tabular-nums text-[var(--clippy-text-muted)]"
+              >
+                {totalCount} {totalCount === 1 ? "item" : "items"}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
 
         <motion.button
           type="button"

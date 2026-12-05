@@ -40,6 +40,15 @@ export default function App() {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const statusTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  const clearStatus = useCallback(() => {
+    if (statusTimerRef.current !== null) {
+      window.clearTimeout(statusTimerRef.current);
+      statusTimerRef.current = null;
+    }
+    setStatusMessage(null);
+  }, []);
 
   const flashStatus = useCallback((msg: string) => {
     setStatusMessage(msg);
@@ -47,6 +56,7 @@ export default function App() {
       window.clearTimeout(statusTimerRef.current);
     }
     statusTimerRef.current = window.setTimeout(() => {
+      statusTimerRef.current = null;
       setStatusMessage(null);
     }, 1800);
   }, []);
@@ -96,6 +106,7 @@ export default function App() {
     });
 
     subscribeEvent<void>("clippy://opened", () => {
+      clearStatus();
       setOpenCounter((c) => c + 1);
       loadAllClips();
       window.setTimeout(() => {
@@ -120,8 +131,11 @@ export default function App() {
       if (statusTimerRef.current !== null) {
         window.clearTimeout(statusTimerRef.current);
       }
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
     };
-  }, [flashStatus, loadAllClips]);
+  }, [clearStatus, flashStatus, loadAllClips]);
 
   const tabCounts = useMemo<Record<FilterTab, number>>(() => {
     const counts: Record<FilterTab, number> = {
@@ -187,12 +201,16 @@ export default function App() {
         );
         setJustCopiedId(item.id);
         flashStatus("Copied to clipboard");
-        window.setTimeout(() => {
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current);
+        }
+        copyTimerRef.current = window.setTimeout(() => {
+          copyTimerRef.current = null;
           setJustCopiedId((curr) => (curr === item.id ? null : curr));
           if (!keepOpen) {
             hideAppWindow().catch(() => {});
           }
-        }, 380);
+        }, 600);
       } catch (err) {
         console.error("Failed to copy clip:", err);
       }
