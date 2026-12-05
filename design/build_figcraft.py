@@ -514,6 +514,10 @@ def build_clippy_figcraft() -> dict:
     tok_rose = b.add_color_token(9, "accent/rose", "#F43F5E")
     tok_ink = b.add_color_token(10, "ink/primary", "#F5F5F7")
     tok_muted = b.add_color_token(11, "ink/muted", "#9CA3AF")
+    tok_frost = b.add_color_token(12, "surface/frost", "#F8FAFC", 0.88)
+    tok_midnight = b.add_color_token(13, "surface/midnight", "#030306", 0.96)
+    tok_frost_ink = b.add_color_token(14, "ink/frost-primary", "#0F172A")
+    tok_frost_muted = b.add_color_token(15, "ink/frost-muted", "#64748B")
 
     # ------------------------------------------------------------------
     # ARTBOARD 1: Menu Bar & System Tray Icons (1120 x 520)
@@ -953,6 +957,273 @@ def build_clippy_figcraft() -> dict:
         b.ellipse(pill, "Micro Dot", 12, 12, 12, 12, fills=[solid_fill(accent, 0.95 if active else 0.55)])
         b.text(pill, "Tab Label", 30, 9, 86, 18, label, 12, "SemiBold" if active else "Regular", "#FFFFFF" if active else "#9CA3AF")
 
+    # ------------------------------------------------------------------
+    # ARTBOARD 4: UI Themes, Settings & Onboarding (1120 x 780)
+    # ------------------------------------------------------------------
+    ab4 = b.frame(
+        1,
+        "04 — UI Themes, Settings & Onboarding",
+        0,
+        1740,
+        1120,
+        780,
+        fills=[solid_fill("#0B0B10")],
+        strokes=[solid_fill("#FFFFFF", 0.1)],
+        radius=24,
+        bound_fill=tok_obsidian,
+    )
+    b.text(ab4, "Title", 44, 34, 680, 32, "04 — UI Themes, Settings & Onboarding", 22, "Bold", "#F5F5F7", bound_fill=tok_ink)
+    b.text(
+        ab4,
+        "Subtitle",
+        44,
+        68,
+        880,
+        22,
+        "3 live theme variants (Obsidian Glass, Frost Light, Midnight OLED), Preferences panel, and First-Launch Onboarding",
+        13,
+        "Regular",
+        "#9CA3AF",
+        bound_fill=tok_muted,
+    )
+
+    theme_previews = [
+        ("Obsidian Glass", "obsidian", "#101016", "#FFFFFF", 0.11, "#F5F5F7", "#9CA3AF", "#6366F1", tok_obsidian),
+        ("Frost Light", "frost", "#F4F7FB", "#0F172A", 0.10, "#0F172A", "#64748B", "#4F46E5", tok_frost),
+        ("Midnight OLED", "midnight", "#030306", "#FFFFFF", 0.08, "#FAFAFA", "#71717A", "#818CF8", tok_midnight),
+    ]
+
+    for idx, (t_name, t_slug, bg_hex, fg_hex, row_a, ink_hex, muted_hex, acc_hex, bg_tok) in enumerate(theme_previews):
+        tx = 44 + idx * 352
+        t_win = b.frame(
+            ab4,
+            f"Theme Preview — {t_name}",
+            tx,
+            116,
+            328,
+            232,
+            fills=[solid_fill(bg_hex, 0.96)],
+            strokes=[solid_fill(fg_hex, 0.14)],
+            radius=18,
+            effects=[drop_shadow("#000000", 0.35, (0, 12), 26)],
+            bound_fill=bg_tok,
+        )
+        # Search row
+        b.rect(t_win, "Search Divider", 0, 44, 328, 1, fills=[solid_fill(fg_hex, 0.09)])
+        b.ellipse(t_win, "Search Icon", 16, 14, 16, 16, fills=[solid_fill(acc_hex, 0.25)], strokes=[solid_fill(acc_hex, 0.9)], stroke_w=1.4)
+        b.text(t_win, "Search Query", 40, 14, 180, 16, "Search clipboard…", 11.5, "Regular", muted_hex)
+        b.rect(t_win, "Shortcut Pill", 268, 12, 44, 20, fills=[solid_fill(fg_hex, 0.07)], radius=6)
+        b.text(t_win, "Shortcut", 268, 14, 44, 16, "⇧⌘V", 9.5, "SemiBold", muted_hex, align_h="center")
+
+        # Filter pills
+        for p_i, p_label in enumerate(["All", "Pinned", "Code", "Color"]):
+            px = 14 + p_i * 68
+            p_act = p_i == 0
+            b.rect(
+                t_win,
+                f"Pill — {p_label}",
+                px,
+                54,
+                62,
+                22,
+                fills=[solid_fill(fg_hex, 0.13 if p_act else 0.03)],
+                radius=7,
+            )
+            b.text(t_win, p_label, px, 57, 62, 16, p_label, 10, "SemiBold" if p_act else "Regular", ink_hex if p_act else muted_hex, align_h="center")
+
+        # Selected & secondary rows
+        b.rect(t_win, "Selected Highlight", 14, 90, 300, 44, fills=[solid_fill(fg_hex, row_a)], strokes=[solid_fill(fg_hex, 0.16)], radius=10)
+        b.rect(t_win, "Color Swatch", 24, 98, 28, 28, fills=[solid_fill(acc_hex)], radius=8)
+        b.text(t_win, "Clip 1", 62, 97, 190, 16, "#6366F1 — Accent Indigo", 11.5, "SemiBold", ink_hex)
+        b.text(t_win, "Clip 1 Meta", 62, 114, 150, 14, "Color • Just now", 9.5, "Regular", muted_hex)
+
+        b.rect(t_win, "Row 2 Badge", 24, 148, 28, 28, fills=[solid_fill("#10B981", 0.2)], strokes=[solid_fill("#10B981", 0.4)], radius=8)
+        b.text(t_win, "Clip 2", 62, 147, 210, 16, "https://v2.tauri.app", 11.5, "Medium", ink_hex)
+        b.text(t_win, "Clip 2 Meta", 62, 164, 150, 14, "Link • 4m ago", 9.5, "Regular", muted_hex)
+
+        # Theme footer tag
+        b.rect(t_win, "Footer Divider", 0, 190, 328, 1, fills=[solid_fill(fg_hex, 0.08)])
+        b.text(t_win, "Theme Name", 16, 201, 180, 18, t_name, 12, "SemiBold", ink_hex)
+        b.rect(t_win, "Theme Badge", 242, 199, 70, 22, fills=[solid_fill(acc_hex, 0.18)], radius=999)
+        b.text(t_win, "Theme Id", 242, 202, 70, 16, t_slug, 10, "SemiBold", acc_hex, align_h="center")
+
+    # Bottom-left: Settings & Preferences Panel (504 x 364)
+    settings_card = b.frame(
+        ab4,
+        "Settings & Preferences Modal",
+        44,
+        380,
+        504,
+        364,
+        fills=[solid_fill("#13141D", 0.96)],
+        strokes=[solid_fill("#FFFFFF", 0.12)],
+        radius=20,
+        effects=[drop_shadow("#000000", 0.45, (0, 16), 34)],
+    )
+    b.text(settings_card, "Header", 24, 20, 240, 24, "Clippy Preferences", 16, "Bold", "#F5F5F7")
+    b.text(settings_card, "Sub", 24, 44, 340, 16, "Theme, history retention & privacy guard", 11.5, "Regular", "#9CA3AF")
+
+    b.text(settings_card, "Lbl Theme", 24, 78, 140, 16, "Appearance", 11.5, "SemiBold", "#E5E7EB")
+    for t_i, (lbl, sw_bg, sw_acc) in enumerate([("Obsidian", "#14141E", "#6366F1"), ("Frost", "#F1F5F9", "#4F46E5"), ("Midnight", "#030306", "#818CF8")]):
+        sx = 24 + t_i * 154
+        act = t_i == 0
+        b.rect(settings_card, f"Theme Opt — {lbl}", sx, 100, 142, 56, fills=[solid_fill(sw_bg)], strokes=[solid_fill(sw_acc if act else "#FFFFFF", 0.85 if act else 0.14)], stroke_w=2.0 if act else 1.0, radius=12)
+        b.ellipse(settings_card, "Dot", sx + 12, 114, 12, 12, fills=[solid_fill(sw_acc)])
+        b.text(settings_card, "Opt Text", sx + 32, 112, 96, 16, lbl, 11.5, "SemiBold", "#0F172A" if lbl == "Frost" else "#F5F5F7")
+
+    b.text(settings_card, "Lbl Cap", 24, 174, 180, 16, "Max Unpinned History", 11.5, "SemiBold", "#E5E7EB")
+    for c_i, cap_lbl in enumerate(["50", "100", "200", "500"]):
+        cx0 = 24 + c_i * 115
+        act = cap_lbl == "200"
+        b.rect(settings_card, f"Cap — {cap_lbl}", cx0, 196, 106, 30, fills=[solid_fill("#6366F1" if act else "#FFFFFF", 0.24 if act else 0.05)], strokes=[solid_fill("#818CF8" if act else "#FFFFFF", 0.45 if act else 0.09)], radius=9)
+        b.text(settings_card, "Cap Txt", cx0, 202, 106, 18, f"{cap_lbl} items", 11, "SemiBold" if act else "Regular", "#FFFFFF" if act else "#9CA3AF", align_h="center")
+
+    # Privacy Guard Toggle row
+    b.rect(settings_card, "Privacy Row", 24, 244, 456, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(settings_card, "Privacy Title", 38, 253, 280, 16, "Privacy Guard (Skip Secrets)", 12, "SemiBold", "#F5F5F7")
+    b.text(settings_card, "Privacy Sub", 38, 270, 320, 14, "Ignores API keys, JWTs & PEM private keys", 10, "Regular", "#9CA3AF")
+    b.rect(settings_card, "Switch Track", 424, 257, 40, 22, fills=[solid_fill("#10B981", 0.85)], radius=999)
+    b.ellipse(settings_card, "Switch Knob", 444, 260, 16, 16, fills=[solid_fill("#FFFFFF")])
+
+    b.rect(settings_card, "Replay Tour Btn", 24, 308, 170, 34, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=10)
+    b.text(settings_card, "Replay Txt", 24, 316, 170, 18, "Replay Welcome Tour", 11.5, "Medium", "#E5E7EB", align_h="center")
+
+    # Bottom-right: First-Launch Onboarding Card (504 x 364)
+    onb_card = b.frame(
+        ab4,
+        "First-Launch Onboarding Card",
+        572,
+        380,
+        504,
+        364,
+        fills=[solid_fill("#13141D", 0.96)],
+        strokes=[solid_fill("#FFFFFF", 0.12)],
+        radius=20,
+        effects=[drop_shadow("#000000", 0.45, (0, 16), 34)],
+    )
+    b.ellipse(onb_card, "Hero Glow", 202, 16, 100, 100, fills=[solid_fill("#6366F1", 0.22)])
+    b.rect(onb_card, "Emblem", 224, 28, 56, 56, fills=[linear_gradient([(0.0, "#6366F1", 0.9), (1.0, "#8B5CF6", 0.9)])], strokes=[solid_fill("#FFFFFF", 0.28)], radius=16)
+    draw_clipboard_glyph(b, onb_card, 236, 40, 1.0, "#FFFFFF", "captured")
+    b.text(onb_card, "Onb Title", 42, 96, 420, 24, "Welcome to Clippy", 18, "Bold", "#F5F5F7", align_h="center")
+    b.text(onb_card, "Onb Sub", 42, 122, 420, 18, "Your tactile macOS clipboard palette", 12, "Regular", "#9CA3AF", align_h="center")
+
+    for r_i, (r_title, r_desc, r_col) in enumerate([
+        ("⇧⌘V Instant Summon", "Pop open anywhere with spring physics", "#6366F1"),
+        ("Smart Auto-Detection", "Rich previews for colors, code, links & images", "#38BDF8"),
+        ("Privacy Guard Built-in", "Automatically skips API tokens & private keys", "#10B981"),
+    ]):
+        ry = 156 + r_i * 46
+        b.rect(onb_card, f"Onb Row {r_i}", 32, ry, 440, 38, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.07)], radius=10)
+        b.ellipse(onb_card, "Row Dot", 46, ry + 13, 12, 12, fills=[solid_fill(r_col)])
+        b.text(onb_card, "Row Title", 68, ry + 6, 360, 14, r_title, 11.5, "SemiBold", "#F5F5F7")
+        b.text(onb_card, "Row Desc", 68, ry + 20, 380, 14, r_desc, 10, "Regular", "#9CA3AF")
+
+    b.rect(onb_card, "CTA Button", 142, 304, 220, 38, fills=[linear_gradient([(0.0, "#6366F1", 1.0), (1.0, "#4F46E5", 1.0)])], strokes=[solid_fill("#A5B4FC", 0.4)], radius=11)
+    b.text(onb_card, "CTA Label", 142, 314, 220, 18, "Start Using Clippy", 12.5, "SemiBold", "#FFFFFF", align_h="center")
+
+    # ------------------------------------------------------------------
+    # ARTBOARD 5: Packaging & Showcase Assets (1120 x 680)
+    # ------------------------------------------------------------------
+    ab5 = b.frame(
+        1,
+        "05 — Packaging & Showcase Assets",
+        0,
+        2580,
+        1120,
+        680,
+        fills=[solid_fill("#0B0B10")],
+        strokes=[solid_fill("#FFFFFF", 0.1)],
+        radius=24,
+        bound_fill=tok_obsidian,
+    )
+    b.text(ab5, "Title", 44, 34, 680, 32, "05 — Packaging & Showcase Assets", 22, "Bold", "#F5F5F7", bound_fill=tok_ink)
+    b.text(
+        ab5,
+        "Subtitle",
+        44,
+        68,
+        860,
+        22,
+        "macOS .dmg Installer Background (660×400 @2x) and GitHub README Hero Banner (1280×640)",
+        13,
+        "Regular",
+        "#9CA3AF",
+        bound_fill=tok_muted,
+    )
+
+    # DMG Installer Preview (left)
+    dmg_box = b.frame(
+        ab5,
+        "macOS DMG Installer Preview (660x400)",
+        44,
+        116,
+        495,
+        300,
+        fills=[linear_gradient([(0.0, "#0D0E16", 1.0), (1.0, "#121320", 1.0)])],
+        strokes=[solid_fill("#FFFFFF", 0.14)],
+        radius=18,
+        effects=[drop_shadow("#000000", 0.45, (0, 14), 30)],
+    )
+    b.ellipse(dmg_box, "DMG Glow Left", 64, 80, 140, 140, fills=[solid_fill("#6366F1", 0.16)])
+    b.ellipse(dmg_box, "DMG Glow Right", 290, 80, 140, 140, fills=[solid_fill("#10B981", 0.14)])
+    b.text(dmg_box, "DMG Title", 20, 20, 455, 22, "Install Clippy", 15, "Bold", "#F5F5F7", align_h="center")
+    b.text(dmg_box, "DMG Sub", 20, 44, 455, 16, "Drag Clippy into Applications to install", 11, "Regular", "#9CA3AF", align_h="center")
+    b.rect(dmg_box, "App Drop Slot", 78, 92, 112, 112, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#818CF8", 0.45)], radius=24)
+    b.rect(dmg_box, "Apps Drop Slot", 305, 92, 112, 112, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#34D399", 0.4)], radius=24)
+    b.vector(dmg_box, "Install Arrow", 216, 148, 62, 20, [(0, 10), (54, 10), (42, 0), (54, 10), (42, 20)], strokes=[solid_fill("#A5B4FC")], stroke_w=2.8)
+    b.text(dmg_box, "App Lbl", 78, 214, 112, 16, "Clippy.app", 11, "SemiBold", "#E5E7EB", align_h="center")
+    b.text(dmg_box, "Apps Lbl", 305, 214, 112, 16, "Applications", 11, "SemiBold", "#E5E7EB", align_h="center")
+
+    # GitHub Hero Banner Preview (right + wide)
+    banner_box = b.frame(
+        ab5,
+        "GitHub README Banner Preview (1280x640)",
+        563,
+        116,
+        513,
+        300,
+        fills=[linear_gradient([(0.0, "#0A0B12", 1.0), (1.0, "#121324", 1.0)])],
+        strokes=[solid_fill("#FFFFFF", 0.14)],
+        radius=18,
+        effects=[drop_shadow("#000000", 0.45, (0, 14), 30)],
+    )
+    b.ellipse(banner_box, "Banner Glow", 280, -30, 260, 260, fills=[solid_fill("#6366F1", 0.24)])
+    b.text(banner_box, "Badge", 28, 36, 150, 18, "RUST + TAURI V2", 10, "Bold", "#818CF8")
+    b.text(banner_box, "Hero H1", 28, 60, 210, 54, "Clippy", 28, "Bold", "#FFFFFF")
+    b.text(banner_box, "Hero Copy", 28, 98, 200, 48, "Tactile macOS clipboard manager with spring physics.", 11.5, "Regular", "#9CA3AF")
+    for f_i, f_txt in enumerate(["⇧⌘V", "SQLite", "Privacy Guard"]):
+        b.rect(banner_box, f"Tag {f_i}", 28 + f_i * 64, 160, 58, 22, fills=[solid_fill("#FFFFFF", 0.07)], strokes=[solid_fill("#FFFFFF", 0.12)], radius=7)
+        b.text(banner_box, f"TagTxt {f_i}", 28 + f_i * 64, 164, 58, 14, f_txt, 9.5, "Medium", "#E5E7EB", align_h="center")
+    # Floating app mockup inside banner
+    b.rect(banner_box, "Mock Window", 242, 46, 242, 206, fills=[solid_fill("#141520", 0.96)], strokes=[solid_fill("#FFFFFF", 0.18)], radius=14)
+    b.rect(banner_box, "Mock Highlight", 254, 102, 218, 34, fills=[solid_fill("#6366F1", 0.25)], strokes=[solid_fill("#818CF8", 0.45)], radius=8)
+    b.rect(banner_box, "Mock Row 2", 254, 144, 218, 30, fills=[solid_fill("#FFFFFF", 0.04)], radius=8)
+    b.rect(banner_box, "Mock Row 3", 254, 182, 218, 30, fills=[solid_fill("#FFFFFF", 0.04)], radius=8)
+
+    # Spec strip at bottom of Artboard 5
+    spec_strip = b.frame(
+        ab5,
+        "Export Asset Checklist",
+        44,
+        444,
+        1032,
+        192,
+        fills=[solid_fill("#14141D", 0.92)],
+        strokes=[solid_fill("#FFFFFF", 0.1)],
+        radius=18,
+    )
+    b.text(spec_strip, "Spec Header", 24, 20, 320, 20, "EXPORTED PACKAGING & REPO ASSETS", 11, "SemiBold", "#9CA3AF")
+    for s_i, (s_file, s_dim, s_desc, s_acc) in enumerate([
+        ("design/dmg-background.png", "660 × 400 px", "Bundled in tauri.conf.json → bundle.macOS.dmg", "#6366F1"),
+        ("design/dmg-background@2x.png", "1320 × 800 px", "Retina @2x macOS DMG installer backdrop", "#38BDF8"),
+        ("design/github-banner.png", "1280 × 640 px", "Hero showcase banner embedded in README.md", "#10B981"),
+    ]):
+        sx = 24 + s_i * 336
+        b.rect(spec_strip, f"Spec Card {s_i}", sx, 56, 312, 112, fills=[solid_fill("#0D0D14")], strokes=[solid_fill(s_acc, 0.28)], radius=14)
+        b.text(spec_strip, "File", sx + 18, 74, 276, 18, s_file, 12.5, "SemiBold", "#F5F5F7")
+        b.text(spec_strip, "Dim", sx + 18, 98, 160, 16, s_dim, 11.5, "Bold", s_acc)
+        b.text(spec_strip, "Desc", sx + 18, 122, 276, 32, s_desc, 11, "Regular", "#9CA3AF")
+
     return b.build_document()
 
 
@@ -1099,20 +1370,21 @@ def render_figcraft_thumbnail() -> bytes:
                 pixels[idx + 2] = b
                 pixels[idx + 3] = 255
 
-    # 3 miniature artboard cards across thumbnail
+    # 5 miniature artboard cards across thumbnail
     cards = [
-        (36, 46, 176, 268, (20, 20, 29), (99, 102, 241)),
-        (232, 46, 176, 268, (20, 20, 29), (56, 189, 248)),
-        (428, 46, 176, 268, (20, 20, 29), (16, 185, 129)),
+        (28, 56, 108, 248, (20, 20, 29), (99, 102, 241)),
+        (147, 56, 108, 248, (20, 20, 29), (56, 189, 248)),
+        (266, 56, 108, 248, (20, 20, 29), (16, 185, 129)),
+        (385, 56, 108, 248, (20, 20, 29), (245, 158, 11)),
+        (504, 56, 108, 248, (20, 20, 29), (168, 85, 247)),
     ]
     for cx, cy, cw, ch, bg, acc in cards:
         fill_rect(cx, cy, cw, ch, *bg)
-        fill_rect(cx + 16, cy + 18, 96, 10, 225, 228, 236)
-        fill_rect(cx + 16, cy + 36, 144, 6, 110, 118, 134)
-        fill_rect(cx + 16, cy + 62, 144, 142, 13, 13, 20)
-        fill_rect(cx + 58, cy + 98, 60, 68, *acc)
-        fill_rect(cx + 16, cy + 222, 66, 22, 34, 36, 48)
-        fill_rect(cx + 94, cy + 222, 66, 22, 34, 36, 48)
+        fill_rect(cx + 12, cy + 16, 68, 8, 225, 228, 236)
+        fill_rect(cx + 12, cy + 32, 84, 5, 110, 118, 134)
+        fill_rect(cx + 12, cy + 54, 84, 124, 13, 13, 20)
+        fill_rect(cx + 32, cy + 86, 44, 58, *acc)
+        fill_rect(cx + 12, cy + 196, 84, 24, 34, 36, 48)
 
     return encode_rgba_png(w, h, pixels)
 
