@@ -663,7 +663,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
     b.rect(stage, "Copied Toast", 648, 344, 152, 30, fills=[solid_fill("#10B981", 0.92)], radius=999)
     b.text(stage, "Copied Toast Txt", 648, 351, 152, 16, "✓ Copied to clipboard", 11, "Bold", "#052E16", align_h="center")
 
-    b.text(stage, "Stage Footer", 18, 442, 620, 16, "↑↓ Navigate   •   ↵ Copy   •   Tab Filter   •   ⌘S Star   •   ⌘, Settings   •   Esc Hide", 11, "Regular", "#6B7280")
+    b.text(stage, "Stage Footer", 18, 442, 620, 16, "↑↓ Navigate   •   ↵ Copy   •   ⌘1-9 Quick   •   Tab Filter   •   ⌘S Star", 11, "Regular", "#6B7280")
     b.text(stage, "Stage Count", 726, 442, 76, 16, "12 items", 11, "Medium", "#6B7280", align_h="right")
 
     # 3. Bento Feature Grid (y=1000..1760)
@@ -935,7 +935,7 @@ def add_app_screens_artboard(b: FigcraftBuilder, tok_obsidian: str) -> int:
 
     b.rect(win_l, "L Copy Btn", 554, 396, 88, 32, fills=[solid_fill("#6366F1")], radius=9)
     b.text(win_l, "L Copy Txt", 554, 404, 88, 16, "Copy ↵", 11.5, "SemiBold", "#FFFFFF", align_h="center")
-    b.text(win_l, "L Footer", 16, 455, 420, 16, "↑↓ Navigate   •   ↵ Copy   •   ⌘S Star   •   ⌘, Settings", 10.5, "Regular", "#6B7280")
+    b.text(win_l, "L Footer", 16, 455, 440, 16, "↑↓ Navigate   •   ↵ Copy   •   ⌘1-9 Quick   •   Tab Filter   •   ⌘S Star", 10.5, "Regular", "#6B7280")
 
     # Right Screen: Preferences Modal Open (660 x 480 at x=734, y=132)
     win_r = b.frame(
@@ -952,41 +952,54 @@ def add_app_screens_artboard(b: FigcraftBuilder, tok_obsidian: str) -> int:
     )
     b.rect(win_r, "Backdrop Scrim", 0, 0, 660, 480, fills=[solid_fill("#000000", 0.45)])
     modal = b.frame(win_r, "Modal Panel", 80, 44, 500, 392, fills=[solid_fill("#141520", 0.98)], strokes=[solid_fill("#FFFFFF", 0.16)], radius=18, effects=[drop_shadow("#000000", 0.55, (0, 18), 38)])
-    b.text(modal, "M Title", 24, 20, 220, 22, "Clippy Preferences", 15.5, "Bold", "#F5F5F7")
-    b.text(modal, "M Sub", 24, 42, 320, 16, "Theme appearance, history limits & privacy guard", 11, "Regular", "#9CA3AF")
-    b.rect(modal, "M Head Div", 0, 72, 500, 1, fills=[solid_fill("#FFFFFF", 0.08)])
+    b.text(modal, "M Title", 24, 16, 220, 20, "Clippy Preferences", 15, "Bold", "#F5F5F7")
+    b.text(modal, "M Sub", 24, 38, 250, 14, "Shortcuts, behavior & appearance", 11, "Regular", "#9CA3AF")
+    b.rect(modal, "M Tab Bg", 304, 16, 140, 28, fills=[solid_fill("#FFFFFF", 0.05)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.rect(modal, "M Tab Act", 307, 19, 66, 22, fills=[solid_fill("#FFFFFF", 0.14)], radius=6)
+    b.text(modal, "M Tab 1", 307, 22, 66, 16, "General", 10.5, "SemiBold", "#F5F5F7", align_h="center")
+    b.text(modal, "M Tab 2", 374, 22, 68, 16, "Appearance", 10.5, "Medium", "#9CA3AF", align_h="center")
+    b.rect(modal, "M Close", 452, 16, 28, 28, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.text(modal, "M Close X", 452, 22, 28, 16, "✕", 11, "Medium", "#9CA3AF", align_h="center")
+    b.rect(modal, "M Head Div", 0, 62, 500, 1, fills=[solid_fill("#FFFFFF", 0.08)])
 
-    for t_i, (t_lbl, sw_bg, sw_acc) in enumerate([("Obsidian", "#11121A", "#6366F1"), ("Frost", "#F1F5F9", "#4F46E5"), ("Midnight", "#030306", "#818CF8")]):
-        mx = 24 + t_i * 154
-        act = t_i == 0
-        b.rect(modal, f"M Theme {t_lbl}", mx, 96, 144, 62, fills=[solid_fill(sw_bg)], strokes=[solid_fill(sw_acc if act else "#FFFFFF", 0.9 if act else 0.12)], stroke_w=2.0 if act else 1.0, radius=12)
-        b.ellipse(modal, f"M Dot {t_lbl}", mx + 12, 112, 12, 12, fills=[solid_fill(sw_acc)])
-        b.text(modal, f"M Lbl {t_lbl}", mx + 32, 110, 100, 16, t_lbl, 11.5, "SemiBold", "#0F172A" if t_lbl == "Frost" else "#F5F5F7")
+    # Global Shortcut row
+    b.rect(modal, "M Sc Row", 24, 74, 452, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(modal, "M Sc T", 38, 82, 220, 16, "Global Shortcut", 12, "SemiBold", "#F5F5F7")
+    b.text(modal, "M Sc D", 38, 100, 240, 14, "Toggle Clippy anywhere", 10, "Regular", "#9CA3AF")
+    b.rect(modal, "M Sc Pill", 390, 84, 72, 28, fills=[solid_fill("#FFFFFF", 0.08)], strokes=[solid_fill("#FFFFFF", 0.14)], radius=8)
+    b.text(modal, "M Sc Txt", 390, 90, 72, 16, "⇧⌘V", 11.5, "SemiBold", "#F5F5F7", align_h="center")
 
-    for c_i, cap in enumerate(["50 items", "100 items", "200 items", "500 items"]):
-        act = cap == "200 items"
-        b.rect(modal, f"M Cap {cap}", 24 + c_i * 115, 178, 106, 30, fills=[solid_fill("#6366F1" if act else "#FFFFFF", 0.24 if act else 0.05)], strokes=[solid_fill("#818CF8" if act else "#FFFFFF", 0.45 if act else 0.1)], radius=9)
-        b.text(modal, f"M Cap Txt {cap}", 24 + c_i * 115, 184, 106, 16, cap, 11, "SemiBold" if act else "Regular", "#FFFFFF" if act else "#9CA3AF", align_h="center")
+    # Max Unstarred History row
+    b.rect(modal, "M Cap Row", 24, 132, 452, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(modal, "M Cap T", 38, 140, 220, 16, "Max Unstarred History", 12, "SemiBold", "#F5F5F7")
+    b.text(modal, "M Cap D", 38, 158, 280, 14, "Oldest unstarred clips auto-prune past limit", 10, "Regular", "#9CA3AF")
+    b.rect(modal, "M Cap Pill", 394, 142, 68, 28, fills=[solid_fill("#FFFFFF", 0.08)], strokes=[solid_fill("#FFFFFF", 0.14)], radius=8)
+    b.text(modal, "M Cap Txt", 394, 148, 68, 16, "200 ▾", 11.5, "SemiBold", "#F5F5F7", align_h="center")
 
-    b.rect(modal, "M Guard Row", 24, 228, 452, 50, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
-    b.text(modal, "M Guard T", 40, 237, 240, 16, "Privacy Guard", 12, "SemiBold", "#F5F5F7")
-    b.text(modal, "M Guard D", 40, 255, 320, 14, "Skip API keys, JWTs & PEM private keys", 10, "Regular", "#9CA3AF")
-    b.rect(modal, "M Switch 1", 422, 242, 40, 22, fills=[solid_fill("#10B981")], radius=999)
-    b.ellipse(modal, "M Knob 1", 442, 245, 16, 16, fills=[solid_fill("#FFFFFF")])
+    # 2x2 Compact Toggles
+    for tg_i, (tg_title, tg_desc, tg_on) in enumerate([
+        ("Direct Paste", "Auto-paste on Enter", True),
+        ("Launch at Login", "Start in Menu Bar", True),
+        ("Always on Top", "Float above windows", False),
+        ("Privacy Guard", "Skip keys & tokens", True),
+    ]):
+        tx = 24 + (tg_i % 2) * 232
+        ty = 192 + (tg_i // 2) * 70
+        b.rect(modal, f"M Tg Card {tg_i}", tx, ty, 220, 58, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+        b.text(modal, f"M Tg T {tg_i}", tx + 14, ty + 11, 140, 16, tg_title, 11.5, "SemiBold", "#F5F5F7")
+        b.text(modal, f"M Tg D {tg_i}", tx + 14, ty + 29, 145, 14, tg_desc, 10, "Regular", "#9CA3AF")
+        b.rect(modal, f"M Sw {tg_i}", tx + 170, ty + 18, 36, 20, fills=[solid_fill("#6366F1" if tg_on else "#FFFFFF", 1.0 if tg_on else 0.14)], radius=999)
+        b.ellipse(modal, f"M Kn {tg_i}", tx + (188 if tg_on else 173), ty + 21, 14, 14, fills=[solid_fill("#FFFFFF")])
 
-    b.rect(modal, "M Top Row", 24, 290, 452, 50, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
-    b.text(modal, "M Top T", 40, 299, 240, 16, "Always on Top", 12, "SemiBold", "#F5F5F7")
-    b.text(modal, "M Top D", 40, 317, 320, 14, "Keep Clippy floating above other windows", 10, "Regular", "#9CA3AF")
-    b.rect(modal, "M Switch 2", 422, 304, 40, 22, fills=[solid_fill("#FFFFFF", 0.14)], radius=999)
-    b.ellipse(modal, "M Knob 2", 425, 307, 16, 16, fills=[solid_fill("#FFFFFF")])
-
-    b.rect(modal, "M Replay Btn", 24, 352, 160, 28, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
-    b.text(modal, "M Replay Txt", 24, 358, 160, 16, "Replay Welcome Tour", 11, "Medium", "#E5E7EB", align_h="center")
+    b.rect(modal, "M Replay Btn", 24, 344, 156, 30, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.text(modal, "M Replay Txt", 24, 351, 156, 16, "Replay Welcome Tour", 11, "Medium", "#E5E7EB", align_h="center")
+    b.rect(modal, "M Clear Btn", 346, 344, 130, 30, fills=[solid_fill("#F43F5E", 0.16)], strokes=[solid_fill("#FB7185", 0.35)], radius=8)
+    b.text(modal, "M Clear Txt", 346, 351, 130, 16, "Clear Unstarred", 11, "Medium", "#FB7185", align_h="center")
 
     # Caption cards below both desktop screens
     for c_i, (c_title, c_desc, c_acc) in enumerate([
-        ("State 01 — Split Command Palette & Code Inspector", "Live search + sliding category tabs + numbered monospace code viewer + instant copy feedback.", "#A855F7"),
-        ("State 02 — Preferences & Theme Switcher Modal (⌘,)", "Switch between Obsidian Glass, Frost Light, and Midnight OLED, configure history cap & Privacy Guard.", "#6366F1"),
+        ("State 01 — Split Command Palette & Code Inspector", "Live search + sliding category tabs + numbered monospace code viewer + quick ⌘1-9 & Direct Paste.", "#A855F7"),
+        ("State 02 — Preferences & Shortcut Modal (⌘,)", "Customize global shortcut, Launch at Login, Direct Paste, 3 themes & 5 primary accent colors.", "#6366F1"),
     ]):
         cx = 46 + c_i * 688
         cap_card = b.frame(ab0b, f"Screen Caption {c_i}", cx, 650, 660, 160, fills=[solid_fill("#12131C", 0.94)], strokes=[solid_fill(c_acc, 0.25)], radius=18)
@@ -1420,33 +1433,42 @@ def build_clippy_figcraft() -> dict:
         radius=20,
         effects=[drop_shadow("#000000", 0.45, (0, 16), 34)],
     )
-    b.text(settings_card, "Header", 24, 20, 240, 24, "Clippy Preferences", 16, "Bold", "#F5F5F7")
-    b.text(settings_card, "Sub", 24, 44, 340, 16, "Theme, history retention & privacy guard", 11.5, "Regular", "#9CA3AF")
+    b.text(settings_card, "Header", 24, 18, 220, 22, "Clippy Preferences", 15.5, "Bold", "#F5F5F7")
+    b.text(settings_card, "Sub", 24, 41, 250, 15, "Shortcuts, behavior & appearance", 11, "Regular", "#9CA3AF")
+    b.rect(settings_card, "Tab Bg", 340, 18, 140, 28, fills=[solid_fill("#FFFFFF", 0.05)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.rect(settings_card, "Tab Act", 410, 21, 67, 22, fills=[solid_fill("#FFFFFF", 0.14)], radius=6)
+    b.text(settings_card, "Tab 1", 342, 24, 66, 16, "General", 10.5, "Medium", "#9CA3AF", align_h="center")
+    b.text(settings_card, "Tab 2", 410, 24, 67, 16, "Appearance", 10.5, "SemiBold", "#F5F5F7", align_h="center")
 
-    b.text(settings_card, "Lbl Theme", 24, 78, 140, 16, "Appearance", 11.5, "SemiBold", "#E5E7EB")
-    for t_i, (lbl, sw_bg, sw_acc) in enumerate([("Obsidian", "#14141E", "#6366F1"), ("Frost", "#F1F5F9", "#4F46E5"), ("Midnight", "#030306", "#818CF8")]):
+    b.text(settings_card, "Lbl Theme", 24, 72, 140, 16, "Theme", 11.5, "SemiBold", "#E5E7EB")
+    for t_i, (lbl, sw_bg) in enumerate([("Obsidian", "#14141E"), ("Frost", "#F1F5F9"), ("Midnight", "#030306")]):
         sx = 24 + t_i * 154
         act = t_i == 0
-        b.rect(settings_card, f"Theme Opt — {lbl}", sx, 100, 142, 56, fills=[solid_fill(sw_bg)], strokes=[solid_fill(sw_acc if act else "#FFFFFF", 0.85 if act else 0.14)], stroke_w=2.0 if act else 1.0, radius=12)
-        b.ellipse(settings_card, "Dot", sx + 12, 114, 12, 12, fills=[solid_fill(sw_acc)])
-        b.text(settings_card, "Opt Text", sx + 32, 112, 96, 16, lbl, 11.5, "SemiBold", "#0F172A" if lbl == "Frost" else "#F5F5F7")
+        b.rect(settings_card, f"Theme Opt — {lbl}", sx, 94, 142, 74, fills=[solid_fill(sw_bg)], strokes=[solid_fill("#6366F1" if act else "#FFFFFF", 0.9 if act else 0.14)], stroke_w=2.0 if act else 1.0, radius=12)
+        b.ellipse(settings_card, "Dot", sx + 12, 110, 12, 12, fills=[solid_fill("#6366F1")])
+        b.text(settings_card, "Opt Text", sx + 32, 108, 96, 16, lbl, 11.5, "SemiBold", "#0F172A" if lbl == "Frost" else "#F5F5F7")
+        b.text(settings_card, f"Opt Sub {t_i}", sx + 12, 136, 118, 14, "Dark glass" if t_i == 0 else ("Frosted light" if t_i == 1 else "Pure black"), 10, "Regular", "#64748B")
+
+    # Primary Color 5-swatch row
+    b.rect(settings_card, "Accent Row", 24, 184, 456, 46, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(settings_card, "Accent Lbl", 38, 199, 170, 16, "Primary Color  •  Indigo", 11.5, "SemiBold", "#F5F5F7")
+    for a_i, a_hex in enumerate(["#6366F1", "#10B981", "#F43F5E", "#F59E0B", "#0EA5E9"]):
+        ax = 328 + a_i * 28
+        if a_i == 0:
+            b.ellipse(settings_card, "Accent Ring", ax - 3, 194, 26, 26, fills=[], strokes=[solid_fill("#F5F5F7", 0.95)], stroke_w=2.0)
+        b.ellipse(settings_card, f"Accent Dot {a_i}", ax, 197, 20, 20, fills=[solid_fill(a_hex)])
 
     # Max Unstarred History dropdown row
-    b.rect(settings_card, "Limit Row", 24, 174, 456, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
-    b.text(settings_card, "Lbl Cap", 38, 183, 240, 16, "Max Unstarred History", 12, "SemiBold", "#F5F5F7")
-    b.text(settings_card, "Sub Cap", 38, 200, 290, 14, "Oldest unstarred clips auto-prune past limit", 10, "Regular", "#9CA3AF")
-    b.rect(settings_card, "Dropdown Pill", 396, 184, 68, 28, fills=[solid_fill("#FFFFFF", 0.08)], strokes=[solid_fill("#FFFFFF", 0.14)], radius=8)
-    b.text(settings_card, "Dropdown Txt", 396, 190, 68, 16, "200 ▾", 11.5, "SemiBold", "#F5F5F7", align_h="center")
-
-    # Privacy Guard Toggle row
-    b.rect(settings_card, "Privacy Row", 24, 244, 456, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
-    b.text(settings_card, "Privacy Title", 38, 253, 280, 16, "Privacy Guard (Skip Secrets)", 12, "SemiBold", "#F5F5F7")
-    b.text(settings_card, "Privacy Sub", 38, 270, 320, 14, "Ignores API keys, JWTs & PEM private keys", 10, "Regular", "#9CA3AF")
-    b.rect(settings_card, "Switch Track", 424, 257, 40, 22, fills=[solid_fill("#10B981", 0.85)], radius=999)
-    b.ellipse(settings_card, "Switch Knob", 444, 260, 16, 16, fills=[solid_fill("#FFFFFF")])
+    b.rect(settings_card, "Limit Row", 24, 242, 456, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(settings_card, "Lbl Cap", 38, 250, 240, 16, "Max Unstarred History", 12, "SemiBold", "#F5F5F7")
+    b.text(settings_card, "Sub Cap", 38, 268, 290, 14, "Oldest unstarred clips auto-prune past limit", 10, "Regular", "#9CA3AF")
+    b.rect(settings_card, "Dropdown Pill", 396, 252, 68, 28, fills=[solid_fill("#FFFFFF", 0.08)], strokes=[solid_fill("#FFFFFF", 0.14)], radius=8)
+    b.text(settings_card, "Dropdown Txt", 396, 258, 68, 16, "200 ▾", 11.5, "SemiBold", "#F5F5F7", align_h="center")
 
     b.rect(settings_card, "Replay Tour Btn", 24, 308, 170, 34, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=10)
     b.text(settings_card, "Replay Txt", 24, 316, 170, 18, "Replay Welcome Tour", 11.5, "Medium", "#E5E7EB", align_h="center")
+    b.rect(settings_card, "Clear Btn", 346, 308, 134, 34, fills=[solid_fill("#F43F5E", 0.16)], strokes=[solid_fill("#FB7185", 0.35)], radius=10)
+    b.text(settings_card, "Clear Txt", 346, 316, 134, 18, "Clear Unstarred", 11.5, "Medium", "#FB7185", align_h="center")
 
     # Bottom-right: First-Launch Onboarding Card (504 x 364)
     onb_card = b.frame(

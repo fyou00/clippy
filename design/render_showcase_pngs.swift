@@ -238,11 +238,21 @@ func drawGitHubBanner(outPath: String) {
 
         drawFlippedText(
             "Clippy",
-            at: CGPoint(x: 72, y: 178),
-            width: 440,
+            at: CGPoint(x: 154, y: 176),
+            width: 340,
             font: NSFont.systemFont(ofSize: 64, weight: .bold),
             color: hexColor(0xFFFFFF)
         )
+        if let appIcon = NSImage(contentsOfFile: "/Users/kindtomato/clippy/design/app-icon.png") {
+            appIcon.draw(
+                in: CGRect(x: 68, y: 176, width: 76, height: 76),
+                from: .zero,
+                operation: .sourceOver,
+                fraction: 1.0,
+                respectFlipped: true,
+                hints: [.interpolation: NSImageInterpolation.high]
+            )
+        }
         drawFlippedText(
             "Tactile macOS clipboard manager\nbuilt with spring physics, SQLite,\nand native glass vibrancy.",
             at: CGPoint(x: 72, y: 266),
@@ -253,9 +263,9 @@ func drawGitHubBanner(outPath: String) {
 
         let pills: [(String, UInt32)] = [
             ("⇧⌘V Summon", 0x6366F1),
-            ("Smart Detect", 0x38BDF8),
-            ("Privacy Guard", 0x10B981),
-            ("3 Themes", 0xF59E0B),
+            ("Direct Paste", 0x38BDF8),
+            ("⌘1–⌘9 Quick", 0x10B981),
+            ("5 Accent Colors", 0xF59E0B),
         ]
         for (i, (label, col)) in pills.enumerated() {
             let colIdx = i % 2
@@ -329,8 +339,16 @@ func drawGitHubBanner(outPath: String) {
                 drawRoundedRect(cg: cg, rect: CGRect(x: 560, y: ry, width: 250, height: 48), radius: 11, fill: hexColor(0xFFFFFF, 0.11), stroke: hexColor(0xFFFFFF, 0.16))
             }
             drawRoundedRect(cg: cg, rect: CGRect(x: 570, y: ry + 9, width: 30, height: 30), radius: 8, fill: hexColor(col, sel ? 1.0 : 0.25), stroke: hexColor(col, 0.45))
-            drawFlippedText(title, at: CGPoint(x: 610, y: ry + 8), width: 190, font: NSFont.systemFont(ofSize: 12, weight: .semibold), color: hexColor(sel ? 0xFFFFFF : 0xD4D4D8))
-            drawFlippedText(meta, at: CGPoint(x: 610, y: ry + 26), width: 180, font: NSFont.systemFont(ofSize: 10, weight: .regular), color: hexColor(0x71717A))
+            drawFlippedText(title, at: CGPoint(x: 610, y: ry + 8), width: 162, font: NSFont.systemFont(ofSize: 12, weight: .semibold), color: hexColor(sel ? 0xFFFFFF : 0xD4D4D8))
+            drawFlippedText(meta, at: CGPoint(x: 610, y: ry + 26), width: 162, font: NSFont.systemFont(ofSize: 10, weight: .regular), color: hexColor(0x71717A))
+            drawFlippedText(
+                sel ? "↵" : "⌘\(i + 1)",
+                at: CGPoint(x: 774, y: ry + 16),
+                width: 28,
+                font: NSFont.monospacedSystemFont(ofSize: 10, weight: .medium),
+                color: hexColor(0x9CA3AF, sel ? 0.85 : 0.45),
+                alignment: .right
+            )
         }
 
         // Right color preview card inside mockup
@@ -349,7 +367,7 @@ func drawGitHubBanner(outPath: String) {
         drawRoundedRect(cg: cg, rect: CGRect(x: 1106, y: 462, width: 80, height: 30), radius: 8, fill: hexColor(0x6366F1), stroke: hexColor(0x818CF8, 0.5))
         drawFlippedText("Copy ↵", at: CGPoint(x: 1106, y: 469), width: 80, font: NSFont.systemFont(ofSize: 11.5, weight: .semibold), color: hexColor(0xFFFFFF), alignment: .center)
 
-        drawFlippedText("↑↓ Navigate   •   ↵ Copy   •   Tab Filter   •   ⌘S Star   •   ⌘, Settings", at: CGPoint(x: 564, y: 519), width: 450, font: NSFont.systemFont(ofSize: 10.5, weight: .regular), color: hexColor(0x71717A))
+        drawFlippedText("↑↓ Navigate   •   ↵ Copy   •   ⌘1-9 Quick   •   Tab Filter   •   ⌘S Star", at: CGPoint(x: 564, y: 519), width: 470, font: NSFont.systemFont(ofSize: 10.5, weight: .regular), color: hexColor(0x71717A))
     }
 }
 
