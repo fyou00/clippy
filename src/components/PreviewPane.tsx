@@ -4,8 +4,6 @@ import {
   Check,
   Copy,
   ExternalLink,
-  Star,
-  StarOff,
   Trash2,
 } from "lucide-react";
 import { EmptyStateCard } from "./EmptyIllustrations";
@@ -21,7 +19,6 @@ interface PreviewPaneProps {
   item: ClipItem | null;
   isJustCopied: boolean;
   onCopy: (item: ClipItem) => void;
-  onTogglePin: (item: ClipItem) => void;
   onDelete: (item: ClipItem) => void;
 }
 
@@ -29,7 +26,6 @@ export function PreviewPane({
   item,
   isJustCopied,
   onCopy,
-  onTogglePin,
   onDelete,
 }: PreviewPaneProps) {
   const [copiedSubValue, setCopiedSubValue] = useState<string | null>(null);
@@ -101,25 +97,6 @@ export function PreviewPane({
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.94 }}
-                  onClick={() => onTogglePin(item)}
-                  className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium border transition-colors cursor-pointer ${
-                    item.pinned
-                      ? "bg-amber-500/20 border-amber-400/40 text-amber-400"
-                      : "bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border-[var(--clippy-border)] text-[var(--clippy-text-secondary)]"
-                  }`}
-                >
-                  {item.pinned ? (
-                    <StarOff className="w-3.5 h-3.5 text-amber-400" />
-                  ) : (
-                    <Star className="w-3.5 h-3.5" />
-                  )}
-                  <span>{item.pinned ? "Unstar" : "Star"}</span>
-                </motion.button>
-
                 <motion.button
                   type="button"
                   whileHover={{ scale: 1.04 }}

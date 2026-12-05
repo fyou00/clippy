@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { Check } from "lucide-react";
 import { ClipListItem } from "./components/ClipListItem";
 import { EmptyStateCard, type EmptyVariant } from "./components/EmptyIllustrations";
 import { FILTER_TABS, FilterTabs } from "./components/FilterTabs";
@@ -9,7 +8,7 @@ import { OnboardingModal } from "./components/OnboardingModal";
 import { PreviewPane } from "./components/PreviewPane";
 import { SearchBar } from "./components/SearchBar";
 import { SettingsModal } from "./components/SettingsModal";
-import { popSpring, windowSpring } from "./lib/springs";
+import { windowSpring } from "./lib/springs";
 import {
   clearUnpinnedClips,
   copyClipById,
@@ -187,7 +186,7 @@ export default function App() {
             ),
         );
         setJustCopiedId(item.id);
-        flashStatus("Copied!");
+        flashStatus("Copied to clipboard");
         window.setTimeout(() => {
           setJustCopiedId((curr) => (curr === item.id ? null : curr));
           if (!keepOpen) {
@@ -444,7 +443,6 @@ export default function App() {
             item={selectedItem}
             isJustCopied={selectedItem !== null && selectedItem.id === justCopiedId}
             onCopy={handleCopy}
-            onTogglePin={handleTogglePin}
             onDelete={handleDelete}
           />
         </div>
@@ -473,21 +471,6 @@ export default function App() {
           open={onboardingOpen}
           onComplete={handleCompleteOnboarding}
         />
-
-        <AnimatePresence>
-          {justCopiedId !== null && (
-            <motion.div
-              initial={{ opacity: 0, y: 12, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.92 }}
-              transition={popSpring}
-              className="pointer-events-none absolute bottom-12 right-5 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/90 text-neutral-950 text-[12px] font-semibold shadow-[0_8px_24px_rgba(16,185,129,0.45)]"
-            >
-              <Check className="w-3.5 h-3.5 stroke-[2.75]" />
-              <span>Copied to clipboard</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.div>
     </div>
   );
