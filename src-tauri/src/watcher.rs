@@ -25,6 +25,7 @@ pub fn spawn_clipboard_watcher(
     app_handle: AppHandle,
     db: Arc<ClipDb>,
     last_hash: Arc<Mutex<Option<String>>>,
+    keep_open: Arc<AtomicBool>,
 ) {
     std::thread::spawn(move || {
         let mut clipboard: Option<Clipboard> = None;
@@ -68,6 +69,10 @@ pub fn spawn_clipboard_watcher(
                         };
                         if let Ok(saved) = db.upsert_clip(clip) {
                             let _ = app_handle.emit("clippy://new-item", &saved);
+                            crate::tray::flash_captured_tray(
+                                app_handle.clone(),
+                                Arc::clone(&keep_open),
+                            );
                         }
                     }
                     continue;
@@ -127,6 +132,10 @@ pub fn spawn_clipboard_watcher(
                             };
                             if let Ok(saved) = db.upsert_clip(clip) {
                                 let _ = app_handle.emit("clippy://new-item", &saved);
+                                crate::tray::flash_captured_tray(
+                                    app_handle.clone(),
+                                    Arc::clone(&keep_open),
+                                );
                             }
                         }
                     }

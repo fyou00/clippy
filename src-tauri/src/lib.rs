@@ -2,6 +2,7 @@ mod classifier;
 mod commands;
 mod db;
 mod models;
+mod tray;
 mod watcher;
 
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
@@ -114,7 +115,7 @@ pub fn run() {
             let quit_item = MenuItem::with_id(app, "quit", "Quit Clippy", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&toggle_item, &clear_item, &quit_item])?;
 
-            let mut tray_builder = TrayIconBuilder::new()
+            let mut tray_builder = TrayIconBuilder::with_id(tray::TRAY_ID)
                 .tooltip("Clippy — Clipboard Manager")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
@@ -140,12 +141,21 @@ pub fn run() {
                     }
                 });
 
-            if let Some(icon) = app.default_window_icon().cloned() {
-                tray_builder = tray_builder.icon(icon);
+            if let Some(icon) = tray::load_tray_icon(tray::TrayVisualState::Idle)
+                .or_else(|| app.default_window_icon().cloned())
+            {
+                #[cfg(target_os = "macos")]
+                {
+                    tray_builder = tray_builder.icon_templated(icon);
+                }
+                #[cfg(not(target_os = "macos"))]
+                {
+                    tray_builder = tray_builder.icon(icon);
+                }
             }
             let _ = tray_builder.build(app)?;
 
-            spawn_clipboard_watcher(app.handle().clone(), db, last_hash);
+            spawn_clipboard_watcher(app.handle().clone(), db, last_hash, Arc::clone(&keep_open));
 
             Ok(())
         })

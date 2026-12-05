@@ -4,10 +4,11 @@ use std::sync::atomic::Ordering;
 use arboard::{Clipboard, ImageData};
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
-use tauri::{State, Window};
+use tauri::{AppHandle, State, Window};
 
 use crate::classifier::hash_bytes;
 use crate::models::ClipItem;
+use crate::tray::{set_tray_state, TrayVisualState};
 use crate::watcher::AppState;
 
 #[tauri::command]
@@ -90,8 +91,16 @@ pub fn hide_window(window: Window) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub fn set_keep_open(state: State<'_, AppState>, keep_open: bool) {
+pub fn set_keep_open(app: AppHandle, state: State<'_, AppState>, keep_open: bool) {
     state.keep_open.store(keep_open, Ordering::Relaxed);
+    set_tray_state(
+        &app,
+        if keep_open {
+            TrayVisualState::Pinned
+        } else {
+            TrayVisualState::Idle
+        },
+    );
 }
 
 #[tauri::command]
