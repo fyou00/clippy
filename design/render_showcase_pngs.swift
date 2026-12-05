@@ -291,8 +291,12 @@ func drawGitHubBanner(outPath: String) {
         // Search header inside mockup
         drawRoundedRect(cg: cg, rect: CGRect(x: 572, y: 114, width: 22, height: 22), radius: 7, fill: hexColor(0x6366F1, 0.25), stroke: hexColor(0x818CF8, 0.4))
         drawFlippedText("Search clipboard history, #hex, links...", at: CGPoint(x: 604, y: 116), width: 340, font: NSFont.systemFont(ofSize: 13.5, weight: .regular), color: hexColor(0x71717A))
-        drawRoundedRect(cg: cg, rect: CGRect(x: 1138, y: 113, width: 48, height: 24), radius: 7, fill: hexColor(0xFFFFFF, 0.06), stroke: hexColor(0xFFFFFF, 0.1))
-        drawFlippedText("⇧⌘V", at: CGPoint(x: 1138, y: 118), width: 48, font: NSFont.systemFont(ofSize: 10.5, weight: .semibold), color: hexColor(0x9CA3AF), alignment: .center)
+        drawRoundedRect(cg: cg, rect: CGRect(x: 1160, y: 112, width: 26, height: 26), radius: 8, fill: hexColor(0xFFFFFF, 0.06), stroke: hexColor(0xFFFFFF, 0.1))
+        cg.saveGState()
+        cg.setStrokeColor(hexColor(0x9CA3AF, 0.9).cgColor)
+        cg.setLineWidth(1.5)
+        cg.strokeEllipse(in: CGRect(x: 1167, y: 119, width: 12, height: 12))
+        cg.restoreGState()
 
         cg.saveGState()
         cg.setFillColor(hexColor(0xFFFFFF, 0.08).cgColor)

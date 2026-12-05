@@ -274,8 +274,8 @@ export function SettingsModal({
 
                 <ToggleRow
                   icon={<Lock className="w-4 h-4 text-amber-400" />}
-                  title="Keep Window Open"
-                  description="Stay visible even when clicking outside Clippy"
+                  title="Always on Top"
+                  description="Keep Clippy floating above other windows"
                   checked={keepOpen}
                   onToggle={onToggleKeepOpen}
                 />

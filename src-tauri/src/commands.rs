@@ -4,7 +4,7 @@ use std::sync::atomic::Ordering;
 use arboard::{Clipboard, ImageData};
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
-use tauri::{AppHandle, State, Window};
+use tauri::{AppHandle, Manager, State, Window};
 
 use crate::classifier::hash_bytes;
 use crate::models::ClipItem;
@@ -94,6 +94,9 @@ pub fn hide_window(window: Window) -> Result<(), String> {
 #[tauri::command]
 pub fn set_keep_open(app: AppHandle, state: State<'_, AppState>, keep_open: bool) {
     state.keep_open.store(keep_open, Ordering::Relaxed);
+    if let Some(win) = app.get_webview_window("main") {
+        let _ = win.set_always_on_top(keep_open);
+    }
     set_tray_state(
         &app,
         if keep_open {

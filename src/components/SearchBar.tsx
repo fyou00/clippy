@@ -1,14 +1,12 @@
 import type { RefObject } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Lock, Search, Settings, Unlock, X } from "lucide-react";
+import { Search, Settings, X } from "lucide-react";
 import { popSpring } from "../lib/springs";
 
 interface SearchBarProps {
   query: string;
   onQueryChange: (value: string) => void;
   inputRef: RefObject<HTMLInputElement | null>;
-  keepOpen: boolean;
-  onToggleKeepOpen: () => void;
   onOpenSettings: () => void;
 }
 
@@ -16,8 +14,6 @@ export function SearchBar({
   query,
   onQueryChange,
   inputRef,
-  keepOpen,
-  onToggleKeepOpen,
   onOpenSettings,
 }: SearchBarProps) {
   return (
@@ -68,53 +64,18 @@ export function SearchBar({
         )}
       </AnimatePresence>
 
-      <div className="flex items-center gap-1.5 shrink-0">
-        <motion.button
-          type="button"
-          onClick={onToggleKeepOpen}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.92 }}
-          title={keepOpen ? "Window stays open on blur" : "Keep window open"}
-          className={`flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
-            keepOpen
-              ? "bg-amber-500/20 border-amber-400/45 text-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.22)]"
-              : "bg-[var(--clippy-surface)] border-[var(--clippy-border)] text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)] hover:bg-[var(--clippy-surface-hover)]"
-          }`}
-        >
-          <motion.span
-            animate={{ scale: keepOpen ? 1.05 : 1 }}
-            transition={popSpring}
-            className="inline-flex"
-          >
-            {keepOpen ? (
-              <Lock className="w-3 h-3" />
-            ) : (
-              <Unlock className="w-3 h-3" />
-            )}
-          </motion.span>
-          <span>{keepOpen ? "Locked" : "Float"}</span>
-        </motion.button>
-
-        <motion.button
-          type="button"
-          onClick={onOpenSettings}
-          whileHover={{ scale: 1.08, rotate: 28 }}
-          whileTap={{ scale: 0.9 }}
-          transition={popSpring}
-          title="Settings (⌘,)"
-          aria-label="Open settings"
-          className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)] transition-colors cursor-pointer"
-        >
-          <Settings className="w-3.5 h-3.5" />
-        </motion.button>
-
-        <span
-          data-tauri-drag-region
-          className="px-2 py-1 rounded-lg bg-[var(--clippy-surface)] border border-[var(--clippy-border)] text-[10.5px] font-medium tracking-wider text-[var(--clippy-text-muted)]"
-        >
-          ⇧⌘V
-        </span>
-      </div>
+      <motion.button
+        type="button"
+        onClick={onOpenSettings}
+        whileHover={{ scale: 1.08, rotate: 28 }}
+        whileTap={{ scale: 0.9 }}
+        transition={popSpring}
+        title="Settings (⌘,)"
+        aria-label="Open settings"
+        className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)] transition-colors cursor-pointer shrink-0"
+      >
+        <Settings className="w-3.5 h-3.5" />
+      </motion.button>
     </div>
   );
 }

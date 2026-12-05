@@ -256,7 +256,7 @@ export default function App() {
     const next = !keepOpen;
     setKeepOpen(next);
     await setKeepOpenState(next).catch(() => {});
-    flashStatus(next ? "Window locked open" : "Auto-hide enabled");
+    flashStatus(next ? "Always on top enabled" : "Auto-hide enabled");
   }, [flashStatus, keepOpen]);
 
   const handleUpdateSettings = useCallback(
@@ -397,8 +397,6 @@ export default function App() {
           query={query}
           onQueryChange={setQuery}
           inputRef={searchInputRef}
-          keepOpen={keepOpen}
-          onToggleKeepOpen={handleToggleKeepOpen}
           onOpenSettings={() => setSettingsOpen(true)}
         />
 

@@ -593,11 +593,8 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
     b.rect(stage, "Search Badge", 18, 13, 26, 26, fills=[solid_fill("#6366F1", 0.2)], strokes=[solid_fill("#818CF8", 0.35)], radius=8)
     b.ellipse(stage, "Live Watcher Dot", 38, 11, 8, 8, fills=[solid_fill("#34D399")])
     b.text(stage, "Search Input", 56, 17, 420, 20, "Search clipboard history, #hex, links, snippets...", 13.5, "Regular", "#6B7280")
-    b.rect(stage, "Lock Window Pill", 632, 13, 66, 26, fills=[solid_fill("#F59E0B", 0.18)], strokes=[solid_fill("#F59E0B", 0.4)], radius=8)
-    b.text(stage, "Lock Txt", 632, 18, 66, 16, "Locked", 11, "SemiBold", "#FCD34D", align_h="center")
-    b.rect(stage, "Gear Pill", 706, 13, 28, 26, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
-    b.rect(stage, "Shortcut Badge", 742, 13, 60, 26, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
-    b.text(stage, "Shortcut Txt", 742, 18, 60, 16, "⇧⌘V", 11, "SemiBold", "#9CA3AF", align_h="center")
+    b.rect(stage, "Gear Pill", 774, 13, 28, 26, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
+    b.ellipse(stage, "Gear Icon", 782, 20, 12, 12, strokes=[solid_fill("#9CA3AF", 0.9)], stroke_w=1.5)
 
     # Filter Tabs Row
     b.rect(stage, "Tabs Divider", 0, 96, 820, 1, fills=[solid_fill("#FFFFFF", 0.07)])
@@ -905,8 +902,8 @@ def add_app_screens_artboard(b: FigcraftBuilder, tok_obsidian: str) -> int:
     b.rect(win_l, "L Footer Div", 0, 443, 660, 1, fills=[solid_fill("#FFFFFF", 0.08)])
 
     b.text(win_l, "L Search", 48, 16, 360, 18, "spring_pop", 13, "Regular", "#F5F5F7")
-    b.rect(win_l, "L Shortcut", 596, 13, 48, 24, fills=[solid_fill("#FFFFFF", 0.06)], radius=7)
-    b.text(win_l, "L Shortcut Txt", 596, 17, 48, 16, "⇧⌘V", 10.5, "SemiBold", "#9CA3AF", align_h="center")
+    b.rect(win_l, "L Gear", 618, 13, 26, 24, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=7)
+    b.ellipse(win_l, "L Gear Icon", 625, 19, 12, 12, strokes=[solid_fill("#9CA3AF", 0.9)], stroke_w=1.5)
 
     for t_i, t_lbl in enumerate(["All", "Starred", "Text", "Code", "Link", "Color"]):
         act = t_lbl == "Code"
@@ -977,9 +974,9 @@ def add_app_screens_artboard(b: FigcraftBuilder, tok_obsidian: str) -> int:
     b.rect(modal, "M Switch 1", 422, 242, 40, 22, fills=[solid_fill("#10B981")], radius=999)
     b.ellipse(modal, "M Knob 1", 442, 245, 16, 16, fills=[solid_fill("#FFFFFF")])
 
-    b.rect(modal, "M Pin Row", 24, 290, 452, 50, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
-    b.text(modal, "M Pin T", 40, 299, 240, 16, "Keep Window Open", 12, "SemiBold", "#F5F5F7")
-    b.text(modal, "M Pin D", 40, 317, 320, 14, "Stay visible when clicking outside Clippy", 10, "Regular", "#9CA3AF")
+    b.rect(modal, "M Top Row", 24, 290, 452, 50, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(modal, "M Top T", 40, 299, 240, 16, "Always on Top", 12, "SemiBold", "#F5F5F7")
+    b.text(modal, "M Top D", 40, 317, 320, 14, "Keep Clippy floating above other windows", 10, "Regular", "#9CA3AF")
     b.rect(modal, "M Switch 2", 422, 304, 40, 22, fills=[solid_fill("#FFFFFF", 0.14)], radius=999)
     b.ellipse(modal, "M Knob 2", 425, 307, 16, 16, fills=[solid_fill("#FFFFFF")])
 
@@ -1060,7 +1057,7 @@ def build_clippy_figcraft() -> dict:
     tray_specs = [
         ("tray-idle", "Idle State", "Default menu bar silhouette", "idle", "#A5B4FC"),
         ("tray-captured", "Captured Flash", "1.5s sparkle on new clip copy", "captured", "#34D399"),
-        ("tray-pinned", "Window Locked", "Active when Float/Lock mode is on", "pinned", "#FBBF24"),
+        ("tray-pinned", "Always on Top", "Active when Always on Top is on", "pinned", "#FBBF24"),
     ]
 
     for idx, (slug, title, desc, variant, accent) in enumerate(tray_specs):
