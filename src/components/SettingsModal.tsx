@@ -108,7 +108,7 @@ export function SettingsModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.14 }}
           onClick={onClose}
-          className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4"
+          className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 backdrop-blur-sm p-5"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 10 }}
@@ -116,14 +116,14 @@ export function SettingsModal({
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={windowSpring}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[500px] rounded-2xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-visible"
+            className="w-full max-w-[540px] rounded-2xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-visible"
           >
-            <div className="flex items-center justify-between px-5 py-3 rounded-t-2xl border-b border-[var(--clippy-border)]">
+            <div className="flex items-center justify-between px-4 py-2.5 rounded-t-2xl border-b border-[var(--clippy-border)]">
               <div>
-                <h2 className="text-[14.5px] font-semibold text-[var(--clippy-text)]">
+                <h2 className="text-[14px] font-semibold leading-tight text-[var(--clippy-text)]">
                   Clippy Preferences
                 </h2>
-                <p className="text-[11.5px] text-[var(--clippy-text-muted)]">
+                <p className="text-[11px] leading-tight text-[var(--clippy-text-muted)] mt-0.5">
                   Theme, primary color, history limits & privacy guard
                 </p>
               </div>
@@ -139,12 +139,12 @@ export function SettingsModal({
               </motion.button>
             </div>
 
-            <div className="px-5 py-3.5 space-y-3">
+            <div className="px-4 py-3 space-y-2.5">
               <div>
-                <label className="block text-[11.5px] font-semibold text-[var(--clippy-text-secondary)] mb-1.5">
+                <label className="block text-[11px] font-semibold text-[var(--clippy-text-secondary)] mb-1.5">
                   Appearance
                 </label>
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-3 gap-2">
                   {THEME_OPTIONS.map((opt) => {
                     const active = settings.theme === opt.id;
                     return (
@@ -155,7 +155,7 @@ export function SettingsModal({
                         onClick={() =>
                           onChangeSettings({ ...settings, theme: opt.id })
                         }
-                        className="relative rounded-xl p-2.5 text-left border border-[var(--clippy-border)] bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] transition-colors cursor-pointer"
+                        className="relative rounded-xl p-2 text-left border border-[var(--clippy-border)] bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] transition-colors cursor-pointer"
                       >
                         {active && (
                           <motion.div
@@ -165,17 +165,17 @@ export function SettingsModal({
                           />
                         )}
                         <div
-                          className={`h-8 rounded-lg ${opt.swatchBg} border border-white/15 p-1.5 flex items-center gap-1.5 mb-1.5`}
+                          className={`h-6 rounded-md ${opt.swatchBg} border border-white/15 p-1 flex items-center gap-1.5 mb-1.5`}
                         >
-                          <span className="w-2.5 h-2.5 rounded-full bg-[var(--clippy-accent)]" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--clippy-accent)]" />
                           <span
                             className={`h-1.5 flex-1 rounded-full ${opt.swatchBar}`}
                           />
                         </div>
-                        <div className="text-[11.5px] font-semibold text-[var(--clippy-text)]">
+                        <div className="text-[11.5px] font-semibold leading-tight text-[var(--clippy-text)]">
                           {opt.name}
                         </div>
-                        <div className="text-[10px] text-[var(--clippy-text-muted)]">
+                        <div className="text-[10px] leading-tight text-[var(--clippy-text-muted)] mt-0.5">
                           {opt.desc}
                         </div>
                       </motion.button>
@@ -184,131 +184,131 @@ export function SettingsModal({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
-                <div className="min-w-0">
-                  <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
-                    Primary Color
-                  </div>
-                  <div className="text-[10.5px] text-[var(--clippy-text-muted)]">
-                    {activeAccent.name}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {ACCENT_OPTIONS.map((opt) => {
-                    const active = settings.accent === opt.id;
-                    return (
-                      <motion.button
-                        key={opt.id}
-                        type="button"
-                        whileHover={{ scale: 1.12 }}
-                        whileTap={{ scale: 0.9 }}
-                        onClick={() =>
-                          onChangeSettings({ ...settings, accent: opt.id })
-                        }
-                        aria-label={`Primary color ${opt.name}`}
-                        aria-pressed={active}
-                        title={opt.name}
-                        className="relative flex items-center justify-center w-6 h-6 rounded-full border border-white/25 shadow-sm cursor-pointer"
-                        style={{ backgroundColor: opt.swatch }}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="active-accent-ring"
-                            transition={pillSpring}
-                            className="absolute -inset-1 rounded-full border-2 border-[var(--clippy-text)] pointer-events-none"
-                          />
-                        )}
-                        {active && (
-                          <Check className="w-3 h-3 text-white stroke-[3]" />
-                        )}
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
-                    <History className="w-4 h-4 text-[var(--clippy-accent-text)]" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
-                      Max Unstarred History
-                    </div>
-                    <div className="text-[10.5px] text-[var(--clippy-text-muted)] truncate">
-                      Oldest unstarred clips auto-prune past limit
-                    </div>
-                  </div>
-                </div>
-
-                <div ref={dropdownRef} className="relative shrink-0">
-                  <motion.button
-                    type="button"
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => setLimitMenuOpen((v) => !v)}
-                    aria-haspopup="listbox"
-                    aria-expanded={limitMenuOpen}
-                    className="flex items-center justify-between gap-2 min-w-[78px] px-3 py-1.5 rounded-lg bg-[var(--clippy-surface-hover)] hover:bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] text-[12px] font-semibold tabular-nums text-[var(--clippy-text)] cursor-pointer transition-colors"
-                  >
-                    <span>{settings.max_history}</span>
-                    <motion.span
-                      animate={{ rotate: limitMenuOpen ? 180 : 0 }}
-                      transition={popSpring}
-                      className="inline-flex text-[var(--clippy-text-muted)]"
-                    >
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    </motion.span>
-                  </motion.button>
-
-                  <AnimatePresence>
-                    {limitMenuOpen && (
-                      <motion.div
-                        role="listbox"
-                        initial={{ opacity: 0, y: -4, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -4, scale: 0.96 }}
-                        transition={popSpring}
-                        className="absolute right-0 top-full mt-1.5 z-50 w-24 rounded-xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_14px_34px_rgba(0,0,0,0.4)] p-1"
-                      >
-                        {HISTORY_LIMITS.map((limit) => {
-                          const selected = settings.max_history === limit;
-                          return (
-                            <button
-                              key={limit}
-                              type="button"
-                              role="option"
-                              aria-selected={selected}
-                              onClick={() => {
-                                onChangeSettings({
-                                  ...settings,
-                                  max_history: limit,
-                                });
-                                setLimitMenuOpen(false);
-                              }}
-                              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12px] tabular-nums transition-colors cursor-pointer ${
-                                selected
-                                  ? "bg-[var(--clippy-accent-soft)] text-[var(--clippy-text)] font-semibold"
-                                  : "text-[var(--clippy-text-secondary)] hover:bg-[var(--clippy-surface-hover)] hover:text-[var(--clippy-text)]"
-                              }`}
-                            >
-                              <span>{limit}</span>
-                              {selected && (
-                                <Check className="w-3 h-3 text-[var(--clippy-accent-text)]" />
-                              )}
-                            </button>
-                          );
-                        })}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </div>
-
               <div className="space-y-2">
+                <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="text-[12px] font-semibold leading-tight text-[var(--clippy-text)]">
+                      Primary Color
+                    </span>
+                    <span className="text-[11px] leading-tight text-[var(--clippy-text-muted)]">
+                      • {activeAccent.name}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    {ACCENT_OPTIONS.map((opt) => {
+                      const active = settings.accent === opt.id;
+                      return (
+                        <motion.button
+                          key={opt.id}
+                          type="button"
+                          whileHover={{ scale: 1.12 }}
+                          whileTap={{ scale: 0.9 }}
+                          onClick={() =>
+                            onChangeSettings({ ...settings, accent: opt.id })
+                          }
+                          aria-label={`Primary color ${opt.name}`}
+                          aria-pressed={active}
+                          title={opt.name}
+                          className="relative flex items-center justify-center w-5.5 h-5.5 rounded-full border border-white/25 shadow-sm cursor-pointer"
+                          style={{ backgroundColor: opt.swatch }}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="active-accent-ring"
+                              transition={pillSpring}
+                              className="absolute -inset-1 rounded-full border-2 border-[var(--clippy-text)] pointer-events-none"
+                            />
+                          )}
+                          {active && (
+                            <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
+                          )}
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-7 h-7 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
+                      <History className="w-3.5 h-3.5 text-[var(--clippy-accent-text)]" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-semibold leading-tight text-[var(--clippy-text)]">
+                        Max Unstarred History
+                      </div>
+                      <div className="text-[10.5px] leading-tight text-[var(--clippy-text-muted)] truncate mt-0.5">
+                        Oldest unstarred clips auto-prune past limit
+                      </div>
+                    </div>
+                  </div>
+
+                  <div ref={dropdownRef} className="relative shrink-0">
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => setLimitMenuOpen((v) => !v)}
+                      aria-haspopup="listbox"
+                      aria-expanded={limitMenuOpen}
+                      className="flex items-center justify-between gap-2 min-w-[74px] px-2.5 py-1 rounded-lg bg-[var(--clippy-surface-hover)] hover:bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] text-[12px] font-semibold tabular-nums text-[var(--clippy-text)] cursor-pointer transition-colors"
+                    >
+                      <span>{settings.max_history}</span>
+                      <motion.span
+                        animate={{ rotate: limitMenuOpen ? 180 : 0 }}
+                        transition={popSpring}
+                        className="inline-flex text-[var(--clippy-text-muted)]"
+                      >
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </motion.span>
+                    </motion.button>
+
+                    <AnimatePresence>
+                      {limitMenuOpen && (
+                        <motion.div
+                          role="listbox"
+                          initial={{ opacity: 0, y: -4, scale: 0.96 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                          transition={popSpring}
+                          className="absolute right-0 top-full mt-1.5 z-50 w-24 rounded-xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_14px_34px_rgba(0,0,0,0.4)] p-1"
+                        >
+                          {HISTORY_LIMITS.map((limit) => {
+                            const selected = settings.max_history === limit;
+                            return (
+                              <button
+                                key={limit}
+                                type="button"
+                                role="option"
+                                aria-selected={selected}
+                                onClick={() => {
+                                  onChangeSettings({
+                                    ...settings,
+                                    max_history: limit,
+                                  });
+                                  setLimitMenuOpen(false);
+                                }}
+                                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12px] tabular-nums transition-colors cursor-pointer ${
+                                  selected
+                                    ? "bg-[var(--clippy-accent-soft)] text-[var(--clippy-text)] font-semibold"
+                                    : "text-[var(--clippy-text-secondary)] hover:bg-[var(--clippy-surface-hover)] hover:text-[var(--clippy-text)]"
+                                }`}
+                              >
+                                <span>{limit}</span>
+                                {selected && (
+                                  <Check className="w-3 h-3 text-[var(--clippy-accent-text)]" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+
                 <ToggleRow
-                  icon={<ShieldCheck className="w-4 h-4 text-emerald-400" />}
+                  icon={<ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />}
                   title="Privacy Guard"
                   description="Skip API keys, JWTs, GitHub tokens & PEM private keys"
                   checked={settings.ignore_sensitive}
@@ -321,7 +321,7 @@ export function SettingsModal({
                 />
 
                 <ToggleRow
-                  icon={<Lock className="w-4 h-4 text-amber-400" />}
+                  icon={<Lock className="w-3.5 h-3.5 text-amber-400" />}
                   title="Always on Top"
                   description="Keep Clippy floating above other windows"
                   checked={keepOpen}
@@ -330,7 +330,7 @@ export function SettingsModal({
               </div>
             </div>
 
-            <div className="px-5 py-3 rounded-b-2xl border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between">
+            <div className="px-4 py-2.5 rounded-b-2xl border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.03 }}
@@ -374,16 +374,16 @@ function ToggleRow({
   onToggle: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+    <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
+        <div className="w-7 h-7 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
           {icon}
         </div>
         <div className="min-w-0">
-          <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
+          <div className="text-[12px] font-semibold leading-tight text-[var(--clippy-text)]">
             {title}
           </div>
-          <div className="text-[10.5px] text-[var(--clippy-text-muted)] truncate">
+          <div className="text-[10.5px] leading-tight text-[var(--clippy-text-muted)] truncate mt-0.5">
             {description}
           </div>
         </div>
