@@ -593,8 +593,8 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
     b.rect(stage, "Search Badge", 18, 13, 26, 26, fills=[solid_fill("#6366F1", 0.2)], strokes=[solid_fill("#818CF8", 0.35)], radius=8)
     b.ellipse(stage, "Live Watcher Dot", 38, 11, 8, 8, fills=[solid_fill("#34D399")])
     b.text(stage, "Search Input", 56, 17, 420, 20, "Search clipboard history, #hex, links, snippets...", 13.5, "Regular", "#6B7280")
-    b.rect(stage, "Pin Window Pill", 632, 13, 66, 26, fills=[solid_fill("#F59E0B", 0.18)], strokes=[solid_fill("#F59E0B", 0.4)], radius=8)
-    b.text(stage, "Pin Txt", 632, 18, 66, 16, "Pinned", 11, "SemiBold", "#FCD34D", align_h="center")
+    b.rect(stage, "Lock Window Pill", 632, 13, 66, 26, fills=[solid_fill("#F59E0B", 0.18)], strokes=[solid_fill("#F59E0B", 0.4)], radius=8)
+    b.text(stage, "Lock Txt", 632, 18, 66, 16, "Locked", 11, "SemiBold", "#FCD34D", align_h="center")
     b.rect(stage, "Gear Pill", 706, 13, 28, 26, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
     b.rect(stage, "Shortcut Badge", 742, 13, 60, 26, fills=[solid_fill("#FFFFFF", 0.06)], strokes=[solid_fill("#FFFFFF", 0.1)], radius=8)
     b.text(stage, "Shortcut Txt", 742, 18, 60, 16, "⇧⌘V", 11, "SemiBold", "#9CA3AF", align_h="center")
@@ -603,7 +603,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
     b.rect(stage, "Tabs Divider", 0, 96, 820, 1, fills=[solid_fill("#FFFFFF", 0.07)])
     for t_i, (t_lbl, t_cnt, t_acc) in enumerate([
         ("All", "12", "#818CF8"),
-        ("Pinned", "2", "#FBBF24"),
+        ("Starred", "2", "#FBBF24"),
         ("Text", "3", "#CBD5E1"),
         ("Code", "2", "#C084FC"),
         ("Link", "2", "#38BDF8"),
@@ -627,17 +627,17 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
         ("https://v2.tauri.app/start/", "Link  •  2m ago", "#38BDF8", False, False),
         ("fn spring_pop(scale: f32) -> f32", "Code  •  8m ago", "#A855F7", False, False),
         ("PNG Screenshot (1280×720)", "Image  •  14m ago", "#10B981", False, False),
-        ("Welcome to Clippy! Press ⇧⌘V anytime", "Text  •  Pinned", "#94A3B8", False, True),
+        ("Welcome to Clippy! Press ⇧⌘V anytime", "Text  •  Starred", "#94A3B8", False, True),
     ]
-    for r_i, (r_title, r_meta, r_col, is_sel, is_pin) in enumerate(hero_clips):
+    for r_i, (r_title, r_meta, r_col, is_sel, is_star) in enumerate(hero_clips):
         ry = 108 + r_i * 60
         if is_sel:
             b.rect(stage, "Selected Row Highlight", 12, ry, 308, 52, fills=[solid_fill("#FFFFFF", 0.11)], strokes=[solid_fill("#FFFFFF", 0.16)], radius=12)
         b.rect(stage, f"Row Badge {r_i}", 22, ry + 10, 32, 32, fills=[solid_fill(r_col, 1.0 if r_i == 0 else 0.2)], strokes=[solid_fill(r_col, 0.45)], radius=9)
         b.text(stage, f"Row Title {r_i}", 64, ry + 10, 212, 16, r_title, 12.5, "SemiBold" if is_sel else "Medium", "#FFFFFF" if is_sel else "#D1D5DB")
         b.text(stage, f"Row Meta {r_i}", 64, ry + 28, 180, 14, r_meta, 10.5, "Regular", "#6B7280")
-        if is_pin:
-            b.rect(stage, f"Pin Tag {r_i}", 278, ry + 16, 18, 18, fills=[solid_fill("#F59E0B", 0.18)], radius=5)
+        if is_star:
+            b.star(stage, f"Star Tag {r_i}", 278, ry + 17, 16, fills=[solid_fill("#FBBF24")], count=5, inner_ratio=0.45)
         if is_sel:
             b.rect(stage, "Enter Hint", 298, ry + 16, 16, 18, fills=[solid_fill("#FFFFFF", 0.1)], radius=5)
             b.text(stage, "Enter Gly", 298, ry + 17, 16, 16, "↵", 10, "Bold", "#D1D5DB", align_h="center")
@@ -657,8 +657,8 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
 
     # Preview Action Bar & Floating Toast
     b.text(stage, "Preview Meta", 354, 392, 210, 16, "Color  •  Just now  •  7 chars", 11, "Regular", "#6B7280")
-    b.rect(stage, "Btn Pin", 602, 384, 62, 30, fills=[solid_fill("#F59E0B", 0.2)], strokes=[solid_fill("#F59E0B", 0.35)], radius=8)
-    b.text(stage, "Btn Pin Txt", 602, 391, 62, 16, "Unpin", 11.5, "Medium", "#FCD34D", align_h="center")
+    b.rect(stage, "Btn Star", 602, 384, 62, 30, fills=[solid_fill("#F59E0B", 0.2)], strokes=[solid_fill("#F59E0B", 0.35)], radius=8)
+    b.text(stage, "Btn Star Txt", 602, 391, 62, 16, "Unstar", 11.5, "Medium", "#FCD34D", align_h="center")
     b.rect(stage, "Btn Del", 672, 384, 32, 30, fills=[solid_fill("#FFFFFF", 0.05)], strokes=[solid_fill("#FFFFFF", 0.09)], radius=8)
     b.rect(stage, "Btn Copy", 712, 384, 86, 30, fills=[solid_fill("#6366F1")], strokes=[solid_fill("#818CF8", 0.45)], radius=8)
     b.text(stage, "Btn Copy Txt", 712, 391, 86, 16, "Copy ↵", 11.5, "SemiBold", "#FFFFFF", align_h="center")
@@ -666,7 +666,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
     b.rect(stage, "Copied Toast", 648, 344, 152, 30, fills=[solid_fill("#10B981", 0.92)], radius=999)
     b.text(stage, "Copied Toast Txt", 648, 351, 152, 16, "✓ Copied to clipboard", 11, "Bold", "#052E16", align_h="center")
 
-    b.text(stage, "Stage Footer", 18, 442, 620, 16, "↑↓ Navigate   •   ↵ Copy   •   Tab Filter   •   ⌘P Pin   •   ⌘, Settings   •   Esc Hide", 11, "Regular", "#6B7280")
+    b.text(stage, "Stage Footer", 18, 442, 620, 16, "↑↓ Navigate   •   ↵ Copy   •   Tab Filter   •   ⌘S Star   •   ⌘, Settings   •   Esc Hide", 11, "Regular", "#6B7280")
     b.text(stage, "Stage Count", 726, 442, 76, 16, "12 items", 11, "Medium", "#6B7280", align_h="right")
 
     # 3. Bento Feature Grid (y=1000..1760)
@@ -719,7 +719,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
     b.text(b4, "B4 Desc", 32, 86, 620, 24, "Zero Electron bloat. Sub-millisecond SQLite search, SHA-256 deduplication & native macOS tray.", 13.5, "Regular", "#9CA3AF")
     for m_i, (m_val, m_lbl, m_col) in enumerate([
         ("400 ms", "Background Clipboard Watcher", "#6366F1"),
-        ("SHA-256", "Deduplication + Pin Protection", "#38BDF8"),
+        ("SHA-256", "Deduplication + Star Protection", "#38BDF8"),
         ("32×32 @2x", "macOS Template Menu Bar Tray", "#10B981"),
     ]):
         mx = 32 + m_i * 224
@@ -756,7 +756,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
         # Mini search + tabs inside card
         b.rect(tcard, "Mini Search", 20, 100, 344, 40, fills=[solid_fill(fg_hex, 0.05)], strokes=[solid_fill(fg_hex, 0.1)], radius=10)
         b.text(tcard, "Mini Search Txt", 36, 112, 220, 16, "Search clipboard history…", 11.5, "Regular", muted_hex)
-        for p_i, p_lbl in enumerate(["All", "Pinned", "Code", "Color"]):
+        for p_i, p_lbl in enumerate(["All", "Starred", "Code", "Color"]):
             b.rect(tcard, f"T Pill {p_i}", 20 + p_i * 88, 154, 80, 26, fills=[solid_fill(fg_hex, 0.12 if p_i == 0 else 0.04)], radius=8)
             b.text(tcard, f"T Pill Txt {p_i}", 20 + p_i * 88, 159, 80, 16, p_lbl, 10.5, "SemiBold" if p_i == 0 else "Regular", ink_hex if p_i == 0 else muted_hex, align_h="center")
         # Rows
@@ -777,7 +777,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
     # 5. Keyboard-First Workflow & Shortcut Matrix (y=2520..3210)
     b.text(ab0, "KB Eyebrow", 120, 2530, 260, 18, "KEYBOARD WORKFLOW", 11.5, "Bold", "#818CF8")
     b.text(ab0, "KB H2", 120, 2556, 480, 96, "Never leave\nyour keyboard.", 40, "Bold", "#FFFFFF")
-    b.text(ab0, "KB Sub", 120, 2658, 460, 48, "Summon, filter, preview, pin, and paste in under a second without touching the mouse.", 14.5, "Regular", "#9CA3AF")
+    b.text(ab0, "KB Sub", 120, 2658, 460, 48, "Summon, filter, preview, star, and paste in under a second without touching the mouse.", 14.5, "Regular", "#9CA3AF")
 
     for w_i, (w_num, w_title, w_desc, w_col) in enumerate([
         ("01", "Copy anything anywhere", "Text, code, links, colors, or PNG screenshots.", "#6366F1"),
@@ -801,7 +801,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
         ("↑ / ↓", "Glide selection through history list"),
         ("↵", "Copy selected clip & auto-hide"),
         ("Tab", "Cycle category tabs with sliding pill"),
-        ("⌘P", "Pin or unpin selected clip"),
+        ("⌘S", "Star or unstar selected clip"),
         ("⌘⌫", "Delete selected clip"),
         ("⌘K", "Focus & select search input"),
         ("⌘,", "Open Preferences & Theme Switcher"),
@@ -842,7 +842,7 @@ def build_landing_page_artboard(b: FigcraftBuilder, tok_obsidian: str, tok_ink: 
 
     for col_i, (col_head, col_links) in enumerate([
         ("Features", ["Spring Physics", "Smart Classifier", "Privacy Guard", "3 Live Themes"]),
-        ("Design Assets", ["Menu Bar Tray", "Empty States", "Category Badges", "DMG & Banner"]),
+        ("Design Assets", ["Menu Bar Tray", "Empty States", "Themes & Settings", "DMG & Banner"]),
         ("Built With", ["Rust + Tauri v2", "React + TypeScript", "Tailwind CSS v4", "Motion + SQLite"]),
     ]):
         fx = 600 + col_i * 250
@@ -908,7 +908,7 @@ def add_app_screens_artboard(b: FigcraftBuilder, tok_obsidian: str) -> int:
     b.rect(win_l, "L Shortcut", 596, 13, 48, 24, fills=[solid_fill("#FFFFFF", 0.06)], radius=7)
     b.text(win_l, "L Shortcut Txt", 596, 17, 48, 16, "⇧⌘V", 10.5, "SemiBold", "#9CA3AF", align_h="center")
 
-    for t_i, t_lbl in enumerate(["All", "Pinned", "Text", "Code", "Link", "Color"]):
+    for t_i, t_lbl in enumerate(["All", "Starred", "Text", "Code", "Link", "Color"]):
         act = t_lbl == "Code"
         b.rect(win_l, f"L Tab {t_lbl}", 14 + t_i * 80, 58, 72, 24, fills=[solid_fill("#FFFFFF", 0.12 if act else 0.03)], radius=7)
         b.text(win_l, f"L Tab Txt {t_lbl}", 14 + t_i * 80, 62, 72, 16, t_lbl, 10.5, "SemiBold" if act else "Regular", "#FFFFFF" if act else "#9CA3AF", align_h="center")
@@ -938,7 +938,7 @@ def add_app_screens_artboard(b: FigcraftBuilder, tok_obsidian: str) -> int:
 
     b.rect(win_l, "L Copy Btn", 554, 396, 88, 32, fills=[solid_fill("#6366F1")], radius=9)
     b.text(win_l, "L Copy Txt", 554, 404, 88, 16, "Copy ↵", 11.5, "SemiBold", "#FFFFFF", align_h="center")
-    b.text(win_l, "L Footer", 16, 455, 420, 16, "↑↓ Navigate   •   ↵ Copy   •   ⌘P Pin   •   ⌘, Settings", 10.5, "Regular", "#6B7280")
+    b.text(win_l, "L Footer", 16, 455, 420, 16, "↑↓ Navigate   •   ↵ Copy   •   ⌘S Star   •   ⌘, Settings", 10.5, "Regular", "#6B7280")
 
     # Right Screen: Preferences Modal Open (660 x 480 at x=734, y=132)
     win_r = b.frame(
@@ -1060,7 +1060,7 @@ def build_clippy_figcraft() -> dict:
     tray_specs = [
         ("tray-idle", "Idle State", "Default menu bar silhouette", "idle", "#A5B4FC"),
         ("tray-captured", "Captured Flash", "1.5s sparkle on new clip copy", "captured", "#34D399"),
-        ("tray-pinned", "Window Pinned", "Active when Float/Pin mode is on", "pinned", "#FBBF24"),
+        ("tray-pinned", "Window Locked", "Active when Float/Lock mode is on", "pinned", "#FBBF24"),
     ]
 
     for idx, (slug, title, desc, variant, accent) in enumerate(tray_specs):
@@ -1163,7 +1163,7 @@ def build_clippy_figcraft() -> dict:
     empty_specs = [
         ("empty-clipboard", "Clipboard Empty", "Waiting for your first copy", "#6366F1", tok_indigo),
         ("empty-search", "No Search Match", "Try another query or tab", "#38BDF8", tok_sky),
-        ("empty-pinned", "No Pinned Clips", "Press ⌘P on important clips", "#F59E0B", tok_amber),
+        ("empty-starred", "No Starred Clips", "Press ⌘S on important clips", "#F59E0B", tok_amber),
         ("empty-images", "No Screenshots", "Copy an image or screenshot", "#10B981", tok_emerald),
     ]
 
@@ -1266,10 +1266,10 @@ def build_clippy_figcraft() -> dict:
             )
             b.star(canvas, "Sparkle", 42, 42, 12, fills=[solid_fill("#38BDF8")])
 
-        elif slug == "empty-pinned":
+        elif slug == "empty-starred":
             b.rect(
                 canvas,
-                "Pin Card",
+                "Star Card",
                 52,
                 68,
                 96,
@@ -1278,22 +1278,9 @@ def build_clippy_figcraft() -> dict:
                 strokes=[solid_fill(accent, 0.35)],
                 radius=16,
             )
-            b.ellipse(canvas, "Shadow Pill", 78, 128, 44, 10, fills=[solid_fill("#000000", 0.45)])
-            pin_grp = b.frame(
-                canvas,
-                "Thumbtack Group",
-                76,
-                42,
-                48,
-                72,
-                fills=[],
-                clip=False,
-                angle_deg=-25,
-            )
-            b.rect(pin_grp, "Pin Head", 10, 4, 28, 14, fills=[solid_fill(accent)], radius=7)
-            b.rect(pin_grp, "Pin Collar", 6, 18, 36, 12, fills=[solid_fill("#FCD34D")], radius=6)
-            b.vector(pin_grp, "Pin Needle", 24, 30, 2, 24, [(0, 0), (0, 22)], strokes=[solid_fill("#E5E7EB")], stroke_w=3.0)
-            b.star(canvas, "Sparkle", 146, 48, 14, fills=[solid_fill("#FBBF24")])
+            b.ellipse(canvas, "Shadow Pill", 78, 130, 44, 10, fills=[solid_fill("#000000", 0.45)])
+            b.star(canvas, "Floating Star", 72, 48, 56, fills=[solid_fill("#FBBF24")], count=5, inner_ratio=0.45)
+            b.star(canvas, "Sparkle", 146, 48, 14, fills=[solid_fill("#FDE68A")])
 
         elif slug == "empty-images":
             photo = b.frame(
@@ -1334,145 +1321,13 @@ def build_clippy_figcraft() -> dict:
         b.text(card, "Token Label", 62, 340, 120, 16, slug, 10.5, "SemiBold", accent, align_h="center")
 
     # ------------------------------------------------------------------
-    # ARTBOARD 3: Custom Category Badges & Micro-Icons (1120 x 500)
-    # ------------------------------------------------------------------
-    ab3 = b.frame(
-        1,
-        "03 — Custom Category Badges & Micro-Icons",
-        1560,
-        1180,
-        1120,
-        500,
-        fills=[solid_fill("#0B0B10")],
-        strokes=[solid_fill("#FFFFFF", 0.1)],
-        radius=24,
-        bound_fill=tok_obsidian,
-    )
-    b.text(ab3, "Title", 44, 34, 680, 32, "03 — Custom Category Badges & Micro-Icons", 22, "Bold", "#F5F5F7")
-    b.text(
-        ab3,
-        "Subtitle",
-        44,
-        68,
-        820,
-        22,
-        "Duotone glass squircles (32×32 list badges) & 16×16 tab strip micro-icons",
-        13,
-        "Regular",
-        "#9CA3AF",
-    )
-
-    badges = [
-        ("All", "#6366F1", tok_indigo),
-        ("Pinned", "#F59E0B", tok_amber),
-        ("Text", "#94A3B8", tok_muted),
-        ("Code", "#A855F7", tok_violet),
-        ("Link", "#38BDF8", tok_sky),
-        ("Color", "#F43F5E", tok_rose),
-        ("Image", "#10B981", tok_emerald),
-    ]
-
-    for idx, (label, accent, _tok) in enumerate(badges):
-        bx = 44 + idx * 149
-        tile = b.frame(
-            ab3,
-            f"Badge Tile — {label}",
-            bx,
-            118,
-            135,
-            210,
-            fills=[solid_fill("#14141D", 0.92)],
-            strokes=[solid_fill("#FFFFFF", 0.1)],
-            radius=18,
-        )
-        # 64x64 Hero Squircle
-        sq = b.frame(
-            tile,
-            f"Squircle 64 — {label}",
-            35.5,
-            26,
-            64,
-            64,
-            fills=[linear_gradient([(0.0, accent, 0.30), (1.0, accent, 0.08)])],
-            strokes=[solid_fill(accent, 0.45)],
-            radius=18,
-        )
-        # Inner glyph hint
-        if label == "All":
-            b.rect(sq, "Layer Back", 18, 16, 28, 22, fills=[solid_fill(accent, 0.4)], radius=5)
-            b.rect(sq, "Layer Front", 18, 26, 28, 22, fills=[solid_fill("#FFFFFF", 0.9)], radius=5)
-        elif label == "Pinned":
-            b.ellipse(sq, "Pin Head", 22, 18, 20, 20, fills=[solid_fill(accent, 0.95)])
-            b.vector(sq, "Pin Stem", 32, 38, 2, 12, [(0, 0), (0, 12)], strokes=[solid_fill("#FFFFFF")], stroke_w=3.0)
-        elif label == "Text":
-            b.rect(sq, "L1", 16, 20, 32, 4, fills=[solid_fill("#F5F5F7", 0.9)], radius=2)
-            b.rect(sq, "L2", 16, 30, 26, 4, fills=[solid_fill("#F5F5F7", 0.7)], radius=2)
-            b.rect(sq, "L3", 16, 40, 20, 4, fills=[solid_fill("#F5F5F7", 0.45)], radius=2)
-        elif label == "Code":
-            b.vector(sq, "Left Chevron", 16, 22, 10, 20, [(10, 0), (0, 10), (10, 20)], strokes=[solid_fill("#E9D5FF")], stroke_w=3.0)
-            b.vector(sq, "Right Chevron", 38, 22, 10, 20, [(0, 0), (10, 10), (0, 20)], strokes=[solid_fill(accent)], stroke_w=3.0)
-        elif label == "Link":
-            b.rect(sq, "Link 1", 14, 24, 22, 14, strokes=[solid_fill("#BAE6FD")], stroke_w=3.0, radius=7, angle_deg=-25)
-            b.rect(sq, "Link 2", 28, 26, 22, 14, strokes=[solid_fill(accent)], stroke_w=3.0, radius=7, angle_deg=-25)
-        elif label == "Color":
-            b.ellipse(sq, "Drop", 18, 18, 28, 28, fills=[linear_gradient([(0.0, "#FB7185", 1.0), (1.0, "#6366F1", 1.0)])])
-        elif label == "Image":
-            b.rect(sq, "Frame", 15, 17, 34, 30, fills=[solid_fill(accent, 0.25)], strokes=[solid_fill("#A7F3D0")], stroke_w=2.2, radius=7)
-            b.ellipse(sq, "Sun", 22, 23, 7, 7, fills=[solid_fill("#FDE68A")])
-
-        # 32x32 List size preview
-        b.frame(
-            tile,
-            f"Squircle 32 — {label}",
-            51.5,
-            114,
-            32,
-            32,
-            fills=[linear_gradient([(0.0, accent, 0.26), (1.0, accent, 0.08)])],
-            strokes=[solid_fill(accent, 0.4)],
-            radius=10,
-        )
-        b.text(tile, "Name", 12, 162, 111, 20, label, 13, "SemiBold", "#F5F5F7", align_h="center")
-        b.text(tile, "Accent Hex", 12, 183, 111, 16, accent, 10.5, "Regular", accent, align_h="center")
-
-    # Tab Strip Mockup at bottom of Artboard 3
-    tab_bar = b.frame(
-        ab3,
-        "Clippy Filter Tab Bar Mockup",
-        44,
-        366,
-        1032,
-        88,
-        fills=[solid_fill("#14141D", 0.95)],
-        strokes=[solid_fill("#FFFFFF", 0.12)],
-        radius=18,
-    )
-    b.text(tab_bar, "Mockup Label", 22, 14, 240, 16, "ACTIVE TAB STRIP PREVIEW", 10, "SemiBold", "#9CA3AF")
-    for idx, (label, accent, _) in enumerate(badges):
-        tx = 22 + idx * 140
-        active = idx == 0
-        pill = b.frame(
-            tab_bar,
-            f"Tab Pill — {label}",
-            tx,
-            38,
-            128,
-            36,
-            fills=[solid_fill("#FFFFFF", 0.12) if active else solid_fill("#FFFFFF", 0.03)],
-            strokes=[solid_fill("#FFFFFF", 0.16) if active else solid_fill("#FFFFFF", 0.05)],
-            radius=10,
-        )
-        b.ellipse(pill, "Micro Dot", 12, 12, 12, 12, fills=[solid_fill(accent, 0.95 if active else 0.55)])
-        b.text(pill, "Tab Label", 30, 9, 86, 18, label, 12, "SemiBold" if active else "Regular", "#FFFFFF" if active else "#9CA3AF")
-
-    # ------------------------------------------------------------------
-    # ARTBOARD 4: UI Themes, Settings & Onboarding (1120 x 780)
+    # ARTBOARD 3: UI Themes, Settings & Onboarding (1120 x 780)
     # ------------------------------------------------------------------
     ab4 = b.frame(
         1,
-        "04 — UI Themes, Settings & Onboarding",
+        "03 — UI Themes, Settings & Onboarding",
         1560,
-        1740,
+        1180,
         1120,
         780,
         fills=[solid_fill("#0B0B10")],
@@ -1480,7 +1335,7 @@ def build_clippy_figcraft() -> dict:
         radius=24,
         bound_fill=tok_obsidian,
     )
-    b.text(ab4, "Title", 44, 34, 680, 32, "04 — UI Themes, Settings & Onboarding", 22, "Bold", "#F5F5F7", bound_fill=tok_ink)
+    b.text(ab4, "Title", 44, 34, 680, 32, "03 — UI Themes, Settings & Onboarding", 22, "Bold", "#F5F5F7", bound_fill=tok_ink)
     b.text(
         ab4,
         "Subtitle",
@@ -1524,7 +1379,7 @@ def build_clippy_figcraft() -> dict:
         b.text(t_win, "Shortcut", 268, 14, 44, 16, "⇧⌘V", 9.5, "SemiBold", muted_hex, align_h="center")
 
         # Filter pills
-        for p_i, p_label in enumerate(["All", "Pinned", "Code", "Color"]):
+        for p_i, p_label in enumerate(["All", "Starred", "Code", "Color"]):
             px = 14 + p_i * 68
             p_act = p_i == 0
             b.rect(
@@ -1579,12 +1434,12 @@ def build_clippy_figcraft() -> dict:
         b.ellipse(settings_card, "Dot", sx + 12, 114, 12, 12, fills=[solid_fill(sw_acc)])
         b.text(settings_card, "Opt Text", sx + 32, 112, 96, 16, lbl, 11.5, "SemiBold", "#0F172A" if lbl == "Frost" else "#F5F5F7")
 
-    b.text(settings_card, "Lbl Cap", 24, 174, 180, 16, "Max Unpinned History", 11.5, "SemiBold", "#E5E7EB")
-    for c_i, cap_lbl in enumerate(["50", "100", "200", "500"]):
-        cx0 = 24 + c_i * 115
-        act = cap_lbl == "200"
-        b.rect(settings_card, f"Cap — {cap_lbl}", cx0, 196, 106, 30, fills=[solid_fill("#6366F1" if act else "#FFFFFF", 0.24 if act else 0.05)], strokes=[solid_fill("#818CF8" if act else "#FFFFFF", 0.45 if act else 0.09)], radius=9)
-        b.text(settings_card, "Cap Txt", cx0, 202, 106, 18, f"{cap_lbl} items", 11, "SemiBold" if act else "Regular", "#FFFFFF" if act else "#9CA3AF", align_h="center")
+    # Max Unstarred History dropdown row
+    b.rect(settings_card, "Limit Row", 24, 174, 456, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
+    b.text(settings_card, "Lbl Cap", 38, 183, 240, 16, "Max Unstarred History", 12, "SemiBold", "#F5F5F7")
+    b.text(settings_card, "Sub Cap", 38, 200, 290, 14, "Oldest unstarred clips auto-prune past limit", 10, "Regular", "#9CA3AF")
+    b.rect(settings_card, "Dropdown Pill", 396, 184, 68, 28, fills=[solid_fill("#FFFFFF", 0.08)], strokes=[solid_fill("#FFFFFF", 0.14)], radius=8)
+    b.text(settings_card, "Dropdown Txt", 396, 190, 68, 16, "200 ▾", 11.5, "SemiBold", "#F5F5F7", align_h="center")
 
     # Privacy Guard Toggle row
     b.rect(settings_card, "Privacy Row", 24, 244, 456, 48, fills=[solid_fill("#FFFFFF", 0.04)], strokes=[solid_fill("#FFFFFF", 0.08)], radius=12)
@@ -1630,13 +1485,13 @@ def build_clippy_figcraft() -> dict:
     b.text(onb_card, "CTA Label", 142, 314, 220, 18, "Start Using Clippy", 12.5, "SemiBold", "#FFFFFF", align_h="center")
 
     # ------------------------------------------------------------------
-    # ARTBOARD 5: Packaging & Showcase Assets (1120 x 680)
+    # ARTBOARD 4: Packaging & Showcase Assets (1120 x 680)
     # ------------------------------------------------------------------
     ab5 = b.frame(
         1,
-        "05 — Packaging & Showcase Assets",
+        "04 — Packaging & Showcase Assets",
         1560,
-        2580,
+        2020,
         1120,
         680,
         fills=[solid_fill("#0B0B10")],
@@ -1644,7 +1499,7 @@ def build_clippy_figcraft() -> dict:
         radius=24,
         bound_fill=tok_obsidian,
     )
-    b.text(ab5, "Title", 44, 34, 680, 32, "05 — Packaging & Showcase Assets", 22, "Bold", "#F5F5F7", bound_fill=tok_ink)
+    b.text(ab5, "Title", 44, 34, 680, 32, "04 — Packaging & Showcase Assets", 22, "Bold", "#F5F5F7", bound_fill=tok_ink)
     b.text(
         ab5,
         "Subtitle",
@@ -1890,13 +1745,12 @@ def render_figcraft_thumbnail() -> bytes:
     fill_rect(44, 288, 132, 42, 99, 102, 241)
     fill_rect(190, 288, 132, 42, 56, 189, 248)
 
-    # Right column: 5 Design System & Asset Artboards
+    # Right column: 4 Design System & Asset Artboards
     cards = [
-        (360, 22, 252, 54, (20, 20, 29), (99, 102, 241)),
-        (360, 86, 252, 54, (20, 20, 29), (56, 189, 248)),
-        (360, 150, 252, 54, (20, 20, 29), (16, 185, 129)),
-        (360, 214, 252, 62, (20, 20, 29), (245, 158, 11)),
-        (360, 286, 252, 54, (20, 20, 29), (168, 85, 247)),
+        (360, 22, 252, 70, (20, 20, 29), (99, 102, 241)),
+        (360, 104, 252, 70, (20, 20, 29), (56, 189, 248)),
+        (360, 186, 252, 78, (20, 20, 29), (245, 158, 11)),
+        (360, 276, 252, 64, (20, 20, 29), (16, 185, 129)),
     ]
     for cx, cy, cw, ch, bg, acc in cards:
         fill_rect(cx, cy, cw, ch, *bg)

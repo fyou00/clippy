@@ -17,7 +17,7 @@ Clippy lives quietly in your menu bar, captures text, code snippets, links, colo
 - **Smart Auto-Detection**: Automatically classifies **Text**, **Code**, **Links**, **Colors** (`#HEX` & `rgb(...)` with swatch + copy chips), and **Images** (PNG screenshots).
 - **Privacy Guard**: Automatically ignores sensitive clipboard items such as API keys (`ghp_`, `sk-`, `sk_live_`, `AKIA`, `xoxb-`), JWTs, and PEM private keys.
 - **3 Live Themes**: Switch instantly between **Obsidian Glass**, **Frost Light**, and **Midnight OLED** in Preferences (`⌘,`).
-- **macOS Menu Bar Template Icons**: Monochrome `@2x` tray icons (`idle`, `captured` sparkle flash, `pinned`) that adapt automatically to Dark & Light macOS menu bars.
+- **macOS Menu Bar Template Icons**: Monochrome `@2x` tray icons (`idle`, `captured` sparkle flash, `locked`) that adapt automatically to Dark & Light macOS menu bars.
 
 ---
 
@@ -29,7 +29,7 @@ Clippy lives quietly in your menu bar, captures text, code snippets, links, colo
 | `↑` / `↓` | Navigate clipboard history |
 | `↵` | Copy selected item & hide window |
 | `Tab` / `Shift+Tab` | Switch category filter tabs |
-| `⌘P` | Pin or unpin selected clip |
+| `⌘S` | Star or unstar selected clip |
 | `⌘⌫` | Delete selected clip |
 | `⌘K` | Focus search input |
 | `⌘,` | Open Preferences modal |
@@ -64,7 +64,7 @@ cd src-tauri && cargo test
 
 ## Design System & Assets
 
-All visual assets live in [`design.figcraft`](./design.figcraft) (**7 artboards**: Full Product Landing Page, Full App UI Screens in macOS Desktop Context, Menu Bar Icons, Empty State Illustrations, Category Badges, Themes/Settings/Onboarding, and Packaging/Showcase) alongside rendered packaging assets:
+All visual assets live in [`design.figcraft`](./design.figcraft) (**6 artboards**: Full Product Landing Page, Full App UI Screens in macOS Desktop Context, Menu Bar Icons, Empty State Illustrations, Themes/Settings/Onboarding, and Packaging/Showcase) alongside rendered packaging assets:
 
 - [`design/dmg-background.png`](./design/dmg-background.png) (`660×400`) & [`design/dmg-background@2x.png`](./design/dmg-background@2x.png) (`1320×800`) — wired into `bundle.macOS.dmg` in [`src-tauri/tauri.conf.json`](./src-tauri/tauri.conf.json).
 - [`design/github-banner.png`](./design/github-banner.png) (`1280×640`) — repository showcase banner.

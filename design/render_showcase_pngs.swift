@@ -304,7 +304,7 @@ func drawGitHubBanner(outPath: String) {
 
         // Filter pills inside mockup
         var fx: CGFloat = 564
-        for (i, tab) in ["All", "Pinned", "Text", "Code", "Link", "Color"].enumerated() {
+        for (i, tab) in ["All", "Starred", "Text", "Code", "Link", "Color"].enumerated() {
             let tw: CGFloat = 68
             drawRoundedRect(cg: cg, rect: CGRect(x: fx, y: 161, width: tw, height: 24), radius: 7, fill: hexColor(0xFFFFFF, i == 0 ? 0.14 : 0.03), stroke: i == 0 ? hexColor(0xFFFFFF, 0.18) : nil)
             drawFlippedText(tab, at: CGPoint(x: fx, y: 165), width: tw, font: NSFont.systemFont(ofSize: 11, weight: i == 0 ? .semibold : .regular), color: hexColor(i == 0 ? 0xFFFFFF : 0x9CA3AF), alignment: .center)
@@ -317,7 +317,7 @@ func drawGitHubBanner(outPath: String) {
             ("https://v2.tauri.app", "Link • 2m ago", 0x38BDF8, false),
             ("fn spring_pop(scale: f32)", "Code • 8m ago", 0xA855F7, false),
             ("#10B981", "Color • 14m ago", 0x10B981, false),
-            ("Welcome to Clippy!", "Text • Pinned", 0x94A3B8, false),
+            ("Welcome to Clippy!", "Text • Starred", 0x94A3B8, false),
         ]
         for (i, (title, meta, col, sel)) in rows.enumerated() {
             let ry = 208 + CGFloat(i) * 56
@@ -345,7 +345,7 @@ func drawGitHubBanner(outPath: String) {
         drawRoundedRect(cg: cg, rect: CGRect(x: 1106, y: 462, width: 80, height: 30), radius: 8, fill: hexColor(0x6366F1), stroke: hexColor(0x818CF8, 0.5))
         drawFlippedText("Copy ↵", at: CGPoint(x: 1106, y: 469), width: 80, font: NSFont.systemFont(ofSize: 11.5, weight: .semibold), color: hexColor(0xFFFFFF), alignment: .center)
 
-        drawFlippedText("↑↓ Navigate   •   ↵ Copy   •   Tab Filter   •   ⌘P Pin   •   ⌘, Settings", at: CGPoint(x: 564, y: 519), width: 450, font: NSFont.systemFont(ofSize: 10.5, weight: .regular), color: hexColor(0x71717A))
+        drawFlippedText("↑↓ Navigate   •   ↵ Copy   •   Tab Filter   •   ⌘S Star   •   ⌘, Settings", at: CGPoint(x: 564, y: 519), width: 450, font: NSFont.systemFont(ofSize: 10.5, weight: .regular), color: hexColor(0x71717A))
     }
 }
 
