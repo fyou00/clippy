@@ -15,7 +15,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
-    color: #f5f5f7;
+    color: var(--clippy-text, #f5f5f7);
   }
 
   input,
@@ -25,6 +25,81 @@
     user-select: text;
     -webkit-user-select: text;
   }
+}
+
+[data-theme="obsidian"] {
+  --clippy-shell: rgba(10, 10, 15, 0.78);
+  --clippy-modal: rgba(16, 17, 25, 0.94);
+  --clippy-panel: rgba(0, 0, 0, 0.16);
+  --clippy-footer: rgba(0, 0, 0, 0.28);
+  --clippy-surface: rgba(255, 255, 255, 0.045);
+  --clippy-surface-hover: rgba(255, 255, 255, 0.09);
+  --clippy-border: rgba(255, 255, 255, 0.09);
+  --clippy-border-strong: rgba(255, 255, 255, 0.15);
+  --clippy-text: #f5f5f7;
+  --clippy-text-secondary: rgba(245, 245, 247, 0.72);
+  --clippy-text-muted: rgba(245, 245, 247, 0.42);
+  --clippy-kbd-bg: rgba(255, 255, 255, 0.07);
+  --clippy-pill-active: rgba(255, 255, 255, 0.12);
+  --clippy-code-bg: rgba(0, 0, 0, 0.45);
+  --clippy-code-ink: rgba(224, 231, 255, 0.92);
+  --clippy-link-bg: rgba(14, 165, 233, 0.09);
+  --clippy-link-pill: rgba(56, 189, 248, 0.18);
+  --clippy-link-text: #bae6fd;
+  --clippy-checker-bg: rgba(18, 18, 22, 0.9);
+  --clippy-checker-tile: rgba(255, 255, 255, 0.04);
+  --clippy-scroll-thumb: rgba(255, 255, 255, 0.15);
+  --clippy-scroll-hover: rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="frost"] {
+  --clippy-shell: rgba(248, 250, 252, 0.86);
+  --clippy-modal: rgba(255, 255, 255, 0.96);
+  --clippy-panel: rgba(241, 245, 249, 0.52);
+  --clippy-footer: rgba(226, 232, 240, 0.56);
+  --clippy-surface: rgba(15, 23, 42, 0.045);
+  --clippy-surface-hover: rgba(15, 23, 42, 0.085);
+  --clippy-border: rgba(15, 23, 42, 0.09);
+  --clippy-border-strong: rgba(15, 23, 42, 0.15);
+  --clippy-text: #0f172a;
+  --clippy-text-secondary: rgba(15, 23, 42, 0.72);
+  --clippy-text-muted: rgba(15, 23, 42, 0.48);
+  --clippy-kbd-bg: rgba(15, 23, 42, 0.07);
+  --clippy-pill-active: rgba(15, 23, 42, 0.1);
+  --clippy-code-bg: rgba(15, 23, 42, 0.055);
+  --clippy-code-ink: #1e293b;
+  --clippy-link-bg: rgba(14, 165, 233, 0.1);
+  --clippy-link-pill: rgba(14, 165, 233, 0.14);
+  --clippy-link-text: #0369a1;
+  --clippy-checker-bg: rgba(241, 245, 249, 0.95);
+  --clippy-checker-tile: rgba(15, 23, 42, 0.05);
+  --clippy-scroll-thumb: rgba(15, 23, 42, 0.18);
+  --clippy-scroll-hover: rgba(15, 23, 42, 0.34);
+}
+
+[data-theme="midnight"] {
+  --clippy-shell: rgba(3, 3, 6, 0.94);
+  --clippy-modal: rgba(8, 8, 12, 0.97);
+  --clippy-panel: rgba(0, 0, 0, 0.35);
+  --clippy-footer: rgba(0, 0, 0, 0.55);
+  --clippy-surface: rgba(255, 255, 255, 0.035);
+  --clippy-surface-hover: rgba(255, 255, 255, 0.075);
+  --clippy-border: rgba(255, 255, 255, 0.08);
+  --clippy-border-strong: rgba(255, 255, 255, 0.14);
+  --clippy-text: #fafafa;
+  --clippy-text-secondary: rgba(250, 250, 250, 0.72);
+  --clippy-text-muted: rgba(250, 250, 250, 0.4);
+  --clippy-kbd-bg: rgba(255, 255, 255, 0.06);
+  --clippy-pill-active: rgba(255, 255, 255, 0.1);
+  --clippy-code-bg: rgba(255, 255, 255, 0.03);
+  --clippy-code-ink: #e4e4e7;
+  --clippy-link-bg: rgba(14, 165, 233, 0.08);
+  --clippy-link-pill: rgba(56, 189, 248, 0.16);
+  --clippy-link-text: #bae6fd;
+  --clippy-checker-bg: rgba(6, 6, 10, 0.96);
+  --clippy-checker-tile: rgba(255, 255, 255, 0.035);
+  --clippy-scroll-thumb: rgba(255, 255, 255, 0.14);
+  --clippy-scroll-hover: rgba(255, 255, 255, 0.28);
 }
 
 .clippy-scroll::-webkit-scrollbar {
@@ -37,21 +112,21 @@
 }
 
 .clippy-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--clippy-scroll-thumb, rgba(255, 255, 255, 0.14));
   border-radius: 9999px;
 }
 
 .clippy-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--clippy-scroll-hover, rgba(255, 255, 255, 0.28));
 }
 
 .checkerboard-bg {
-  background-color: rgba(18, 18, 22, 0.9);
+  background-color: var(--clippy-checker-bg, rgba(18, 18, 22, 0.9));
   background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%);
+    linear-gradient(45deg, var(--clippy-checker-tile, rgba(255, 255, 255, 0.04)) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--clippy-checker-tile, rgba(255, 255, 255, 0.04)) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--clippy-checker-tile, rgba(255, 255, 255, 0.04)) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--clippy-checker-tile, rgba(255, 255, 255, 0.04)) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }

@@ -5,21 +5,26 @@ import { ClipListItem } from "./components/ClipListItem";
 import { EmptyStateCard, type EmptyVariant } from "./components/EmptyIllustrations";
 import { FILTER_TABS, FilterTabs } from "./components/FilterTabs";
 import { FooterBar } from "./components/FooterBar";
+import { OnboardingModal } from "./components/OnboardingModal";
 import { PreviewPane } from "./components/PreviewPane";
 import { SearchBar } from "./components/SearchBar";
+import { SettingsModal } from "./components/SettingsModal";
 import { popSpring, windowSpring } from "./lib/springs";
 import {
   clearUnpinnedClips,
   copyClipById,
+  DEFAULT_SETTINGS,
   deleteClipById,
   fetchClips,
+  fetchSettings,
   getKeepOpenState,
   hideAppWindow,
+  saveSettings,
   setKeepOpenState,
   subscribeEvent,
   togglePinById,
 } from "./lib/tauri";
-import type { ClipItem, FilterTab } from "./types";
+import type { AppSettings, ClipItem, FilterTab } from "./types";
 
 export default function App() {
   const [allClips, setAllClips] = useState<ClipItem[]>([]);
@@ -28,6 +33,9 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [justCopiedId, setJustCopiedId] = useState<number | null>(null);
   const [keepOpen, setKeepOpen] = useState(false);
+  const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [openCounter, setOpenCounter] = useState(0);
 
@@ -60,6 +68,14 @@ export default function App() {
   useEffect(() => {
     loadAllClips();
     getKeepOpenState().then(setKeepOpen).catch(() => {});
+    fetchSettings()
+      .then((loaded) => {
+        setSettings(loaded);
+        if (!loaded.has_seen_onboarding) {
+          setOnboardingOpen(true);
+        }
+      })
+      .catch(() => {});
     searchInputRef.current?.focus();
 
     let unlistenNew: (() => void) | undefined;
@@ -243,24 +259,64 @@ export default function App() {
     flashStatus(next ? "Window pinned open" : "Auto-hide enabled");
   }, [flashStatus, keepOpen]);
 
+  const handleUpdateSettings = useCallback(
+    async (next: AppSettings) => {
+      setSettings(next);
+      try {
+        const saved = await saveSettings(next);
+        setSettings(saved);
+        await loadAllClips();
+        flashStatus("Preferences saved");
+      } catch (err) {
+        console.error("Failed to save settings:", err);
+      }
+    },
+    [flashStatus, loadAllClips],
+  );
+
+  const handleCompleteOnboarding = useCallback(async () => {
+    setOnboardingOpen(false);
+    const next = { ...settings, has_seen_onboarding: true };
+    setSettings(next);
+    await saveSettings(next).catch(() => {});
+    window.setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 60);
+  }, [settings]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const isMod = e.metaKey || e.ctrlKey;
 
-      if (isMod && e.key.toLowerCase() === "k") {
+      if (isMod && e.key === ",") {
         e.preventDefault();
-        searchInputRef.current?.focus();
-        searchInputRef.current?.select();
+        setOnboardingOpen(false);
+        setSettingsOpen((prev) => !prev);
         return;
       }
 
       if (e.key === "Escape") {
         e.preventDefault();
-        if (query.length > 0) {
+        if (onboardingOpen) {
+          handleCompleteOnboarding();
+        } else if (settingsOpen) {
+          setSettingsOpen(false);
+        } else if (query.length > 0) {
           setQuery("");
         } else {
           hideAppWindow().catch(() => {});
         }
+        return;
+      }
+
+      if (settingsOpen || onboardingOpen) {
+        return;
+      }
+
+      if (isMod && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
         return;
       }
 
@@ -313,23 +369,29 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
     activeTab,
+    handleCompleteOnboarding,
     handleCopy,
     handleDelete,
     handleTogglePin,
+    onboardingOpen,
     query.length,
     selectedId,
     selectedItem,
+    settingsOpen,
     visibleClips,
   ]);
 
   return (
-    <div className="h-screen w-screen bg-transparent flex items-stretch justify-stretch">
+    <div
+      data-theme={settings.theme}
+      className="h-screen w-screen bg-transparent flex items-stretch justify-stretch"
+    >
       <motion.div
         key={openCounter}
         initial={{ opacity: 0, scale: 0.96, y: -8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={windowSpring}
-        className="relative flex-1 flex flex-col rounded-2xl bg-neutral-950/75 border border-white/[0.12] shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden"
+        className="relative flex-1 flex flex-col rounded-2xl bg-[var(--clippy-shell)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] overflow-hidden transition-colors duration-200"
       >
         <SearchBar
           query={query}
@@ -337,6 +399,7 @@ export default function App() {
           inputRef={searchInputRef}
           keepOpen={keepOpen}
           onToggleKeepOpen={handleToggleKeepOpen}
+          onOpenSettings={() => setSettingsOpen(true)}
         />
 
         <FilterTabs
@@ -346,7 +409,7 @@ export default function App() {
         />
 
         <div className="flex-1 flex min-h-0">
-          <div className="w-[310px] shrink-0 border-r border-white/[0.08] overflow-y-auto clippy-scroll p-2 space-y-0.5">
+          <div className="w-[310px] shrink-0 border-r border-[var(--clippy-border)] overflow-y-auto clippy-scroll p-2 space-y-0.5">
             <LayoutGroup id="clippy-list">
               <AnimatePresence initial={false} mode="popLayout">
                 {visibleClips.length === 0 ? (
@@ -391,6 +454,25 @@ export default function App() {
           totalCount={visibleClips.length}
           statusMessage={statusMessage}
           onClearUnpinned={handleClearUnpinned}
+        />
+
+        <SettingsModal
+          open={settingsOpen}
+          settings={settings}
+          keepOpen={keepOpen}
+          onClose={() => setSettingsOpen(false)}
+          onChangeSettings={handleUpdateSettings}
+          onToggleKeepOpen={handleToggleKeepOpen}
+          onReplayOnboarding={() => {
+            setSettingsOpen(false);
+            setOnboardingOpen(true);
+          }}
+          onClearUnpinned={handleClearUnpinned}
+        />
+
+        <OnboardingModal
+          open={onboardingOpen}
+          onComplete={handleCompleteOnboarding}
         />
 
         <AnimatePresence>

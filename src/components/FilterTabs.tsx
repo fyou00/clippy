@@ -24,7 +24,7 @@ interface FilterTabsProps {
 
 export function FilterTabs({ activeTab, onSelectTab, counts }: FilterTabsProps) {
   return (
-    <div className="flex items-center gap-1 px-3 py-2 border-b border-white/[0.07] bg-white/[0.015] overflow-x-auto">
+    <div className="flex items-center gap-1 px-3 py-2 border-b border-[var(--clippy-border)] bg-[var(--clippy-surface)] overflow-x-auto">
       {FILTER_TABS.map((tab) => {
         const isActive = activeTab === tab.id;
         const count = counts[tab.id] ?? 0;
@@ -36,14 +36,16 @@ export function FilterTabs({ activeTab, onSelectTab, counts }: FilterTabsProps) 
             onClick={() => onSelectTab(tab.id)}
             whileTap={{ scale: 0.95 }}
             className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium transition-colors cursor-pointer shrink-0 ${
-              isActive ? "text-white" : "text-white/50 hover:text-white/80"
+              isActive
+                ? "text-[var(--clippy-text)]"
+                : "text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text-secondary)]"
             }`}
           >
             {isActive && (
               <motion.div
                 layoutId="filter-active-pill"
                 transition={pillSpring}
-                className="absolute inset-0 rounded-lg bg-white/[0.12] border border-white/[0.15] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                className="absolute inset-0 rounded-lg bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
               />
             )}
             <CategoryMicroIcon
@@ -56,8 +58,8 @@ export function FilterTabs({ activeTab, onSelectTab, counts }: FilterTabsProps) 
               <span
                 className={`relative z-10 text-[10px] tabular-nums px-1.5 py-0.2 rounded-full ${
                   isActive
-                    ? "bg-white/15 text-white/90"
-                    : "bg-white/[0.06] text-white/40"
+                    ? "bg-[var(--clippy-pill-active)] text-[var(--clippy-text)]"
+                    : "bg-[var(--clippy-surface)] text-[var(--clippy-text-muted)]"
                 }`}
               >
                 {count}

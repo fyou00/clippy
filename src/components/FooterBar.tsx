@@ -14,13 +14,13 @@ export function FooterBar({
   onClearUnpinned,
 }: FooterBarProps) {
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-2 border-t border-white/[0.08] bg-black/25 text-[11px] text-white/45">
-      <div className="flex items-center gap-3 overflow-hidden">
+    <div className="flex items-center justify-between gap-3 px-4 py-2 border-t border-[var(--clippy-border)] bg-[var(--clippy-footer)] text-[11px] text-[var(--clippy-text-muted)]">
+      <div className="flex items-center gap-2.5 overflow-hidden">
         <ShortcutHint keys="↑↓" label="Navigate" />
         <ShortcutHint keys="↵" label="Copy" />
         <ShortcutHint keys="Tab" label="Filter" />
         <ShortcutHint keys="⌘P" label="Pin" />
-        <ShortcutHint keys="⌘⌫" label="Delete" />
+        <ShortcutHint keys="⌘," label="Settings" />
         <ShortcutHint keys="Esc" label="Hide" />
       </div>
 
@@ -33,7 +33,7 @@ export function FooterBar({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.94 }}
               transition={popSpring}
-              className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-medium"
+              className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-400 font-medium"
             >
               {statusMessage}
             </motion.span>
@@ -43,7 +43,7 @@ export function FooterBar({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="tabular-nums text-white/40"
+              className="tabular-nums text-[var(--clippy-text-muted)]"
             >
               {totalCount} {totalCount === 1 ? "item" : "items"}
             </motion.span>
@@ -56,7 +56,7 @@ export function FooterBar({
           whileTap={{ scale: 0.93 }}
           onClick={onClearUnpinned}
           title="Clear all unpinned items"
-          className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-rose-500/20 border border-white/[0.08] hover:border-rose-400/35 text-white/55 hover:text-rose-200 transition-colors cursor-pointer"
+          className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--clippy-surface)] hover:bg-rose-500/20 border border-[var(--clippy-border)] hover:border-rose-400/35 text-[var(--clippy-text-muted)] hover:text-rose-400 transition-colors cursor-pointer"
         >
           <Trash className="w-3 h-3" />
           <span>Clear</span>
@@ -69,10 +69,10 @@ export function FooterBar({
 function ShortcutHint({ keys, label }: { keys: string; label: string }) {
   return (
     <span className="inline-flex items-center gap-1 shrink-0">
-      <kbd className="px-1.5 py-0.5 rounded bg-white/[0.07] border border-white/[0.09] font-mono text-[10px] text-white/65">
+      <kbd className="px-1.5 py-0.5 rounded bg-[var(--clippy-kbd-bg)] border border-[var(--clippy-border)] font-mono text-[10px] text-[var(--clippy-text-secondary)]">
         {keys}
       </kbd>
-      <span className="text-white/40">{label}</span>
+      <span className="text-[var(--clippy-text-muted)]">{label}</span>
     </span>
   );
 }

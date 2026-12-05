@@ -2,6 +2,15 @@ export type ClipKind = "text" | "code" | "link" | "color" | "image";
 
 export type FilterTab = "all" | "pinned" | ClipKind;
 
+export type ThemeId = "obsidian" | "frost" | "midnight";
+
+export interface AppSettings {
+  theme: ThemeId;
+  max_history: number;
+  ignore_sensitive: boolean;
+  has_seen_onboarding: boolean;
+}
+
 export interface ClipItem {
   id: number;
   kind: ClipKind;

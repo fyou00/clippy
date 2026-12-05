@@ -23,8 +23,8 @@ export function EmptyStateCard({
         {variant === "pinned" && <EmptyPinnedArt />}
         {variant === "images" && <EmptyImagesArt />}
       </div>
-      <p className="text-[13px] font-medium text-white/75">{title}</p>
-      <p className="text-[11.5px] text-white/40 mt-1 max-w-[230px] leading-relaxed">
+      <p className="text-[13px] font-medium text-[var(--clippy-text-secondary)]">{title}</p>
+      <p className="text-[11.5px] text-[var(--clippy-text-muted)] mt-1 max-w-[230px] leading-relaxed">
         {subtitle}
       </p>
     </div>

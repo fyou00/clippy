@@ -197,10 +197,10 @@ const BADGE_THEMES: Record<
     text: "text-amber-200",
   },
   text: {
-    bg: "from-slate-300/18 to-slate-400/5",
-    border: "border-white/15",
+    bg: "from-slate-400/20 to-slate-400/5",
+    border: "border-[var(--clippy-border-strong)]",
     glow: "shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]",
-    text: "text-slate-200",
+    text: "text-[var(--clippy-text-secondary)]",
   },
   code: {
     bg: "from-violet-500/28 to-purple-500/5",

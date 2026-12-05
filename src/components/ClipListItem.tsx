@@ -47,7 +47,7 @@ export function ClipListItem({
         <motion.div
           layoutId="clip-selection-bg"
           transition={highlightSpring}
-          className="absolute inset-0 rounded-xl bg-white/[0.11] border border-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_4px_14px_rgba(0,0,0,0.22)]"
+          className="absolute inset-0 rounded-xl bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_4px_14px_rgba(0,0,0,0.16)]"
         />
       )}
 
@@ -57,14 +57,16 @@ export function ClipListItem({
         <div className="flex items-center gap-1.5">
           <p
             className={`text-[12.5px] font-medium truncate transition-colors ${
-              isSelected ? "text-white" : "text-white/80 group-hover:text-white"
+              isSelected
+                ? "text-[var(--clippy-text)]"
+                : "text-[var(--clippy-text-secondary)] group-hover:text-[var(--clippy-text)]"
             }`}
           >
             {item.preview || item.content}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 mt-0.5 text-[10.5px] text-white/40">
+        <div className="flex items-center gap-2 mt-0.5 text-[10.5px] text-[var(--clippy-text-muted)]">
           <span className="capitalize">{item.kind}</span>
           <span>•</span>
           <span>{formatRelativeTime(item.updated_at)}</span>
@@ -77,7 +79,7 @@ export function ClipListItem({
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={popSpring}
-            className="flex items-center justify-center w-5 h-5 rounded-md bg-amber-400/15 text-amber-300"
+            className="flex items-center justify-center w-5 h-5 rounded-md bg-amber-500/15 text-amber-400"
             title="Pinned"
           >
             <Pin className="w-3 h-3 -rotate-45" />
@@ -92,7 +94,7 @@ export function ClipListItem({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.6, opacity: 0 }}
               transition={popSpring}
-              className="flex items-center justify-center w-5 h-5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-300"
+              className="flex items-center justify-center w-5 h-5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-400"
             >
               <Check className="w-3 h-3" />
             </motion.span>
@@ -103,7 +105,7 @@ export function ClipListItem({
                 initial={{ opacity: 0, x: -3 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0 }}
-                className="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.08] text-white/55 font-mono"
+                className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--clippy-kbd-bg)] text-[var(--clippy-text-muted)] font-mono"
               >
                 ↵
               </motion.span>

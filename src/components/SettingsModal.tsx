@@ -1,0 +1,289 @@
+import { AnimatePresence, motion } from "motion/react";
+import { Pin, ShieldCheck, Sparkles, Trash2, X } from "lucide-react";
+import { pillSpring, popSpring, windowSpring } from "../lib/springs";
+import type { AppSettings, ThemeId } from "../types";
+
+interface SettingsModalProps {
+  open: boolean;
+  settings: AppSettings;
+  keepOpen: boolean;
+  onClose: () => void;
+  onChangeSettings: (next: AppSettings) => void;
+  onToggleKeepOpen: () => void;
+  onReplayOnboarding: () => void;
+  onClearUnpinned: () => void;
+}
+
+const THEME_OPTIONS: Array<{
+  id: ThemeId;
+  name: string;
+  desc: string;
+  swatchBg: string;
+  swatchBar: string;
+  swatchAccent: string;
+}> = [
+  {
+    id: "obsidian",
+    name: "Obsidian Glass",
+    desc: "Dark translucent blur",
+    swatchBg: "bg-[#11121a]",
+    swatchBar: "bg-white/15",
+    swatchAccent: "bg-indigo-500",
+  },
+  {
+    id: "frost",
+    name: "Frost Light",
+    desc: "Luminous frosted glass",
+    swatchBg: "bg-[#f1f5f9]",
+    swatchBar: "bg-slate-900/15",
+    swatchAccent: "bg-indigo-600",
+  },
+  {
+    id: "midnight",
+    name: "Midnight OLED",
+    desc: "Deep pure black contrast",
+    swatchBg: "bg-[#030306]",
+    swatchBar: "bg-white/12",
+    swatchAccent: "bg-indigo-400",
+  },
+];
+
+const HISTORY_LIMITS = [50, 100, 200, 500];
+
+export function SettingsModal({
+  open,
+  settings,
+  keepOpen,
+  onClose,
+  onChangeSettings,
+  onToggleKeepOpen,
+  onReplayOnboarding,
+  onClearUnpinned,
+}: SettingsModalProps) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.14 }}
+          onClick={onClose}
+          className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 backdrop-blur-sm p-5"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 8 }}
+            transition={windowSpring}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[500px] rounded-2xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--clippy-border)]">
+              <div>
+                <h2 className="text-[14.5px] font-semibold text-[var(--clippy-text)]">
+                  Clippy Preferences
+                </h2>
+                <p className="text-[11.5px] text-[var(--clippy-text-muted)]">
+                  Theme appearance, history limits & privacy guard
+                </p>
+              </div>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={onClose}
+                aria-label="Close settings"
+                className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </motion.button>
+            </div>
+
+            <div className="p-5 space-y-4">
+              <div>
+                <label className="block text-[11.5px] font-semibold text-[var(--clippy-text-secondary)] mb-2">
+                  Appearance
+                </label>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {THEME_OPTIONS.map((opt) => {
+                    const active = settings.theme === opt.id;
+                    return (
+                      <motion.button
+                        key={opt.id}
+                        type="button"
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() =>
+                          onChangeSettings({ ...settings, theme: opt.id })
+                        }
+                        className="relative rounded-xl p-2.5 text-left border border-[var(--clippy-border)] bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] transition-colors cursor-pointer"
+                      >
+                        {active && (
+                          <motion.div
+                            layoutId="active-theme-ring"
+                            transition={pillSpring}
+                            className="absolute inset-0 rounded-xl border-2 border-indigo-400 shadow-[0_0_16px_rgba(99,102,241,0.28)] pointer-events-none"
+                          />
+                        )}
+                        <div
+                          className={`h-9 rounded-lg ${opt.swatchBg} border border-white/15 p-1.5 flex items-center gap-1.5 mb-2`}
+                        >
+                          <span
+                            className={`w-2.5 h-2.5 rounded-full ${opt.swatchAccent}`}
+                          />
+                          <span
+                            className={`h-1.5 flex-1 rounded-full ${opt.swatchBar}`}
+                          />
+                        </div>
+                        <div className="text-[11.5px] font-semibold text-[var(--clippy-text)]">
+                          {opt.name}
+                        </div>
+                        <div className="text-[10px] text-[var(--clippy-text-muted)]">
+                          {opt.desc}
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11.5px] font-semibold text-[var(--clippy-text-secondary)] mb-2">
+                  Max Unpinned History
+                </label>
+                <div className="grid grid-cols-4 gap-2">
+                  {HISTORY_LIMITS.map((limit) => {
+                    const active = settings.max_history === limit;
+                    return (
+                      <motion.button
+                        key={limit}
+                        type="button"
+                        whileTap={{ scale: 0.96 }}
+                        onClick={() =>
+                          onChangeSettings({ ...settings, max_history: limit })
+                        }
+                        className={`relative py-1.5 rounded-lg text-[11.5px] font-medium border border-[var(--clippy-border)] cursor-pointer transition-colors ${
+                          active
+                            ? "text-[var(--clippy-text)]"
+                            : "text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)]"
+                        }`}
+                      >
+                        {active && (
+                          <motion.div
+                            layoutId="active-limit-pill"
+                            transition={pillSpring}
+                            className="absolute inset-0 rounded-lg bg-indigo-500/25 border border-indigo-400/50"
+                          />
+                        )}
+                        <span className="relative z-10 tabular-nums">
+                          {limit} items
+                        </span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <ToggleRow
+                  icon={<ShieldCheck className="w-4 h-4 text-emerald-400" />}
+                  title="Privacy Guard"
+                  description="Skip API keys, JWTs, GitHub tokens & PEM private keys"
+                  checked={settings.ignore_sensitive}
+                  onToggle={() =>
+                    onChangeSettings({
+                      ...settings,
+                      ignore_sensitive: !settings.ignore_sensitive,
+                    })
+                  }
+                />
+
+                <ToggleRow
+                  icon={<Pin className="w-4 h-4 text-amber-400" />}
+                  title="Keep Window Open"
+                  description="Stay visible even when clicking outside Clippy"
+                  checked={keepOpen}
+                  onToggle={onToggleKeepOpen}
+                />
+              </div>
+            </div>
+
+            <div className="px-5 py-3 border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={onReplayOnboarding}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[11.5px] font-medium text-[var(--clippy-text-secondary)] cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <span>Replay Welcome Tour</span>
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={onClearUnpinned}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-[11.5px] font-medium text-rose-400 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Clear Unpinned</span>
+              </motion.button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function ToggleRow({
+  icon,
+  title,
+  description,
+  checked,
+  onToggle,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  checked: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <div className="w-8 h-8 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
+          {icon}
+        </div>
+        <div className="min-w-0">
+          <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
+            {title}
+          </div>
+          <div className="text-[10.5px] text-[var(--clippy-text-muted)] truncate">
+            {description}
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        onClick={onToggle}
+        className={`relative w-10 h-5.5 rounded-full transition-colors cursor-pointer shrink-0 p-0.5 ${
+          checked ? "bg-emerald-500" : "bg-[var(--clippy-kbd-bg)]"
+        }`}
+      >
+        <motion.span
+          layout
+          transition={popSpring}
+          className={`block w-4.5 h-4.5 rounded-full bg-white shadow-sm ${
+            checked ? "ml-auto" : "ml-0"
+          }`}
+        />
+      </button>
+    </div>
+  );
+}

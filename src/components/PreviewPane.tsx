@@ -45,7 +45,7 @@ export function PreviewPane({
   };
 
   return (
-    <div className="flex-1 h-full flex flex-col min-w-0 bg-black/15">
+    <div className="flex-1 h-full flex flex-col min-w-0 bg-[var(--clippy-panel)]">
       <AnimatePresence mode="wait">
         {!item ? (
           <motion.div
@@ -85,9 +85,9 @@ export function PreviewPane({
               {item.kind === "text" && <TextPreview item={item} />}
             </div>
 
-            <div className="px-4 py-2.5 border-t border-white/[0.07] bg-white/[0.02] flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-[11px] text-white/40 truncate">
-                <span className="capitalize font-medium text-white/55">
+            <div className="px-4 py-2.5 border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[11px] text-[var(--clippy-text-muted)] truncate">
+                <span className="capitalize font-medium text-[var(--clippy-text-secondary)]">
                   {item.kind}
                 </span>
                 <span>•</span>
@@ -108,8 +108,8 @@ export function PreviewPane({
                   onClick={() => onTogglePin(item)}
                   className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium border transition-colors cursor-pointer ${
                     item.pinned
-                      ? "bg-amber-500/20 border-amber-400/35 text-amber-200"
-                      : "bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.09] text-white/75"
+                      ? "bg-amber-500/20 border-amber-400/40 text-amber-400"
+                      : "bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border-[var(--clippy-border)] text-[var(--clippy-text-secondary)]"
                   }`}
                 >
                   {item.pinned ? (
@@ -126,7 +126,7 @@ export function PreviewPane({
                   whileTap={{ scale: 0.94 }}
                   onClick={() => onDelete(item)}
                   aria-label="Delete clip"
-                  className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-rose-500/20 border border-white/[0.09] hover:border-rose-400/35 text-white/60 hover:text-rose-200 transition-colors cursor-pointer"
+                  className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--clippy-surface)] hover:bg-rose-500/20 border border-[var(--clippy-border)] hover:border-rose-400/40 text-[var(--clippy-text-muted)] hover:text-rose-400 transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </motion.button>
@@ -138,8 +138,8 @@ export function PreviewPane({
                   onClick={() => onCopy(item)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-semibold border transition-colors cursor-pointer ${
                     isJustCopied
-                      ? "bg-emerald-500/25 border-emerald-400/45 text-emerald-200"
-                      : "bg-indigo-500/85 hover:bg-indigo-500 border-indigo-400/40 text-white shadow-[0_2px_12px_rgba(99,102,241,0.35)]"
+                      ? "bg-emerald-500/25 border-emerald-400/45 text-emerald-400"
+                      : "bg-indigo-500 hover:bg-indigo-400 border-indigo-400/40 text-white shadow-[0_2px_12px_rgba(99,102,241,0.35)]"
                   }`}
                 >
                   <AnimatePresence mode="wait">
@@ -213,20 +213,20 @@ function ColorPreview({
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => onCopySubValue(hex)}
-          className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.09] text-left cursor-pointer"
+          className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-left cursor-pointer"
         >
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-white/40">
+            <div className="text-[10px] uppercase tracking-wider text-[var(--clippy-text-muted)]">
               HEX
             </div>
-            <div className="text-[12.5px] font-mono text-white/90 mt-0.5">
+            <div className="text-[12.5px] font-mono text-[var(--clippy-text)] mt-0.5">
               {hex}
             </div>
           </div>
           {copiedSubValue === hex ? (
             <Check className="w-3.5 h-3.5 text-emerald-400" />
           ) : (
-            <Copy className="w-3.5 h-3.5 text-white/40" />
+            <Copy className="w-3.5 h-3.5 text-[var(--clippy-text-muted)]" />
           )}
         </motion.button>
 
@@ -236,20 +236,20 @@ function ColorPreview({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => onCopySubValue(rgb)}
-            className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.09] text-left cursor-pointer"
+            className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-left cursor-pointer"
           >
             <div className="min-w-0">
-              <div className="text-[10px] uppercase tracking-wider text-white/40">
+              <div className="text-[10px] uppercase tracking-wider text-[var(--clippy-text-muted)]">
                 RGB
               </div>
-              <div className="text-[12px] font-mono text-white/90 mt-0.5 truncate">
+              <div className="text-[12px] font-mono text-[var(--clippy-text)] mt-0.5 truncate">
                 {rgb}
               </div>
             </div>
             {copiedSubValue === rgb ? (
               <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             ) : (
-              <Copy className="w-3.5 h-3.5 text-white/40 shrink-0" />
+              <Copy className="w-3.5 h-3.5 text-[var(--clippy-text-muted)] shrink-0" />
             )}
           </motion.button>
         )}
@@ -265,7 +265,7 @@ function ImagePreview({ item }: { item: ClipItem }) {
         initial={{ scale: 0.97, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={popSpring}
-        className="checkerboard-bg rounded-2xl border border-white/12 p-3 flex items-center justify-center min-h-[210px] max-h-[260px] overflow-hidden"
+        className="checkerboard-bg rounded-2xl border border-[var(--clippy-border)] p-3 flex items-center justify-center min-h-[210px] max-h-[260px] overflow-hidden"
       >
         {item.image_data_url ? (
           <img
@@ -274,13 +274,13 @@ function ImagePreview({ item }: { item: ClipItem }) {
             className="max-h-[235px] max-w-full rounded-lg object-contain shadow-xl"
           />
         ) : (
-          <span className="text-xs text-white/40">Image preview unavailable</span>
+          <span className="text-xs text-[var(--clippy-text-muted)]">Image preview unavailable</span>
         )}
       </motion.div>
 
-      <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11.5px] text-white/65">
+      <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)] text-[11.5px] text-[var(--clippy-text-secondary)]">
         <span>{item.content}</span>
-        <span className="font-mono text-white/45">
+        <span className="font-mono text-[var(--clippy-text-muted)]">
           {formatBytes(item.char_count)}
         </span>
       </div>
@@ -291,15 +291,15 @@ function ImagePreview({ item }: { item: ClipItem }) {
 function CodePreview({ item }: { item: ClipItem }) {
   const lines = item.content.split("\n");
   return (
-    <div className="rounded-2xl bg-black/45 border border-white/[0.1] overflow-hidden">
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.07] bg-white/[0.03] text-[11px] text-white/45">
+    <div className="rounded-2xl bg-[var(--clippy-code-bg)] border border-[var(--clippy-border)] overflow-hidden">
+      <div className="flex items-center justify-between px-3.5 py-2 border-b border-[var(--clippy-border)] bg-[var(--clippy-surface)] text-[11px] text-[var(--clippy-text-muted)]">
         <span className="font-mono">snippet</span>
         <span>{lines.length} lines</span>
       </div>
-      <pre className="p-3.5 text-[12px] leading-relaxed font-mono text-indigo-100/90 overflow-x-auto clippy-scroll">
+      <pre className="p-3.5 text-[12px] leading-relaxed font-mono text-[var(--clippy-code-ink)] overflow-x-auto clippy-scroll">
         {lines.map((line, idx) => (
           <div key={idx} className="flex gap-3">
-            <span className="select-none text-white/25 w-5 text-right shrink-0 tabular-nums">
+            <span className="select-none text-[var(--clippy-text-muted)] w-5 text-right shrink-0 tabular-nums">
               {idx + 1}
             </span>
             <code className="whitespace-pre-wrap break-all">{line || " "}</code>
@@ -320,12 +320,12 @@ function LinkPreview({ item }: { item: ClipItem }) {
 
   return (
     <div className="space-y-3">
-      <div className="p-4 rounded-2xl bg-sky-500/[0.08] border border-sky-400/20 space-y-2.5">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/25 text-[11px] font-medium text-sky-200">
+      <div className="p-4 rounded-2xl bg-[var(--clippy-link-bg)] border border-sky-400/25 space-y-2.5">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--clippy-link-pill)] border border-sky-400/30 text-[11px] font-medium text-[var(--clippy-link-text)]">
           <ExternalLink className="w-3 h-3" />
           <span>{hostname}</span>
         </div>
-        <p className="text-[13px] leading-relaxed text-white/90 break-all font-mono">
+        <p className="text-[13px] leading-relaxed text-[var(--clippy-text)] break-all font-mono">
           {item.content}
         </p>
       </div>
@@ -339,8 +339,8 @@ function TextPreview({ item }: { item: ClipItem }) {
 
   return (
     <div className="space-y-3">
-      <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-        <p className="text-[13px] leading-relaxed text-white/90 whitespace-pre-wrap break-words select-text">
+      <div className="p-4 rounded-2xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+        <p className="text-[13px] leading-relaxed text-[var(--clippy-text)] whitespace-pre-wrap break-words select-text">
           {item.content}
         </p>
       </div>
@@ -356,11 +356,11 @@ function TextPreview({ item }: { item: ClipItem }) {
 
 function StatPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-      <div className="text-[10px] uppercase tracking-wider text-white/35">
+    <div className="px-3 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+      <div className="text-[10px] uppercase tracking-wider text-[var(--clippy-text-muted)]">
         {label}
       </div>
-      <div className="text-[12.5px] font-semibold text-white/80 tabular-nums mt-0.5">
+      <div className="text-[12.5px] font-semibold text-[var(--clippy-text-secondary)] tabular-nums mt-0.5">
         {value}
       </div>
     </div>

@@ -1,6 +1,15 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
-import type { ClipItem } from "../types";
+import type { AppSettings, ClipItem } from "../types";
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  theme: "obsidian",
+  max_history: 200,
+  ignore_sensitive: true,
+  has_seen_onboarding: false,
+};
+
+const MOCK_SETTINGS_KEY = "clippy.mock.settings.v1";
 
 export function isTauriRuntime(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -160,6 +169,33 @@ export async function getKeepOpenState(): Promise<boolean> {
     return invoke<boolean>("get_keep_open");
   }
   return mockKeepOpen;
+}
+
+export async function fetchSettings(): Promise<AppSettings> {
+  if (isTauriRuntime()) {
+    return invoke<AppSettings>("get_settings");
+  }
+  try {
+    const raw = window.localStorage.getItem(MOCK_SETTINGS_KEY);
+    if (raw) {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return { ...DEFAULT_SETTINGS };
+}
+
+export async function saveSettings(settings: AppSettings): Promise<AppSettings> {
+  if (isTauriRuntime()) {
+    return invoke<AppSettings>("update_settings", { settings });
+  }
+  try {
+    window.localStorage.setItem(MOCK_SETTINGS_KEY, JSON.stringify(settings));
+  } catch {
+    // ignore storage errors
+  }
+  return settings;
 }
 
 export async function subscribeEvent<T>(
