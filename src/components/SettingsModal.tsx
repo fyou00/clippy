@@ -1,5 +1,15 @@
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Pin, ShieldCheck, Sparkles, Trash2, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  History,
+  Pin,
+  ShieldCheck,
+  Sparkles,
+  Trash2,
+  X,
+} from "lucide-react";
 import { pillSpring, popSpring, windowSpring } from "../lib/springs";
 import type { AppSettings, ThemeId } from "../types";
 
@@ -48,7 +58,7 @@ const THEME_OPTIONS: Array<{
   },
 ];
 
-const HISTORY_LIMITS = [50, 100, 200, 500];
+const HISTORY_LIMITS = [20, 50, 100, 200];
 
 export function SettingsModal({
   open,
@@ -60,6 +70,29 @@ export function SettingsModal({
   onReplayOnboarding,
   onClearUnpinned,
 }: SettingsModalProps) {
+  const [limitMenuOpen, setLimitMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) {
+      setLimitMenuOpen(false);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!limitMenuOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setLimitMenuOpen(false);
+      }
+    };
+    window.addEventListener("mousedown", handlePointerDown);
+    return () => window.removeEventListener("mousedown", handlePointerDown);
+  }, [limitMenuOpen]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -77,9 +110,9 @@ export function SettingsModal({
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={windowSpring}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[500px] rounded-2xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden"
+            className="w-full max-w-[500px] rounded-2xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-visible"
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--clippy-border)]">
+            <div className="flex items-center justify-between px-5 py-3.5 rounded-t-2xl border-b border-[var(--clippy-border)]">
               <div>
                 <h2 className="text-[14.5px] font-semibold text-[var(--clippy-text)]">
                   Clippy Preferences
@@ -147,40 +180,81 @@ export function SettingsModal({
                 </div>
               </div>
 
-              <div>
-                <label className="block text-[11.5px] font-semibold text-[var(--clippy-text-secondary)] mb-2">
-                  Max Unpinned History
-                </label>
-                <div className="grid grid-cols-4 gap-2">
-                  {HISTORY_LIMITS.map((limit) => {
-                    const active = settings.max_history === limit;
-                    return (
-                      <motion.button
-                        key={limit}
-                        type="button"
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() =>
-                          onChangeSettings({ ...settings, max_history: limit })
-                        }
-                        className={`relative py-1.5 rounded-lg text-[11.5px] font-medium border border-[var(--clippy-border)] cursor-pointer transition-colors ${
-                          active
-                            ? "text-[var(--clippy-text)]"
-                            : "text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)]"
-                        }`}
+              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
+                    <History className="w-4 h-4 text-indigo-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[12px] font-semibold text-[var(--clippy-text)]">
+                      Max Unpinned History
+                    </div>
+                    <div className="text-[10.5px] text-[var(--clippy-text-muted)] truncate">
+                      Oldest unpinned clips auto-prune past limit
+                    </div>
+                  </div>
+                </div>
+
+                <div ref={dropdownRef} className="relative shrink-0">
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => setLimitMenuOpen((v) => !v)}
+                    aria-haspopup="listbox"
+                    aria-expanded={limitMenuOpen}
+                    className="flex items-center justify-between gap-2 min-w-[78px] px-3 py-1.5 rounded-lg bg-[var(--clippy-surface-hover)] hover:bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] text-[12px] font-semibold tabular-nums text-[var(--clippy-text)] cursor-pointer transition-colors"
+                  >
+                    <span>{settings.max_history}</span>
+                    <motion.span
+                      animate={{ rotate: limitMenuOpen ? 180 : 0 }}
+                      transition={popSpring}
+                      className="inline-flex text-[var(--clippy-text-muted)]"
+                    >
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </motion.span>
+                  </motion.button>
+
+                  <AnimatePresence>
+                    {limitMenuOpen && (
+                      <motion.div
+                        role="listbox"
+                        initial={{ opacity: 0, y: -4, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                        transition={popSpring}
+                        className="absolute right-0 top-full mt-1.5 z-50 w-24 rounded-xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_14px_34px_rgba(0,0,0,0.4)] p-1"
                       >
-                        {active && (
-                          <motion.div
-                            layoutId="active-limit-pill"
-                            transition={pillSpring}
-                            className="absolute inset-0 rounded-lg bg-indigo-500/25 border border-indigo-400/50"
-                          />
-                        )}
-                        <span className="relative z-10 tabular-nums">
-                          {limit} items
-                        </span>
-                      </motion.button>
-                    );
-                  })}
+                        {HISTORY_LIMITS.map((limit) => {
+                          const selected = settings.max_history === limit;
+                          return (
+                            <button
+                              key={limit}
+                              type="button"
+                              role="option"
+                              aria-selected={selected}
+                              onClick={() => {
+                                onChangeSettings({
+                                  ...settings,
+                                  max_history: limit,
+                                });
+                                setLimitMenuOpen(false);
+                              }}
+                              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12px] tabular-nums transition-colors cursor-pointer ${
+                                selected
+                                  ? "bg-indigo-500/20 text-[var(--clippy-text)] font-semibold"
+                                  : "text-[var(--clippy-text-secondary)] hover:bg-[var(--clippy-surface-hover)] hover:text-[var(--clippy-text)]"
+                              }`}
+                            >
+                              <span>{limit}</span>
+                              {selected && (
+                                <Check className="w-3 h-3 text-indigo-400" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
 
@@ -208,7 +282,7 @@ export function SettingsModal({
               </div>
             </div>
 
-            <div className="px-5 py-3 border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between">
+            <div className="px-5 py-3 rounded-b-2xl border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.03 }}

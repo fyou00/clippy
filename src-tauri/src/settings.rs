@@ -29,7 +29,7 @@ impl AppSettings {
             "obsidian" | "frost" | "midnight" => {}
             _ => self.theme = "obsidian".to_string(),
         }
-        self.max_history = self.max_history.clamp(25, 1000);
+        self.max_history = self.max_history.clamp(20, 1000);
         self
     }
 }
@@ -134,6 +134,20 @@ mod tests {
         assert_eq!(s.max_history, 1000);
         assert!(!s.ignore_sensitive);
         assert!(s.has_seen_onboarding);
+
+        let low = AppSettings {
+            max_history: 5,
+            ..AppSettings::default()
+        }
+        .sanitized();
+        assert_eq!(low.max_history, 20);
+
+        let exact = AppSettings {
+            max_history: 20,
+            ..AppSettings::default()
+        }
+        .sanitized();
+        assert_eq!(exact.max_history, 20);
     }
 
     #[test]
