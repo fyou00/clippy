@@ -83,6 +83,14 @@ impl ClipDb {
     }
 
     pub fn upsert_clip(&self, item: NewClip) -> Result<ClipItem, String> {
+        self.upsert_clip_with_limit(item, MAX_UNPINNED_ITEMS as usize)
+    }
+
+    pub fn upsert_clip_with_limit(
+        &self,
+        item: NewClip,
+        max_unpinned: usize,
+    ) -> Result<ClipItem, String> {
         let conn = self.conn.lock().map_err(|e| format!("db lock: {e}"))?;
         let now = Utc::now().timestamp_millis();
 
@@ -129,12 +137,25 @@ impl ClipDb {
             "DELETE FROM clips WHERE pinned = 0 AND id NOT IN (
                 SELECT id FROM clips WHERE pinned = 0 ORDER BY updated_at DESC LIMIT ?1
             )",
-            params![MAX_UNPINNED_ITEMS],
+            params![max_unpinned as i64],
         )
         .map_err(|e| format!("prune clips: {e}"))?;
 
         Self::fetch_by_id(&conn, new_id)?
             .ok_or_else(|| "inserted clip missing".to_string())
+    }
+
+    pub fn prune_unpinned(&self, max_unpinned: usize) -> Result<usize, String> {
+        let conn = self.conn.lock().map_err(|e| format!("db lock: {e}"))?;
+        let count = conn
+            .execute(
+                "DELETE FROM clips WHERE pinned = 0 AND id NOT IN (
+                    SELECT id FROM clips WHERE pinned = 0 ORDER BY updated_at DESC LIMIT ?1
+                )",
+                params![max_unpinned as i64],
+            )
+            .map_err(|e| format!("prune unpinned: {e}"))?;
+        Ok(count)
     }
 
     pub fn touch_clip(&self, id: i64) -> Result<ClipItem, String> {

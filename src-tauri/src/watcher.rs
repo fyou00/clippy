@@ -13,9 +13,11 @@ use tauri::{AppHandle, Emitter};
 use crate::classifier::{classify_text, hash_bytes, make_preview};
 use crate::db::ClipDb;
 use crate::models::NewClip;
+use crate::settings::{looks_sensitive, SettingsStore};
 
 pub struct AppState {
     pub db: Arc<ClipDb>,
+    pub settings: Arc<SettingsStore>,
     pub last_hash: Arc<Mutex<Option<String>>>,
     pub keep_open: Arc<AtomicBool>,
     pub last_toggle_ms: Arc<AtomicI64>,
@@ -24,6 +26,7 @@ pub struct AppState {
 pub fn spawn_clipboard_watcher(
     app_handle: AppHandle,
     db: Arc<ClipDb>,
+    settings: Arc<SettingsStore>,
     last_hash: Arc<Mutex<Option<String>>>,
     keep_open: Arc<AtomicBool>,
 ) {
@@ -56,6 +59,10 @@ pub fn spawn_clipboard_watcher(
                     };
 
                     if is_new {
+                        let cfg = settings.get();
+                        if cfg.ignore_sensitive && looks_sensitive(&text) {
+                            continue;
+                        }
                         let (kind, color_hex) = classify_text(&text);
                         let clip = NewClip {
                             kind,
@@ -67,7 +74,7 @@ pub fn spawn_clipboard_watcher(
                             content_hash: hash,
                             pinned: false,
                         };
-                        if let Ok(saved) = db.upsert_clip(clip) {
+                        if let Ok(saved) = db.upsert_clip_with_limit(clip, cfg.max_history) {
                             let _ = app_handle.emit("clippy://new-item", &saved);
                             crate::tray::flash_captured_tray(
                                 app_handle.clone(),
@@ -130,7 +137,8 @@ pub fn spawn_clipboard_watcher(
                                 char_count: png_buf.len() as i64,
                                 pinned: false,
                             };
-                            if let Ok(saved) = db.upsert_clip(clip) {
+                            let max_history = settings.get().max_history;
+                            if let Ok(saved) = db.upsert_clip_with_limit(clip, max_history) {
                                 let _ = app_handle.emit("clippy://new-item", &saved);
                                 crate::tray::flash_captured_tray(
                                     app_handle.clone(),

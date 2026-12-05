@@ -8,6 +8,7 @@ use tauri::{AppHandle, State, Window};
 
 use crate::classifier::hash_bytes;
 use crate::models::ClipItem;
+use crate::settings::AppSettings;
 use crate::tray::{set_tray_state, TrayVisualState};
 use crate::watcher::AppState;
 
@@ -106,4 +107,19 @@ pub fn set_keep_open(app: AppHandle, state: State<'_, AppState>, keep_open: bool
 #[tauri::command]
 pub fn get_keep_open(state: State<'_, AppState>) -> bool {
     state.keep_open.load(Ordering::Relaxed)
+}
+
+#[tauri::command]
+pub fn get_settings(state: State<'_, AppState>) -> AppSettings {
+    state.settings.get()
+}
+
+#[tauri::command]
+pub fn update_settings(
+    state: State<'_, AppState>,
+    settings: AppSettings,
+) -> Result<AppSettings, String> {
+    let saved = state.settings.update(settings)?;
+    state.db.prune_unpinned(saved.max_history)?;
+    Ok(saved)
 }

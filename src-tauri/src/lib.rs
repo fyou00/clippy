@@ -2,6 +2,7 @@ mod classifier;
 mod commands;
 mod db;
 mod models;
+mod settings;
 mod tray;
 mod watcher;
 
@@ -15,6 +16,7 @@ use tauri::{AppHandle, Emitter, Manager, WindowEvent};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
 use crate::db::ClipDb;
+use crate::settings::SettingsStore;
 use crate::watcher::{spawn_clipboard_watcher, AppState};
 
 fn toggle_main_window(app: &AppHandle) {
@@ -61,12 +63,16 @@ pub fn run() {
             let db = Arc::new(ClipDb::open(&db_path)?);
             db.seed_if_empty()?;
 
+            let settings_path = app_data_dir.join("settings.json");
+            let settings = Arc::new(SettingsStore::load(settings_path));
+
             let last_hash = Arc::new(Mutex::new(None));
             let keep_open = Arc::new(AtomicBool::new(false));
             let last_toggle_ms = Arc::new(AtomicI64::new(Utc::now().timestamp_millis()));
 
             app.manage(AppState {
                 db: Arc::clone(&db),
+                settings: Arc::clone(&settings),
                 last_hash: Arc::clone(&last_hash),
                 keep_open: Arc::clone(&keep_open),
                 last_toggle_ms: Arc::clone(&last_toggle_ms),
@@ -155,7 +161,13 @@ pub fn run() {
             }
             let _ = tray_builder.build(app)?;
 
-            spawn_clipboard_watcher(app.handle().clone(), db, last_hash, Arc::clone(&keep_open));
+            spawn_clipboard_watcher(
+                app.handle().clone(),
+                db,
+                settings,
+                last_hash,
+                Arc::clone(&keep_open),
+            );
 
             Ok(())
         })
@@ -168,6 +180,8 @@ pub fn run() {
             commands::hide_window,
             commands::set_keep_open,
             commands::get_keep_open,
+            commands::get_settings,
+            commands::update_settings,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
