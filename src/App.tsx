@@ -26,6 +26,12 @@ import {
   triggerDirectPaste,
   updateGlobalShortcut,
 } from "./lib/tauri";
+import {
+  checkForAppUpdate,
+  getAppVersion,
+  type AvailableUpdate,
+  type UpdateStatus,
+} from "./lib/updater";
 import type { AppSettings, ClipItem, FilterTab } from "./types";
 
 export default function App() {
@@ -40,6 +46,10 @@ export default function App() {
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [openCounter, setOpenCounter] = useState(0);
+  const [appVersion, setAppVersion] = useState("0.1.0");
+  const [availableUpdate, setAvailableUpdate] = useState<AvailableUpdate | null>(null);
+  const [updateStatus, setUpdateStatus] = useState<UpdateStatus>("idle");
+  const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const statusTimerRef = useRef<number | null>(null);
@@ -80,6 +90,7 @@ export default function App() {
   useEffect(() => {
     loadAllClips();
     getKeepOpenState().then(setKeepOpen).catch(() => {});
+    getAppVersion().then(setAppVersion).catch(() => {});
     fetchSettings()
       .then((loaded) => {
         setSettings(loaded);
@@ -89,6 +100,17 @@ export default function App() {
       })
       .catch(() => {});
     searchInputRef.current?.focus();
+
+    const silentUpdateTimer = window.setTimeout(() => {
+      checkForAppUpdate()
+        .then((upd) => {
+          if (upd) {
+            setAvailableUpdate(upd);
+            setUpdateStatus("available");
+          }
+        })
+        .catch(() => {});
+    }, 3000);
 
     let unlistenNew: (() => void) | undefined;
     let unlistenOpened: (() => void) | undefined;
@@ -128,6 +150,7 @@ export default function App() {
     });
 
     return () => {
+      window.clearTimeout(silentUpdateTimer);
       unlistenNew?.();
       unlistenOpened?.();
       unlistenCleared?.();
@@ -325,6 +348,44 @@ export default function App() {
     [flashStatus],
   );
 
+  const handleCheckUpdate = useCallback(async () => {
+    setUpdateStatus("checking");
+    try {
+      const upd = await checkForAppUpdate();
+      if (upd) {
+        setAvailableUpdate(upd);
+        setUpdateStatus("available");
+        flashStatus(`Update v${upd.version} ready`);
+      } else {
+        setAvailableUpdate(null);
+        setUpdateStatus("up-to-date");
+        flashStatus(`Clippy v${appVersion} is up to date`);
+        window.setTimeout(() => {
+          setUpdateStatus((curr) => (curr === "up-to-date" ? "idle" : curr));
+        }, 3000);
+      }
+    } catch {
+      setUpdateStatus("error");
+      flashStatus("Could not reach update server");
+    }
+  }, [appVersion, flashStatus]);
+
+  const handleInstallUpdate = useCallback(async () => {
+    if (!availableUpdate) return;
+    setUpdateStatus("installing");
+    setDownloadProgress(0);
+    try {
+      await availableUpdate.install((pct) => {
+        setDownloadProgress(pct);
+      });
+    } catch (err) {
+      console.error("Failed to install update:", err);
+      setUpdateStatus("error");
+      setDownloadProgress(null);
+      flashStatus("Update install failed");
+    }
+  }, [availableUpdate, flashStatus]);
+
   const handleCompleteOnboarding = useCallback(async () => {
     setOnboardingOpen(false);
     const next = { ...settings, has_seen_onboarding: true };
@@ -469,6 +530,7 @@ export default function App() {
           onQueryChange={setQuery}
           inputRef={searchInputRef}
           onOpenSettings={() => setSettingsOpen(true)}
+          hasUpdate={availableUpdate !== null}
         />
 
         <FilterTabs
@@ -529,10 +591,16 @@ export default function App() {
           open={settingsOpen}
           settings={settings}
           keepOpen={keepOpen}
+          appVersion={appVersion}
+          availableUpdate={availableUpdate}
+          updateStatus={updateStatus}
+          downloadProgress={downloadProgress}
           onClose={() => setSettingsOpen(false)}
           onChangeSettings={handleUpdateSettings}
           onUpdateShortcut={handleUpdateShortcut}
           onToggleKeepOpen={handleToggleKeepOpen}
+          onCheckUpdate={handleCheckUpdate}
+          onInstallUpdate={handleInstallUpdate}
           onReplayOnboarding={() => {
             setSettingsOpen(false);
             setOnboardingOpen(true);

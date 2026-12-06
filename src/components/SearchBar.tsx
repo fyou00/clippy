@@ -8,6 +8,7 @@ interface SearchBarProps {
   onQueryChange: (value: string) => void;
   inputRef: RefObject<HTMLInputElement | null>;
   onOpenSettings: () => void;
+  hasUpdate?: boolean;
 }
 
 export function SearchBar({
@@ -15,6 +16,7 @@ export function SearchBar({
   onQueryChange,
   inputRef,
   onOpenSettings,
+  hasUpdate = false,
 }: SearchBarProps) {
   return (
     <div
@@ -70,11 +72,17 @@ export function SearchBar({
         whileHover={{ scale: 1.08, rotate: 28 }}
         whileTap={{ scale: 0.9 }}
         transition={popSpring}
-        title="Settings (⌘,)"
+        title={hasUpdate ? "Settings (⌘,) — Update available" : "Settings (⌘,)"}
         aria-label="Open settings"
-        className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)] transition-colors cursor-pointer shrink-0"
+        className="relative flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[var(--clippy-text-muted)] hover:text-[var(--clippy-text)] transition-colors cursor-pointer shrink-0"
       >
         <Settings className="w-3.5 h-3.5" />
+        {hasUpdate && (
+          <span
+            aria-hidden="true"
+            className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--clippy-accent)] shadow-[0_0_8px_var(--clippy-accent-glow)]"
+          />
+        )}
       </motion.button>
     </div>
   );

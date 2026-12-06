@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowDownToLine,
   Check,
   ChevronDown,
   ClipboardPaste,
@@ -8,6 +9,7 @@ import {
   Keyboard,
   Pin,
   Power,
+  RefreshCw,
   RotateCcw,
   ShieldCheck,
   Sparkles,
@@ -27,16 +29,23 @@ import {
   setAutostartEnabled,
   setShortcutRecording,
 } from "../lib/tauri";
+import type { AvailableUpdate, UpdateStatus } from "../lib/updater";
 import type { AccentId, AppSettings, ThemeId } from "../types";
 
 interface SettingsModalProps {
   open: boolean;
   settings: AppSettings;
   keepOpen: boolean;
+  appVersion: string;
+  availableUpdate: AvailableUpdate | null;
+  updateStatus: UpdateStatus;
+  downloadProgress: number | null;
   onClose: () => void;
   onChangeSettings: (next: AppSettings) => void;
   onUpdateShortcut: (shortcut: string) => Promise<void>;
   onToggleKeepOpen: () => void;
+  onCheckUpdate: () => void;
+  onInstallUpdate: () => void;
   onReplayOnboarding: () => void;
   onClearUnpinned: () => void;
 }
@@ -87,10 +96,16 @@ export function SettingsModal({
   open,
   settings,
   keepOpen,
+  appVersion,
+  availableUpdate,
+  updateStatus,
+  downloadProgress,
   onClose,
   onChangeSettings,
   onUpdateShortcut,
   onToggleKeepOpen,
+  onCheckUpdate,
+  onInstallUpdate,
   onReplayOnboarding,
   onClearUnpinned,
 }: SettingsModalProps) {
@@ -590,28 +605,76 @@ export function SettingsModal({
               )}
             </div>
 
-            <div className="px-4 py-2.5 rounded-b-2xl border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between">
+            <div className="px-4 py-2.5 rounded-b-2xl border-t border-[var(--clippy-border)] bg-[var(--clippy-surface)] flex items-center justify-between gap-2">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onReplayOnboarding}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[11.5px] font-medium text-[var(--clippy-text-secondary)] cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[11px] font-medium text-[var(--clippy-text-secondary)] cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[var(--clippy-text-secondary)]" />
-                <span>Replay Welcome Tour</span>
+                <span>Replay Tour</span>
               </motion.button>
 
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={onClearUnpinned}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-[11.5px] font-medium text-rose-400 cursor-pointer"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Clear Unstarred</span>
-              </motion.button>
+              <div className="flex items-center gap-2 shrink-0">
+                {availableUpdate && updateStatus !== "installing" ? (
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={onInstallUpdate}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--clippy-accent)] hover:bg-[var(--clippy-accent-hover)] border border-[var(--clippy-accent-border)] text-[11px] font-semibold text-white shadow-[0_2px_10px_var(--clippy-accent-glow)] cursor-pointer"
+                  >
+                    <ArrowDownToLine className="w-3.5 h-3.5" />
+                    <span>Update v{availableUpdate.version}</span>
+                  </motion.button>
+                ) : (
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.95 }}
+                    disabled={
+                      updateStatus === "checking" || updateStatus === "installing"
+                    }
+                    onClick={onCheckUpdate}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--clippy-surface)] hover:bg-[var(--clippy-surface-hover)] border border-[var(--clippy-border)] text-[11px] font-medium text-[var(--clippy-text-secondary)] disabled:opacity-60 cursor-pointer"
+                  >
+                    <RefreshCw
+                      className={`w-3 h-3 text-[var(--clippy-text-secondary)] ${
+                        updateStatus === "checking" ||
+                        updateStatus === "installing"
+                          ? "animate-spin"
+                          : ""
+                      }`}
+                    />
+                    <span>
+                      {updateStatus === "installing"
+                        ? downloadProgress !== null
+                          ? `Updating ${downloadProgress}%`
+                          : "Installing..."
+                        : updateStatus === "checking"
+                          ? "Checking..."
+                          : updateStatus === "up-to-date"
+                            ? `Up to date (v${appVersion})`
+                            : updateStatus === "error"
+                              ? "Retry Update"
+                              : `v${appVersion} • Check Updates`}
+                    </span>
+                  </motion.button>
+                )}
+
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={onClearUnpinned}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-[11px] font-medium text-rose-400 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Clear Unstarred</span>
+                </motion.button>
+              </div>
             </div>
           </motion.div>
         </motion.div>
