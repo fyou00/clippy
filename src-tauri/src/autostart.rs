@@ -2,6 +2,41 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 const LABEL: &str = "com.kindtomato.clippy";
+#[cfg(target_os = "macos")]
+const INSTALLED_APP_EXE: &str = "/Applications/Clippy.app/Contents/MacOS/clippy";
+
+pub fn is_debug_binary(exe_path: &Path) -> bool {
+    exe_path.to_string_lossy().contains("/target/debug/")
+}
+
+pub fn resolve_launch_exe(current_exe: PathBuf, installed_app_exe: &Path) -> PathBuf {
+    if is_debug_binary(&current_exe) && installed_app_exe.exists() {
+        installed_app_exe.to_path_buf()
+    } else {
+        current_exe
+    }
+}
+
+pub fn repair_if_stale_at(plist_path: &Path, release_exe: &Path) -> bool {
+    if is_debug_binary(release_exe) || !plist_path.exists() {
+        return false;
+    }
+    let Ok(existing) = fs::read_to_string(plist_path) else {
+        return false;
+    };
+    if !existing.contains("/target/debug/") {
+        return false;
+    }
+    fs::write(plist_path, plist_xml(release_exe)).is_ok()
+}
+
+pub fn repair_if_stale() {
+    #[cfg(target_os = "macos")]
+    if let (Some(plist_path), Ok(current_exe)) = (launch_agent_path(), std::env::current_exe()) {
+        let target = resolve_launch_exe(current_exe, Path::new(INSTALLED_APP_EXE));
+        let _ = repair_if_stale_at(&plist_path, &target);
+    }
+}
 
 fn launch_agent_path() -> Option<PathBuf> {
     std::env::var_os("HOME").map(|home| {
@@ -74,8 +109,9 @@ pub fn set_enabled(enabled: bool) -> Result<bool, String> {
     {
         let plist_path =
             launch_agent_path().ok_or_else(|| "Cannot resolve HOME directory".to_string())?;
-        let exe_path =
+        let current_exe =
             std::env::current_exe().map_err(|e| format!("resolve executable path: {e}"))?;
+        let exe_path = resolve_launch_exe(current_exe, Path::new(INSTALLED_APP_EXE));
         set_enabled_at(&plist_path, &exe_path, enabled)
     }
     #[cfg(not(target_os = "macos"))]
@@ -110,5 +146,26 @@ mod tests {
 
         assert!(!set_enabled_at(&path, exe, false).unwrap());
         assert!(!path.exists());
+    }
+
+    #[test]
+    fn repairs_stale_debug_plist_and_preserves_release_plist() {
+        let mut path = std::env::temp_dir();
+        path.push(format!("clippy_autostart_repair_{}.plist", std::process::id()));
+        let _ = fs::remove_file(&path);
+
+        let debug_exe = Path::new("/Users/dev/clippy/src-tauri/target/debug/clippy");
+        let release_exe = Path::new("/Applications/Clippy.app/Contents/MacOS/clippy");
+
+        assert!(set_enabled_at(&path, debug_exe, true).unwrap());
+        assert!(!repair_if_stale_at(&path, debug_exe));
+        assert!(repair_if_stale_at(&path, release_exe));
+
+        let updated = fs::read_to_string(&path).unwrap();
+        assert!(updated.contains("/Applications/Clippy.app/Contents/MacOS/clippy"));
+        assert!(!updated.contains("/target/debug/"));
+
+        assert!(!repair_if_stale_at(&path, release_exe));
+        let _ = fs::remove_file(&path);
     }
 }

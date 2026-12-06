@@ -63,6 +63,8 @@ pub fn run() {
             #[cfg(target_os = "macos")]
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
 
+            autostart::repair_if_stale();
+
             let app_data_dir = app
                 .path()
                 .app_data_dir()
