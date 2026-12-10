@@ -210,3 +210,18 @@
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
+
+[data-perf="true"],
+[data-perf="true"] *,
+[data-perf="true"] *::before,
+[data-perf="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+[data-perf="true"] .backdrop-blur-sm,
+[data-perf="true"] .backdrop-blur-md {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

@@ -8,6 +8,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   accent: "indigo",
   shortcut: DEFAULT_SHORTCUT,
   direct_paste: false,
+  performance_mode: false,
   max_history: 200,
   ignore_sensitive: true,
   has_seen_onboarding: false,

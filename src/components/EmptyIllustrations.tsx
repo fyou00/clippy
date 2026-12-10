@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotionConfig } from "motion/react";
 
 export type EmptyVariant = "clipboard" | "search" | "starred" | "images";
 
@@ -32,6 +32,7 @@ export function EmptyStateCard({
 }
 
 function EmptyClipboardArt() {
+  const reduceMotion = Boolean(useReducedMotionConfig());
   return (
     <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible">
       <defs>
@@ -45,7 +46,7 @@ function EmptyClipboardArt() {
 
       {/* Back tilted card */}
       <motion.g
-        animate={{ rotate: [-6, -4, -6], y: [0, 2, 0] }}
+        animate={reduceMotion ? undefined : { rotate: [-6, -4, -6], y: [0, 2, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "80px", originY: "78px" }}
       >
@@ -63,7 +64,7 @@ function EmptyClipboardArt() {
 
       {/* Front floating clipboard */}
       <motion.g
-        animate={{ y: [0, -4, 0] }}
+        animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
         transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
       >
         <rect
@@ -115,14 +116,14 @@ function EmptyClipboardArt() {
       <motion.path
         d="M128 24 L130.5 31.5 L138 34 L130.5 36.5 L128 44 L125.5 36.5 L118 34 L125.5 31.5 Z"
         fill="#34D399"
-        animate={{ scale: [0.85, 1.15, 0.85], opacity: [0.65, 1, 0.65] }}
+        animate={reduceMotion ? undefined : { scale: [0.85, 1.15, 0.85], opacity: [0.65, 1, 0.65] }}
         transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "128px", originY: "34px" }}
       />
       <motion.path
         d="M30 96 L31.8 101.2 L37 103 L31.8 104.8 L30 110 L28.2 104.8 L23 103 L28.2 101.2 Z"
         fill="var(--clippy-accent-text, #A5B4FC)"
-        animate={{ scale: [1.1, 0.8, 1.1], opacity: [0.5, 0.95, 0.5] }}
+        animate={reduceMotion ? undefined : { scale: [1.1, 0.8, 1.1], opacity: [0.5, 0.95, 0.5] }}
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
         style={{ originX: "30px", originY: "103px" }}
       />
@@ -131,6 +132,7 @@ function EmptyClipboardArt() {
 }
 
 function EmptySearchArt() {
+  const reduceMotion = Boolean(useReducedMotionConfig());
   return (
     <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible">
       <defs>
@@ -161,7 +163,7 @@ function EmptySearchArt() {
           height="5.5"
           rx="2.75"
           fill="rgba(255,255,255,0.22)"
-          animate={{ opacity: [0.22, 0.4, 0.22] }}
+          animate={reduceMotion ? undefined : { opacity: [0.22, 0.4, 0.22] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         />
         <rect x="50" y="64" width="32" height="5.5" rx="2.75" fill="rgba(255,255,255,0.13)" />
@@ -170,7 +172,7 @@ function EmptySearchArt() {
 
       {/* Orbiting frosted magnifier */}
       <motion.g
-        animate={{ x: [-2, 3, -2], y: [-3, 2, -3] }}
+        animate={reduceMotion ? undefined : { x: [-2, 3, -2], y: [-3, 2, -3] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
       >
         <circle
@@ -202,7 +204,7 @@ function EmptySearchArt() {
       <motion.path
         d="M32 30 L33.8 35.2 L39 37 L33.8 38.8 L32 44 L30.2 38.8 L25 37 L30.2 35.2 Z"
         fill="#38BDF8"
-        animate={{ scale: [0.85, 1.15, 0.85], opacity: [0.55, 1, 0.55] }}
+        animate={reduceMotion ? undefined : { scale: [0.85, 1.15, 0.85], opacity: [0.55, 1, 0.55] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "32px", originY: "37px" }}
       />
@@ -211,6 +213,7 @@ function EmptySearchArt() {
 }
 
 function EmptyStarredArt() {
+  const reduceMotion = Boolean(useReducedMotionConfig());
   return (
     <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible">
       <defs>
@@ -245,14 +248,14 @@ function EmptyStarredArt() {
         rx="19"
         ry="4.5"
         fill="rgba(0,0,0,0.45)"
-        animate={{ scaleX: [1, 0.82, 1], opacity: [0.45, 0.28, 0.45] }}
+        animate={reduceMotion ? undefined : { scaleX: [1, 0.82, 1], opacity: [0.45, 0.28, 0.45] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "80px", originY: "98px" }}
       />
 
       {/* Floating golden 5-point Star */}
       <motion.g
-        animate={{ y: [0, -5, 0], rotate: [-4, 4, -4] }}
+        animate={reduceMotion ? undefined : { y: [0, -5, 0], rotate: [-4, 4, -4] }}
         transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "80px", originY: "58px" }}
       >
@@ -268,14 +271,14 @@ function EmptyStarredArt() {
       <motion.path
         d="M126 32 L128 38 L134 40 L128 42 L126 48 L124 42 L118 40 L124 38 Z"
         fill="#FBBF24"
-        animate={{ scale: [0.85, 1.15, 0.85], opacity: [0.55, 1, 0.55] }}
+        animate={reduceMotion ? undefined : { scale: [0.85, 1.15, 0.85], opacity: [0.55, 1, 0.55] }}
         transition={{ duration: 2.3, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "126px", originY: "40px" }}
       />
       <motion.path
         d="M32 76 L33.5 80.5 L38 82 L33.5 83.5 L32 88 L30.5 83.5 L26 82 L30.5 80.5 Z"
         fill="#FDE68A"
-        animate={{ scale: [1.1, 0.8, 1.1], opacity: [0.45, 0.9, 0.45] }}
+        animate={reduceMotion ? undefined : { scale: [1.1, 0.8, 1.1], opacity: [0.45, 0.9, 0.45] }}
         transition={{ duration: 2.7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
         style={{ originX: "32px", originY: "82px" }}
       />
@@ -284,6 +287,7 @@ function EmptyStarredArt() {
 }
 
 function EmptyImagesArt() {
+  const reduceMotion = Boolean(useReducedMotionConfig());
   return (
     <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible">
       <defs>
@@ -315,7 +319,7 @@ function EmptyImagesArt() {
         cy="54"
         r="7.5"
         fill="#FBBF24"
-        animate={{ scale: [0.92, 1.08, 0.92] }}
+        animate={reduceMotion ? undefined : { scale: [0.92, 1.08, 0.92] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "96px", originY: "54px" }}
       />
@@ -326,7 +330,7 @@ function EmptyImagesArt() {
 
       {/* Breathing crop brackets */}
       <motion.g
-        animate={{ scale: [1, 1.05, 1], opacity: [0.75, 1, 0.75] }}
+        animate={reduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.75, 1, 0.75] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "80px", originY: "70px" }}
         stroke="#10B981"

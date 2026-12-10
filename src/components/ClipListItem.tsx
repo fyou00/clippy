@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { AlignLeft, Check, Code2, Link2, Star } from "lucide-react";
 import { highlightSpring, popSpring } from "../lib/springs";
 import { formatRelativeTime } from "../lib/tauri";
@@ -23,30 +23,34 @@ export function ClipListItem({
   onActivate,
 }: ClipListItemProps) {
   const rowRef = useRef<HTMLButtonElement>(null);
+  const reduceMotion = Boolean(useReducedMotionConfig());
 
   useEffect(() => {
     if (isSelected && rowRef.current) {
-      rowRef.current.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      rowRef.current.scrollIntoView({
+        block: "nearest",
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
     }
-  }, [isSelected]);
+  }, [isSelected, reduceMotion]);
 
   return (
     <motion.button
       ref={rowRef}
       type="button"
-      layout="position"
-      initial={{ opacity: 0, y: 6, scale: 0.985 }}
+      layout={reduceMotion ? false : "position"}
+      initial={reduceMotion ? false : { opacity: 0, y: 6, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
       transition={{ duration: 0.18 }}
-      whileTap={{ scale: 0.985 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.985 }}
       onMouseEnter={onSelect}
       onClick={onActivate}
       className="relative w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left cursor-pointer group outline-none"
     >
       {isSelected && (
         <motion.div
-          layoutId="clip-selection-bg"
+          layoutId={reduceMotion ? undefined : "clip-selection-bg"}
           transition={highlightSpring}
           className="absolute inset-0 rounded-xl bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_4px_14px_rgba(0,0,0,0.16)]"
         />

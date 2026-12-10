@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { Search, Settings, X } from "lucide-react";
 import { popSpring } from "../lib/springs";
 
@@ -18,6 +18,8 @@ export function SearchBar({
   onOpenSettings,
   hasUpdate = false,
 }: SearchBarProps) {
+  const reduceMotion = Boolean(useReducedMotionConfig());
+
   return (
     <div
       data-tauri-drag-region
@@ -25,12 +27,19 @@ export function SearchBar({
     >
       <div className="relative flex items-center justify-center w-6 h-6 rounded-lg bg-[var(--clippy-accent-soft)] border border-[var(--clippy-accent-border)] shrink-0">
         <Search className="w-3.5 h-3.5 text-[var(--clippy-accent-text)]" />
-        <motion.span
-          aria-hidden="true"
-          animate={{ scale: [1, 1.35, 1], opacity: [0.85, 0.35, 0.85] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
-        />
+        {reduceMotion ? (
+          <span
+            aria-hidden="true"
+            className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400"
+          />
+        ) : (
+          <motion.span
+            aria-hidden="true"
+            animate={{ scale: [1, 1.35, 1], opacity: [0.85, 0.35, 0.85] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+          />
+        )}
       </div>
 
       <input

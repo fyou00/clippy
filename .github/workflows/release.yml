@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -45,6 +47,23 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Extract release notes from tag
+        id: notes
+        shell: bash
+        run: |
+          BODY=""
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            BODY="$(git tag -n99 --format='%(contents)' "${{ github.ref_name }}" | sed '/^[[:space:]]*$/d')"
+          fi
+          if [ -z "$BODY" ]; then
+            BODY="Pembaruan dan perbaikan terbaru untuk Clippy."
+          fi
+          {
+            echo "body<<EOF"
+            echo "$BODY"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Build and publish Tauri release
         uses: tauri-apps/tauri-action@v0
         env:
@@ -54,7 +73,7 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: "Clippy v__VERSION__"
-          releaseBody: "See repository commits for changes."
+          releaseBody: ${{ steps.notes.outputs.body }}
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}

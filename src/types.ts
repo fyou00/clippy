@@ -11,6 +11,7 @@ export interface AppSettings {
   accent: AccentId;
   shortcut: string;
   direct_paste: boolean;
+  performance_mode: boolean;
   max_history: number;
   ignore_sensitive: boolean;
   has_seen_onboarding: boolean;

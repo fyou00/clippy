@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { Command, Palette, ShieldCheck, Sparkles } from "lucide-react";
 import { popSpring, windowSpring } from "../lib/springs";
 
@@ -13,6 +13,7 @@ export function OnboardingModal({
   shortcutLabel = "⇧⌘V",
   onComplete,
 }: OnboardingModalProps) {
+  const reduceMotion = Boolean(useReducedMotionConfig());
   const highlights = [
     {
       icon: Command,
@@ -52,7 +53,7 @@ export function OnboardingModal({
             className="w-full max-w-[440px] rounded-2xl bg-[var(--clippy-modal)] border border-[var(--clippy-border-strong)] shadow-[0_28px_70px_rgba(0,0,0,0.55)] p-6 text-center"
           >
             <motion.div
-              animate={{ y: [0, -4, 0] }}
+              animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
               className="mx-auto w-14 h-14 rounded-2xl border border-white/25 flex items-center justify-center mb-4"
               style={{

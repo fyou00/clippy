@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   ArrowDownToLine,
   Check,
@@ -15,6 +15,7 @@ import {
   Sparkles,
   Trash2,
   X,
+  Zap,
 } from "lucide-react";
 import {
   DEFAULT_SHORTCUT,
@@ -117,6 +118,7 @@ export function SettingsModal({
   const [autostart, setAutostart] = useState(false);
   const [accessibilityTrusted, setAccessibilityTrusted] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = Boolean(useReducedMotionConfig());
   const activeAccent =
     ACCENT_OPTIONS.find((opt) => opt.id === settings.accent) ?? ACCENT_OPTIONS[0];
 
@@ -288,7 +290,7 @@ export function SettingsModal({
                       >
                         {active && (
                           <motion.span
-                            layoutId="settings-tab-pill"
+                            layoutId={reduceMotion ? undefined : "settings-tab-pill"}
                             transition={pillSpring}
                             className="absolute inset-0 rounded-md bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)]"
                           />
@@ -511,6 +513,48 @@ export function SettingsModal({
                       }
                     />
                   </div>
+
+                  {/* Performance Mode */}
+                  <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[var(--clippy-surface)] border border-[var(--clippy-border)]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-7 h-7 rounded-lg bg-[var(--clippy-surface-hover)] flex items-center justify-center shrink-0">
+                        <Zap className="w-3.5 h-3.5 text-[var(--clippy-text-secondary)]" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[12px] font-semibold leading-tight text-[var(--clippy-text)]">
+                          Performance Mode
+                        </div>
+                        <div className="text-[10.5px] leading-tight text-[var(--clippy-text-muted)] truncate mt-0.5">
+                          Turn off animations &amp; blur for faster, lighter response
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={settings.performance_mode}
+                      onClick={() =>
+                        onChangeSettings({
+                          ...settings,
+                          performance_mode: !settings.performance_mode,
+                        })
+                      }
+                      className={`relative w-9 h-5 rounded-full transition-colors cursor-pointer shrink-0 p-0.5 ${
+                        settings.performance_mode
+                          ? "bg-[var(--clippy-accent)]"
+                          : "bg-[var(--clippy-kbd-bg)]"
+                      }`}
+                    >
+                      <motion.span
+                        layout={!reduceMotion}
+                        transition={popSpring}
+                        className={`block w-4 h-4 rounded-full bg-white shadow-sm ${
+                          settings.performance_mode ? "ml-auto" : "ml-0"
+                        }`}
+                      />
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -533,7 +577,7 @@ export function SettingsModal({
                           >
                             {active && (
                               <motion.div
-                                layoutId="active-theme-ring"
+                                layoutId={reduceMotion ? undefined : "active-theme-ring"}
                                 transition={pillSpring}
                                 className="absolute inset-0 rounded-xl border-2 border-[var(--clippy-accent)] shadow-[0_0_16px_var(--clippy-accent-glow)] pointer-events-none"
                               />
@@ -588,7 +632,7 @@ export function SettingsModal({
                           >
                             {active && (
                               <motion.span
-                                layoutId="active-accent-ring"
+                                layoutId={reduceMotion ? undefined : "active-accent-ring"}
                                 transition={pillSpring}
                                 className="absolute -inset-1 rounded-full border-2 border-[var(--clippy-text)] pointer-events-none"
                               />
@@ -722,7 +766,7 @@ function CompactToggleCard({
         }`}
       >
         <motion.span
-          layout
+          layout={!useReducedMotionConfig()}
           transition={popSpring}
           className={`block w-4 h-4 rounded-full bg-white shadow-sm ${
             checked ? "ml-auto" : "ml-0"

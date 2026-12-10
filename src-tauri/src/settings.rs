@@ -19,6 +19,8 @@ pub struct AppSettings {
     pub shortcut: String,
     #[serde(default)]
     pub direct_paste: bool,
+    #[serde(default)]
+    pub performance_mode: bool,
     pub max_history: usize,
     pub ignore_sensitive: bool,
     pub has_seen_onboarding: bool,
@@ -31,6 +33,7 @@ impl Default for AppSettings {
             accent: default_accent(),
             shortcut: default_shortcut(),
             direct_paste: false,
+            performance_mode: false,
             max_history: 200,
             ignore_sensitive: true,
             has_seen_onboarding: false,
@@ -149,6 +152,7 @@ mod tests {
             accent: "unknown".into(),
             shortcut: "InvalidKey".into(),
             direct_paste: true,
+            performance_mode: true,
             max_history: 9999,
             ignore_sensitive: false,
             has_seen_onboarding: true,
@@ -159,6 +163,7 @@ mod tests {
         assert_eq!(s.accent, "indigo");
         assert_eq!(s.shortcut, default_shortcut());
         assert!(s.direct_paste);
+        assert!(s.performance_mode);
         assert_eq!(s.max_history, 1000);
         assert!(!s.ignore_sensitive);
         assert!(s.has_seen_onboarding);
@@ -193,6 +198,7 @@ mod tests {
                 accent: "rose".into(),
                 shortcut: "Alt+Space".into(),
                 direct_paste: true,
+                performance_mode: true,
                 max_history: 100,
                 ignore_sensitive: true,
                 has_seen_onboarding: true,
@@ -202,6 +208,7 @@ mod tests {
         assert_eq!(updated.accent, "rose");
         assert_eq!(updated.shortcut, "Alt+Space");
         assert!(updated.direct_paste);
+        assert!(updated.performance_mode);
 
         let reloaded = SettingsStore::load(path.clone());
         assert_eq!(reloaded.get(), updated);
@@ -223,6 +230,7 @@ mod tests {
         assert_eq!(clean.accent, "indigo");
         assert_eq!(clean.shortcut, default_shortcut());
         assert!(!clean.direct_paste);
+        assert!(!clean.performance_mode);
         assert_eq!(clean.max_history, 100);
         assert!(!clean.ignore_sensitive);
         assert!(clean.has_seen_onboarding);

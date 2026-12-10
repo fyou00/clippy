@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import { ClipListItem } from "./components/ClipListItem";
 import { EmptyStateCard, type EmptyVariant } from "./components/EmptyIllustrations";
 import { FILTER_TABS, FilterTabs } from "./components/FilterTabs";
@@ -513,18 +513,24 @@ export default function App() {
   ]);
 
   return (
-    <div
-      data-theme={settings.theme}
-      data-accent={settings.accent}
-      className="h-screen w-screen bg-transparent flex items-stretch justify-stretch"
+    <MotionConfig
+      reducedMotion={settings.performance_mode ? "always" : "user"}
+      skipAnimations={settings.performance_mode}
+      transition={settings.performance_mode ? { duration: 0 } : undefined}
     >
-      <motion.div
-        key={openCounter}
-        initial={{ opacity: 0, scale: 0.96, y: -8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={windowSpring}
-        className="relative flex-1 flex flex-col rounded-2xl bg-[var(--clippy-shell)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] overflow-hidden transition-colors duration-200"
+      <div
+        data-theme={settings.theme}
+        data-accent={settings.accent}
+        data-perf={settings.performance_mode ? "true" : undefined}
+        className="h-screen w-screen bg-transparent flex items-stretch justify-stretch"
       >
+        <motion.div
+          key={settings.performance_mode ? "static" : openCounter}
+          initial={settings.performance_mode ? false : { opacity: 0, scale: 0.96, y: -8 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={windowSpring}
+          className="relative flex-1 flex flex-col rounded-2xl bg-[var(--clippy-shell)] border border-[var(--clippy-border-strong)] shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] overflow-hidden transition-colors duration-200"
+        >
         <SearchBar
           query={query}
           onQueryChange={setQuery}
@@ -613,8 +619,9 @@ export default function App() {
           shortcutLabel={formatShortcutDisplay(settings.shortcut)}
           onComplete={handleCompleteOnboarding}
         />
-      </motion.div>
-    </div>
+        </motion.div>
+      </div>
+    </MotionConfig>
   );
 }
 

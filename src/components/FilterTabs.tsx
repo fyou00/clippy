@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotionConfig } from "motion/react";
 import {
   AlignLeft,
   Code2,
@@ -33,6 +33,8 @@ interface FilterTabsProps {
 }
 
 export function FilterTabs({ activeTab, onSelectTab, counts }: FilterTabsProps) {
+  const reduceMotion = Boolean(useReducedMotionConfig());
+
   return (
     <div className="flex items-center gap-1 px-3 py-2 border-b border-[var(--clippy-border)] bg-[var(--clippy-surface)] overflow-x-auto">
       {FILTER_TABS.map((tab) => {
@@ -54,7 +56,7 @@ export function FilterTabs({ activeTab, onSelectTab, counts }: FilterTabsProps) 
           >
             {isActive && (
               <motion.div
-                layoutId="filter-active-pill"
+                layoutId={reduceMotion ? undefined : "filter-active-pill"}
                 transition={pillSpring}
                 className="absolute inset-0 rounded-lg bg-[var(--clippy-pill-active)] border border-[var(--clippy-border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
               />
