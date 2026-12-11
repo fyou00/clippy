@@ -91,7 +91,11 @@ pub fn clear_unpinned(state: State<'_, AppState>) -> Result<usize, String> {
 }
 
 #[tauri::command]
-pub fn hide_window(window: Window) -> Result<(), String> {
+pub fn hide_window(app: AppHandle, window: Window) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    let _ = app.hide();
+    #[cfg(not(target_os = "macos"))]
+    let _ = app;
     window.hide().map_err(|e| format!("hide window: {e}"))
 }
 
@@ -213,11 +217,13 @@ pub fn trigger_paste(app: AppHandle) -> Result<(), String> {
     if !paste::is_accessibility_trusted() {
         return Err("accessibility_required".to_string());
     }
+    #[cfg(target_os = "macos")]
+    let _ = app.hide();
     if let Some(win) = app.get_webview_window("main") {
         let _ = win.hide();
     }
     std::thread::spawn(|| {
-        std::thread::sleep(std::time::Duration::from_millis(120));
+        std::thread::sleep(std::time::Duration::from_millis(150));
         let _ = paste::simulate_cmd_v();
     });
     Ok(())

@@ -31,12 +31,16 @@ fn toggle_main_window(app: &AppHandle) {
     let focused = window.is_focused().unwrap_or(false);
 
     if visible && focused {
+        #[cfg(target_os = "macos")]
+        let _ = app.hide();
         let _ = window.hide();
     } else {
         let state = app.state::<AppState>();
         state
             .last_toggle_ms
             .store(Utc::now().timestamp_millis(), Ordering::Relaxed);
+        #[cfg(target_os = "macos")]
+        let _ = app.show();
         let _ = window.center();
         let _ = window.show();
         let _ = window.set_focus();

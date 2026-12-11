@@ -230,6 +230,7 @@ export default function App() {
           window.clearTimeout(copyTimerRef.current);
         }
 
+        let hideDelayMs = 600;
         if (settings.direct_paste && !keepOpen) {
           try {
             await triggerDirectPaste();
@@ -244,6 +245,7 @@ export default function App() {
                   : "";
             if (msg.includes("accessibility_required")) {
               flashStatus("Copied — grant Accessibility for Direct Paste");
+              hideDelayMs = 1400;
             } else {
               flashStatus("Copied to clipboard");
             }
@@ -258,7 +260,7 @@ export default function App() {
           if (!keepOpen) {
             hideAppWindow().catch(() => {});
           }
-        }, 600);
+        }, hideDelayMs);
       } catch (err) {
         console.error("Failed to copy clip:", err);
       }

@@ -146,6 +146,16 @@ export function SettingsModal({
   }, [open]);
 
   useEffect(() => {
+    if (!open || !settings.direct_paste || accessibilityTrusted) return;
+    const interval = window.setInterval(() => {
+      checkAccessibilityPermission()
+        .then(setAccessibilityTrusted)
+        .catch(() => {});
+    }, 1500);
+    return () => window.clearInterval(interval);
+  }, [accessibilityTrusted, open, settings.direct_paste]);
+
+  useEffect(() => {
     if (!limitMenuOpen) return;
     const handlePointerDown = (e: MouseEvent) => {
       if (
@@ -221,9 +231,15 @@ export function SettingsModal({
     const next = !settings.direct_paste;
     onChangeSettings({ ...settings, direct_paste: next });
     if (next) {
-      checkAccessibilityPermission()
-        .then(setAccessibilityTrusted)
-        .catch(() => {});
+      try {
+        const trusted = await checkAccessibilityPermission();
+        setAccessibilityTrusted(trusted);
+        if (!trusted) {
+          await openAccessibilitySettings();
+        }
+      } catch {
+        // ignore accessibility probe errors
+      }
     }
   };
 
